@@ -13,11 +13,11 @@ import PiperAppUtils
 enum SystemVoiceVisibility {
     /// The namespace the system puts in front of a provider voice id:
     /// the speech extension's bundle id, i.e. the app bundle id
-    /// (dev.ihor-shevchuk.piper) + ".pipertts". The provider registers
+    /// (com.srgim.inkvoices) + ".tts". The provider registers
     /// each voice under identifier=voiceId, so the system lists it
     /// under this prefix + voiceId (e.g. Edon:
-    /// dev.ihor-shevchuk.piper.pipertts.edon>0<medium>0<22050.0>0<sq_AL>0<1).
-    static let identifierPrefix = "dev.ihor-shevchuk.piper.pipertts."
+    /// com.srgim.inkvoices.tts.edon>0<medium>0<22050.0>0<sq_AL>0<1).
+    static let identifierPrefix = "com.srgim.inkvoices.tts."
 
     /// The provider voice id for a model, with the speaker suffix for
     /// multi-speaker models. Same construction as PiperManager's

@@ -45,7 +45,7 @@ struct HelpView: View {
                              icon: "square.and.arrow.down")
                 }
                 .padding()
-                .font(.title2)
+                .font(.body)
                 .imageScale(.large)
                 .navigationTitle("app_help_title")
             }

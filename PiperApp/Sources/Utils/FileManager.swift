@@ -13,6 +13,7 @@ extension FileManager {
 
     func install(paths: ModelPaths?,
                  catalogKey: String? = nil,
+                 labels: VoiceLabels? = nil,
                  encoder: URL? = nil,
                  decoder: URL? = nil) throws {
         guard let paths else {
@@ -63,6 +64,7 @@ extension FileManager {
         var installedModels = FileManager.ModelPaths.installedModels
         var installedEntry = destination
         installedEntry.catalogKey = catalogKey
+        installedEntry.labels = labels
         installedModels.append(installedEntry)
         FileManager.ModelPaths.installedModels = installedModels
     }

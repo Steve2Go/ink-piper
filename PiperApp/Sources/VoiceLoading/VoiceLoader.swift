@@ -139,8 +139,13 @@ class VoiceLoader: NSObject {
         static let baseURL = "https://huggingface.co/IhorShevchuk/piper1-voices-fp16-quantized/resolve/main"
         static let communitySamplesBaseURL = "https://rhasspy.github.io/piper-samples/samples"
 
+        /// The curated voice list, kept at the top of this repository
+        /// (built by Scripts/curate_voices.py). Models and samples are
+        /// still fetched from `baseURL`.
+        static let catalogURL = "https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices.json"
+
         static var voicesURL: URL? {
-            return URL(string: "\(Constants.baseURL)/voices.json")
+            return URL(string: Constants.catalogURL)
         }
     }
 

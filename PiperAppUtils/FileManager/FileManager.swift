@@ -17,6 +17,10 @@ extension FileManager {
         /// installed files even when the model config's own metadata
         /// (dataset, quality) disagrees with the catalog entry.
         public var catalogKey: String?
+        /// Readable names from the catalog for this voice's system
+        /// voices, stored at install time (and refreshed whenever the
+        /// catalog loads) because the speech extension has no catalog.
+        public var labels: VoiceLabels?
         public init?(model: URL?, json: URL?) {
             guard let model, let json else {
                 return nil
@@ -174,6 +178,32 @@ extension FileManager {
             }
         }
 
+        /// Brings the stored labels of installed catalog voices in line
+        /// with the catalog (keyed by catalog key; a key that is absent
+        /// means the voice has no labels). Returns whether anything
+        /// changed, so the caller can ask the system to re-read the
+        /// voice names.
+        @discardableResult
+        public static func updateLabels(_ labelsByCatalogKey: [String: VoiceLabels],
+                                        catalogKeys: Set<String>) -> Bool {
+            var entries = installed
+            var changed = false
+            for index in entries.indices {
+                guard let key = entries[index].catalogKey, catalogKeys.contains(key) else {
+                    continue
+                }
+                let labels = labelsByCatalogKey[key]
+                if entries[index].labels != labels {
+                    entries[index].labels = labels
+                    changed = true
+                }
+            }
+            if changed {
+                installed = entries
+            }
+            return changed
+        }
+
         /// Finds the installed entry that installing a new model would replace.
         ///
         /// When the catalog key of the voice being installed is known, it is the
@@ -243,6 +273,7 @@ extension FileManager.ModelPaths: Codable {
         case model
         case json
         case catalogKey
+        case labels
     }
     public init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -250,6 +281,7 @@ extension FileManager.ModelPaths: Codable {
         self.json = try values.decode(URL.self, forKey: .json)
         self.info = try? ModelInfo.create(from: self.json)
         self.catalogKey = try values.decodeIfPresent(String.self, forKey: .catalogKey)
+        self.labels = try? values.decodeIfPresent(VoiceLabels.self, forKey: .labels)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -257,6 +289,7 @@ extension FileManager.ModelPaths: Codable {
         try values.encode(model, forKey: .model)
         try values.encode(json, forKey: .json)
         try values.encodeIfPresent(catalogKey, forKey: .catalogKey)
+        try values.encodeIfPresent(labels, forKey: .labels)
     }
 }
 

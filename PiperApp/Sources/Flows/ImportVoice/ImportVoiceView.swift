@@ -31,7 +31,7 @@ struct ImportVoiceHostModelView: View {
                     .tint(isSelected ? Color(.colorOfText) : Color(.gray) )
                 VStack {
                     Text(title)
-                        .font(.title)
+                        .font(.headline)
                     Text(subtitle)
                         .font(.footnote)
                     Text(fileName)
@@ -86,7 +86,7 @@ struct ImportVoiceHostModelView: View {
                         hostModel.install()
                     } label: {
                         Text("update_model_in_app")
-                            .font(.title2)
+                            .font(.body)
                     }
                     .disabled(hostModel.viewModel.selectedJSON.isEmpty ||
                               hostModel.viewModel.selectedModel.isEmpty)

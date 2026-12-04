@@ -12,9 +12,9 @@
 	<string>app-store-connect</string>
 	<key>provisioningProfiles</key>
 	<dict>
-		<key>dev.ihor-shevchuk.piper</key>
+		<key>com.srgim.inkvoices</key>
 		<string>Piper Mac App Distr PP</string>
-		<key>dev.ihor-shevchuk.piper.pipertts</key>
+		<key>com.srgim.inkvoices.tts</key>
 		<string>Piper Mac TTS Distr PP</string>
 	</dict>
 	<key>signingCertificate</key>
@@ -22,7 +22,7 @@
 	<key>signingStyle</key>
 	<string>manual</string>
 	<key>teamID</key>
-	<string>5LBP9YR5SD</string>
+	<string>93C9M7982M</string>
 	<key>uploadSymbols</key>
 	<true/>
 </dict>

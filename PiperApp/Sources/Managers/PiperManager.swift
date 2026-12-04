@@ -124,12 +124,14 @@ class PiperManager {
     
     func install(paths: FileManager.ModelPaths?,
                  catalogKey: String? = nil,
+                 labels: VoiceLabels? = nil,
                  encoder: URL? = nil,
                  decoder: URL? = nil) async {
         do {
             await audioUnit.disconnect()
             try FileManager.default.install(paths: paths,
                                             catalogKey: catalogKey,
+                                            labels: labels,
                                             encoder: encoder,
                                             decoder: decoder)
             AVSpeechSynthesisProviderVoice.updateSpeechVoices()
@@ -144,10 +146,13 @@ class PiperManager {
     /// the paths' model is an anchor with no file behind it; its split
     /// parts sit at the derived encoder/decoder URLs and are passed
     /// through so the install stores them instead of a full model.
-    func installDownloaded(paths: FileManager.ModelPaths, catalogKey: String?) async {
+    func installDownloaded(paths: FileManager.ModelPaths,
+                           catalogKey: String?,
+                           labels: VoiceLabels? = nil) async {
         let splitsOnly = !FileManager.default.fileExists(atPath: paths.model.path) && paths.hasSplitModel
         await install(paths: paths,
                       catalogKey: catalogKey,
+                      labels: labels,
                       encoder: splitsOnly ? paths.encoder : nil,
                       decoder: splitsOnly ? paths.decoder : nil)
         try? FileManager.default.removeItem(at: paths.json)

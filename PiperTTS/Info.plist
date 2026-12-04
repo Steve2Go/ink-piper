@@ -22,15 +22,15 @@
 			<array>
 				<dict>
 					<key>description</key>
-					<string>pipertts</string>
+					<string>Ink More Voices</string>
 					<key>manufacturer</key>
-					<string>pipr</string>
+					<string>InkR</string>
 					<key>name</key>
-					<string>piper: pipertts</string>
+					<string>Ink: More Voices</string>
 					<key>sandboxSafe</key>
 					<true/>
 					<key>subtype</key>
-					<string>pipr</string>
+					<string>inkv</string>
 					<key>tags</key>
 					<array>
 						<string>Speech Synthesizer</string>

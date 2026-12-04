@@ -14,7 +14,7 @@ struct AboutLibView: View {
                 VStack {
                     Text(libTitle)
                         .bold()
-                    PiperAsset.Assets.github.swiftUIImage
+                    Image("github")
                         .resizable()
                         .tint(Color.white)
                         .frame(width: 40, height: 40)

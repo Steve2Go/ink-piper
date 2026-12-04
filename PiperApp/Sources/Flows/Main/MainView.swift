@@ -49,7 +49,7 @@ struct MainView: View {
             Image(systemName: icon)
                 .accessibilityHidden(true)
             Text(attributedText)
-                .font(.title2)
+                .font(.body)
         }
     }
 
@@ -71,7 +71,7 @@ struct MainView: View {
                     } label: {
                         HStack {
                             Text(group.code.localizedLanguageFromCode)
-                                .font(.title2)
+                                .font(.body)
                             Spacer()
                             Text("\(group.models.count)")
                                 .font(.body)
@@ -88,7 +88,7 @@ struct MainView: View {
                                                             delegate: hostModel))
                     } label: {
                         Text(model.modelTitle)
-                            .font(.title2)
+                            .font(.body)
                     }
                 }
             }
@@ -106,13 +106,13 @@ struct MainView: View {
                 HStack {
                     ProgressView()
                     Text("loading_voices")
-                        .font(.title2)
+                        .font(.body)
                 }
             }
         case .failed:
             Section {
                 Text("catalog_load_failed")
-                    .font(.title2)
+                    .font(.body)
                 Button("retry") {
                     hostModel.loadVoices()
                 }
@@ -124,7 +124,7 @@ struct MainView: View {
                         LanguageVoicesView(hostModel: hostModel, languageCode: code)
                     } label: {
                         Text(code.localizedLanguageFromCode)
-                            .font(.title2)
+                            .font(.body)
                     }
                 }
             }
@@ -141,7 +141,7 @@ struct MainView: View {
         if results.isEmpty {
             Section {
                 Text("no_voices")
-                    .font(.title2)
+                    .font(.body)
             }
         } else {
             Section {

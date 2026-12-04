@@ -41,6 +41,11 @@ extension String {
     }
 
     var localizedLanguageFromCode: String {
+        // A named group from the catalog ("English, various") is shown
+        // as written; language codes never contain spaces or commas.
+        if contains(" ") || contains(",") {
+            return self
+        }
         if let name = Locale.current.localizedString(forIdentifier: self) {
             return name
         }

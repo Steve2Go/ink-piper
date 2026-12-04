@@ -90,10 +90,6 @@ fastlane/test_output
 # https://github.com/johnno1962/injectionforxcode
 
 iOSInjectionProject/
-# Tuist
-Derived
-Piper.xcodeproj
-Piper.xcworkspace
 BuildOutput
 .swiftpm
 fastlane/swift

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Ihor Shevchuk
 
 import XCTest
-@testable import Piper
+@testable import InkMoreVoices
 import PiperAppUtils
 import Foundation
 

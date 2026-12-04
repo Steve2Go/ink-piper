@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Ihor Shevchuk
 
+import AVFoundation
 import Foundation
 import Combine
 import PiperAppUtils
@@ -48,6 +49,16 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
         return "\(family)_\(components[1].uppercased())"
     }
 
+    /// The group an installed voice is listed under: the catalog's
+    /// named group when it has one (stored with the install), else
+    /// its language. Nil when the config has no parseable language.
+    static func languageGroupKey(for model: FileManager.ModelPaths) -> String? {
+        if let group = model.labels?.group {
+            return group
+        }
+        return model.info.map { canonicalLanguageCode($0.language.code) }
+    }
+
     private static func makeViewModel(installed: [FileManager.ModelPaths]) -> MainViewModel {
         let sorted = installed.sorted(by: { model1, model2 in
             return model1.modelTitle < model2.modelTitle
@@ -55,8 +66,8 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
         var byLanguage: [String: [FileManager.ModelPaths]] = [:]
         var ungrouped: [FileManager.ModelPaths] = []
         for model in sorted {
-            if let code = model.info?.language.code {
-                byLanguage[canonicalLanguageCode(code), default: []].append(model)
+            if let key = languageGroupKey(for: model) {
+                byLanguage[key, default: []].append(model)
             } else {
                 ungrouped.append(model)
             }
@@ -76,9 +87,10 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
             do {
                 let voices = try await self.loader.loadVoices()
                 self.catalogVoices = voices
+                Self.syncSystemVoiceNames(with: voices)
                 self.loader.checkForUpdates(voices: voices, installed: self.piper.installedVoices)
                 self.languages = Dictionary(grouping: voices) { voice in
-                    Self.canonicalLanguageCode(voice.language.code)
+                    voice.languageGroup ?? Self.canonicalLanguageCode(voice.language.code)
                 }
                 let codes = self.languages.keys
                     .sorted(by: { lang1, lang2 in
@@ -93,6 +105,21 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
                     self.updateCatalog(codes: [], state: .failed)
                 }
             }
+        }
+    }
+
+    /// Installed voices keep the catalog's names for their system
+    /// voices. When the catalog renames something (or a voice was
+    /// installed before it had names), store the new names and ask
+    /// the system to re-read the voice list.
+    private static func syncSystemVoiceNames(with voices: [Voice]) {
+        var labelsByKey: [String: VoiceLabels] = [:]
+        for voice in voices {
+            labelsByKey[voice.key] = voice.systemLabels
+        }
+        let keys = Set(voices.map(\.key))
+        if FileManager.ModelPaths.updateLabels(labelsByKey, catalogKeys: keys) {
+            AVSpeechSynthesisProviderVoice.updateSpeechVoices()
         }
     }
 
@@ -153,6 +180,10 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
 
     static func resolvedLanguageCode(for code: String,
                                      catalogLanguageCodes: Set<String>) -> String {
+        // A named group ("English, various") is already a catalog key.
+        if catalogLanguageCodes.contains(code) {
+            return code
+        }
         let canonical = canonicalLanguageCode(code)
         if catalogLanguageCodes.contains(canonical) {
             return canonical
@@ -187,7 +218,7 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
             VoiceItemHostModel.installedPaths(for: voice, in: installed)
         })
         return installed.filter { model in
-            guard let code = model.info?.language.code else {
+            guard let code = languageGroupKey(for: model) else {
                 return false
             }
             guard resolvedLanguageCode(for: code,

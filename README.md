@@ -1,3 +1,10 @@
+> **Ink: More Voices** is a fork of [Piper App for Apple platforms](https://github.com/piper-tts-apps/piper-app-apple)
+> by Ihor Shevchuk, modified from December 2026: renamed with its own identifiers, a curated voice list
+> (`voices.json`, built by `Scripts/curate_voices.py`), readable names and languages for the voices inside
+> packs, smaller text, and a plain Xcode project (`InkMoreVoices.xcodeproj`) in place of Tuist.
+> Licences are unchanged: see [LICENSES.md](LICENSES.md). The build instructions below describe the
+> original project; for this fork, open `InkMoreVoices.xcodeproj` and build the `InkMoreVoices` scheme.
+
 <p align="center">
   <a href="https://apps.apple.com/us/app/piper-neural-tts/id6759636010">
     <img src="PiperApp/Resources/piper_apple_app_logo.png" width="130"><br>

@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Ihor Shevchuk
 
 import XCTest
-@testable import Piper
+@testable import InkMoreVoices
 import PiperAppUtils
 import Foundation
 
@@ -11,17 +11,17 @@ import Foundation
 /// the lookup says otherwise.
 ///
 /// Ground truth (macOS registry, 2026-11-07, Piper voices installed):
-///   dev.ihor-shevchuk.piper.pipertts.cori>0<high>0<22050.0>0<en_GB>0<1
-///   dev.ihor-shevchuk.piper.pipertts.thorsten>0<high>0<22050.0>0<de_DE>0<1
-///   dev.ihor-shevchuk.piper.pipertts.news_tts>0<medium>0<22050.0>0<id_ID>0<1
+///   com.srgim.inkvoices.tts.cori>0<high>0<22050.0>0<en_GB>0<1
+///   com.srgim.inkvoices.tts.thorsten>0<high>0<22050.0>0<de_DE>0<1
+///   com.srgim.inkvoices.tts.news_tts>0<medium>0<22050.0>0<id_ID>0<1
 /// i.e. the system prefixes the provider voice id with the speech
-/// extension's bundle id (dev.ihor-shevchuk.piper.pipertts), which is
-/// the app bundle id (dev.ihor-shevchuk.piper) + ".pipertts" — NOT
-/// "dev.ihor-shevchuk.piperapp.pipertts". Edon (sq_AL, medium, 22050,
+/// extension's bundle id (com.srgim.inkvoices.tts), which is
+/// the app bundle id (com.srgim.inkvoices) + ".tts" — NOT
+/// "com.srgim.inkvoicesapp.tts". Edon (sq_AL, medium, 22050,
 /// single speaker) is registered the same way on Ihor's iPhone and
 /// listed under piper in the VoiceOver voices list, so the helper
 /// must construct
-///   dev.ihor-shevchuk.piper.pipertts.edon>0<medium>0<22050.0>0<sq_AL>0<1
+///   com.srgim.inkvoices.tts.edon>0<medium>0<22050.0>0<sq_AL>0<1
 /// for it.
 final class SystemVoiceVisibilityTests: XCTestCase {
 
@@ -104,19 +104,19 @@ final class SystemVoiceVisibilityTests: XCTestCase {
     func testSystemIdentifierHasProviderPrefix() throws {
         let info = try singleSpeakerInfo
         XCTAssertEqual(SystemVoiceVisibility.systemIdentifier(for: info, speakerId: 0),
-                       "dev.ihor-shevchuk.piper.pipertts.\(info.voiceId)")
+                       "com.srgim.inkvoices.tts.\(info.voiceId)")
     }
 
     func testSystemIdentifierForEdonMatchesRealRegistryIdentifier() throws {
         let info = try edonInfo
         XCTAssertEqual(SystemVoiceVisibility.systemIdentifier(for: info, speakerId: 0),
-                       "dev.ihor-shevchuk.piper.pipertts.edon>0<medium>0<22050.0>0<sq_AL>0<1")
+                       "com.srgim.inkvoices.tts.edon>0<medium>0<22050.0>0<sq_AL>0<1")
     }
 
     func testSystemIdentifierForCoriMatchesRealRegistryIdentifier() throws {
         let info = try coriHighInfo
         XCTAssertEqual(SystemVoiceVisibility.systemIdentifier(for: info, speakerId: 0),
-                       "dev.ihor-shevchuk.piper.pipertts.cori>0<high>0<22050.0>0<en_GB>0<1")
+                       "com.srgim.inkvoices.tts.cori>0<high>0<22050.0>0<en_GB>0<1")
     }
 
     func testIsVisibleWhenLookupFindsIdentifier() throws {
@@ -133,13 +133,13 @@ final class SystemVoiceVisibilityTests: XCTestCase {
         let info = try twoSpeakerInfo
         var probed: String?
         _ = SystemVoiceVisibility.isVisible(modelInfo: info, speakerId: 1, lookup: { probed = $0; return true })
-        XCTAssertEqual(probed, "dev.ihor-shevchuk.piper.pipertts.\(info.voiceId)\(Constants.speakerIdSeparator)1")
+        XCTAssertEqual(probed, "com.srgim.inkvoices.tts.\(info.voiceId)\(Constants.speakerIdSeparator)1")
     }
 
     func testIsVisibleProbesTheRealEdonIdentifier() throws {
         let info = try edonInfo
         var probed: String?
         _ = SystemVoiceVisibility.isVisible(modelInfo: info, speakerId: 0, lookup: { probed = $0; return true })
-        XCTAssertEqual(probed, "dev.ihor-shevchuk.piper.pipertts.edon>0<medium>0<22050.0>0<sq_AL>0<1")
+        XCTAssertEqual(probed, "com.srgim.inkvoices.tts.edon>0<medium>0<22050.0>0<sq_AL>0<1")
     }
 }

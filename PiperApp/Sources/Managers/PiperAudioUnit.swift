@@ -81,8 +81,8 @@ class PiperAudioUnit {
     func connect() async {
         Log.debug("Connecting audio unit...")
         let componentDescription = AudioComponentDescription(componentType: kAudioUnitType_SpeechSynthesizer,
-                                                             componentSubType: "pipr".audioComponentOSType,
-                                                             componentManufacturer: "pipr".audioComponentOSType,
+                                                             componentSubType: "inkv".audioComponentOSType,
+                                                             componentManufacturer: "InkR".audioComponentOSType,
                                                              componentFlags: AudioComponentFlags([.sandboxSafe, .isV3AudioUnit]).rawValue,
                                                              componentFlagsMask: AudioComponentFlags([.sandboxSafe, .isV3AudioUnit]).rawValue
         )

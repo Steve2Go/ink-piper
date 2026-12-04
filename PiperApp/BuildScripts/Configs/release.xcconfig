@@ -4,5 +4,5 @@ ENABLE_TESTABILITY = NO
 LLVM_LTO = YES
 ENABLE_HARDENED_RUNTIME = YES
 
-CODE_SIGN_IDENTITY[sdk=iphoneos*] = iPhone Distribution
-CODE_SIGN_IDENTITY[sdk=macosx*] = 3rd Party Mac Developer Application
+CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Development
+CODE_SIGN_IDENTITY[sdk=macosx*] = Apple Development

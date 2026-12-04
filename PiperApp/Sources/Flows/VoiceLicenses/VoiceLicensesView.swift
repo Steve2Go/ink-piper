@@ -11,7 +11,7 @@ struct VoiceLicensesView: View {
     @ViewBuilder
     private func voiceRow(_ voice: Voice) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(voice.name.capitalized + " " + voice.quality)
+            Text(voice.title)
                 .font(.headline)
             Text("\("voice_license".localized): \(voice.license ?? "license_unknown".localized)")
             if let modelLicense = voice.modelLicense {

@@ -13,6 +13,8 @@ struct VoiceItemView: View {
     var voice: Voice {
         hostModel.viewModel.voice
     }
+    /// Longest list of pack voices a row spells out before "+ N more".
+    private static let maxListedSpeakers = 8
 
     @ViewBuilder
     private func imageView(systemName: String) -> some View {
@@ -169,7 +171,12 @@ struct VoiceItemView: View {
     }
 
     var body: some View {
-        let voiceTitle = voice.name.capitalized + " " + voice.quality + " "
+        let voiceTitle = voice.title + " "
+        let speakerLabels = voice.speakerLabels
+        let shownSpeakers = speakerLabels.prefix(Self.maxListedSpeakers)
+        let hiddenSpeakers = speakerLabels.count - shownSpeakers.count
+        let speakersSuffix = speakerLabels.isEmpty ? "" : ", \(speakerLabels.count) voices: "
+            + shownSpeakers.joined(separator: ", ")
         let languageName = voice.language.code.localizedLanguageFromCode
         let baseAccessibilityLabel = showsLanguage ? voiceTitle + languageName : voiceTitle
         let licenseSuffix = voice.license.map {
@@ -181,7 +188,7 @@ struct VoiceItemView: View {
         let downloadingSuffix = isDownloading ? ", \("downloading".localized)" : ""
         let showsNotVisible = hostModel.isInstalled(voice) && !hostModel.viewModel.isSystemVoiceVisible
         let visibilitySuffix = showsNotVisible ? ", \("not_available_to_voiceover".localized)" : ""
-        let accessibilityLabel = baseAccessibilityLabel + licenseSuffix + updateSuffix + downloadingSuffix + visibilitySuffix
+        let accessibilityLabel = baseAccessibilityLabel + speakersSuffix + licenseSuffix + updateSuffix + downloadingSuffix + visibilitySuffix
         let accessibilityValue = isDownloading ? "\(Int(hostModel.viewModel.downloadProgress * 100))%" : ""
         // "Double tap for details" only fits an installed voice: its
         // row is a navigation link. A catalog row has no detail screen
@@ -193,23 +200,41 @@ struct VoiceItemView: View {
             VStack {
                 HStack {
                     Text(voiceTitle)
-                        .font(.title)
+                        .font(.headline)
                     Spacer()
                 }
                 HStack {
                     if showsLanguage {
                         Text(languageName + " · " + voice.voiceSizeString)
-                            .font(.body)
+                            .font(.subheadline)
                     } else {
                         Text(voice.voiceSizeString)
-                            .font(.body)
+                            .font(.subheadline)
                     }
                     Spacer()
+                }
+                if !speakerLabels.isEmpty {
+                    // A pack installs several system voices: name them,
+                    // indented under the pack, so the user knows what
+                    // will appear in the system voice list.
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(Array(shownSpeakers.enumerated()), id: \.offset) { _, label in
+                            Text(label)
+                        }
+                        if hiddenSpeakers > 0 {
+                            Text("+ \(hiddenSpeakers) more")
+                        }
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.leading, 16)
+                    .padding(.vertical, 2)
                 }
                 if showsUpdate {
                     HStack {
                         Text("update_available")
-                            .font(.subheadline)
+                            .font(.footnote)
                             .foregroundColor(.accentColor)
                         Spacer()
                     }
@@ -219,7 +244,7 @@ struct VoiceItemView: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundColor(.orange)
                         Text("not_available_to_voiceover")
-                            .font(.subheadline)
+                            .font(.footnote)
                             .foregroundColor(.orange)
                         Spacer()
                     }
@@ -227,7 +252,7 @@ struct VoiceItemView: View {
                 if let license = voice.license {
                     HStack {
                         Text("\("voice_license".localized): \(license)")
-                            .font(.subheadline)
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                         Spacer()
                     }

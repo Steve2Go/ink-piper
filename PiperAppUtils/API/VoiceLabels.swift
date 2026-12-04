@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: MIT
+
+import Foundation
+
+/// Readable names for an installed voice, taken from the voice catalog
+/// and stored with the install so the speech extension can name the
+/// system voices without the catalog. All fields are optional: a voice
+/// with none of them keeps the names from its model config.
+public struct VoiceLabels: Codable, Equatable, Sendable {
+    /// Name of a one-voice model, in place of the config's dataset name.
+    public var name: String?
+    /// Short pack name appended to each speaker of a multi-voice
+    /// model, e.g. "Prudence (Semaine)".
+    public var pack: String?
+    /// Name per speaker key of a multi-voice model.
+    public var speakers: [String: String]?
+    /// System language per speaker key (BCP 47, e.g. "en-AU"), for a
+    /// pack whose speakers don't all share the model's language. A
+    /// speaker without one is registered under the model's language.
+    public var speakerLanguages: [String: String]?
+    /// Name of the group the app lists this voice under, in place of
+    /// the model's language (e.g. "English, various").
+    public var group: String?
+
+    public init(name: String? = nil,
+                pack: String? = nil,
+                speakers: [String: String]? = nil,
+                speakerLanguages: [String: String]? = nil,
+                group: String? = nil) {
+        self.name = name
+        self.pack = pack
+        self.speakers = speakers
+        self.speakerLanguages = speakerLanguages
+        self.group = group
+    }
+
+    public var isEmpty: Bool {
+        name == nil && pack == nil && group == nil
+            && (speakers?.isEmpty ?? true) && (speakerLanguages?.isEmpty ?? true)
+    }
+
+    /// The system language of one speaker of a multi-voice model.
+    public static func speakerLanguage(forKey key: String,
+                                       labels: VoiceLabels?,
+                                       modelLanguage: String) -> String {
+        labels?.speakerLanguages?[key] ?? modelLanguage
+    }
+
+    /// The system voice name of a one-voice model.
+    public static func voiceName(for info: ModelInfo, labels: VoiceLabels?) -> String {
+        labels?.name ?? info.name.capitalized
+    }
+
+    /// The system voice name of one speaker of a multi-voice model.
+    public static func speakerName(forKey key: String, labels: VoiceLabels?) -> String {
+        let name = labels?.speakers?[key] ?? key.capitalized
+        guard let pack = labels?.pack, !pack.isEmpty else {
+            return name
+        }
+        return "\(name) (\(pack))"
+    }
+}

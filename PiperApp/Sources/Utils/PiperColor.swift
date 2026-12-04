@@ -1,13 +1,19 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Ihor Shevchuk
 
-import Foundation
+#if os(macOS)
+import AppKit
+typealias PlatformColor = NSColor
+#else
+import UIKit
+typealias PlatformColor = UIColor
+#endif
 
-extension PiperColors.Color {
-    static var colorOfText: PiperColors.Color {
+extension PlatformColor {
+    static var colorOfText: PlatformColor {
 #if os(macOS)
         return .textColor
-#elseif os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+#else
         return .label
 #endif
     }

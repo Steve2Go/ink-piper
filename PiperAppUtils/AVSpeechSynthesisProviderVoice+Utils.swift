@@ -6,17 +6,21 @@ import AVFAudio
 extension AVSpeechSynthesisProviderVoice {
     public static var supportedVoices: [AVSpeechSynthesisProviderVoice] {
 
-        let installedModels = ModelInfo.installedModels
-        if installedModels.isEmpty {
+        let installedPaths = FileManager.ModelPaths.installedModels.filter { $0.info != nil }
+        if installedPaths.isEmpty {
             return []
         }
 
-        let result = installedModels.flatMap { installedModel in
+        let result = installedPaths.flatMap { paths -> [AVSpeechSynthesisProviderVoice] in
+            guard let installedModel = paths.info else {
+                return []
+            }
+            let labels = paths.labels
             let languageCode = "\(installedModel.language.family)-\(installedModel.language.region)"
 
             if installedModel.numberOfSpeakers <= 1 || installedModel.speakers.isEmpty {
                 return [
-                    AVSpeechSynthesisProviderVoice(name: installedModel.name.capitalized,
+                    AVSpeechSynthesisProviderVoice(name: VoiceLabels.voiceName(for: installedModel, labels: labels),
                                                    identifier: installedModel.voiceId,
                                                    primaryLanguages: [languageCode],
                                                    supportedLanguages: [languageCode]
@@ -25,10 +29,13 @@ extension AVSpeechSynthesisProviderVoice {
             }
 
             return installedModel.speakers.map { (name, id) in
-                AVSpeechSynthesisProviderVoice(name: name.capitalized,
-                                               identifier: "\(installedModel.voiceId)\(Constants.speakerIdSeparator)\(id)",
-                                               primaryLanguages: [languageCode],
-                                               supportedLanguages: [languageCode]
+                let speakerLanguage = VoiceLabels.speakerLanguage(forKey: name,
+                                                                  labels: labels,
+                                                                  modelLanguage: languageCode)
+                return AVSpeechSynthesisProviderVoice(name: VoiceLabels.speakerName(forKey: name, labels: labels),
+                                                      identifier: "\(installedModel.voiceId)\(Constants.speakerIdSeparator)\(id)",
+                                                      primaryLanguages: [speakerLanguage],
+                                                      supportedLanguages: [speakerLanguage]
                 )
             }
         }

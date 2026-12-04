@@ -91,7 +91,9 @@ class VoiceHostModel: @unchecked Sendable, ObservableObject {
                         await loader.updateDownloadProgress(value, for: voice.key)
 
                     case .finished(let modelPath):
-                        await self.piper.installDownloaded(paths: modelPath, catalogKey: voice.key)
+                        await self.piper.installDownloaded(paths: modelPath,
+                                                           catalogKey: voice.key,
+                                                           labels: voice.systemLabels)
                         self.delegate?.modelDidChange()
                     }
                 }

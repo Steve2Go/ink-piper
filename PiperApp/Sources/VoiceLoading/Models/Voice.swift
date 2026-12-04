@@ -30,6 +30,28 @@ class Voice: Decodable {
     /// `voiceSize` sums `files`, so two extra `.onnx` entries there
     /// would corrupt both.
     let split: VoiceSplit?
+    /// The name shown in the voice list in place of `name` + `quality`,
+    /// from the catalog's `display_name` field (e.g. a pack of several
+    /// voices named as a pack). Optional: most entries have none.
+    let displayName: String?
+    /// The speakers inside a multi-speaker model (catalog field
+    /// `speaker_id_map`, speaker key -> id). Each one is installed as
+    /// its own system voice. Optional and, like `variants`, excluded
+    /// from Equatable and Hashable.
+    let speakers: [String: Int]?
+    /// Readable labels for speakers, keyed like `speakers` (catalog
+    /// field `speaker_names`). A speaker without one shows its key.
+    let speakerNames: [String: String]?
+    /// Short pack name added to each speaker's system voice name
+    /// (catalog field `pack_name`), e.g. "Prudence (Semaine)".
+    let packName: String?
+    /// Name of the group this voice is listed under in place of its
+    /// language (catalog field `language_group`), for a pack whose
+    /// voices span several language variants.
+    let languageGroup: String?
+    /// System language per speaker key, BCP 47 (catalog field
+    /// `speaker_languages`).
+    let speakerLanguages: [String: String]?
 
     /// Builds a voice without decoding a catalog entry. Used for
     /// installed-only voices, which have a model config but no
@@ -44,7 +66,13 @@ class Voice: Decodable {
          modelLicense: String? = nil,
          trainingData: TrainingData? = nil,
          variants: [String: VoiceVariant]? = nil,
-         split: VoiceSplit? = nil) {
+         split: VoiceSplit? = nil,
+         displayName: String? = nil,
+         speakers: [String: Int]? = nil,
+         speakerNames: [String: String]? = nil,
+         packName: String? = nil,
+         languageGroup: String? = nil,
+         speakerLanguages: [String: String]? = nil) {
         self.key = key
         self.name = name
         self.quality = quality
@@ -55,6 +83,12 @@ class Voice: Decodable {
         self.trainingData = trainingData
         self.variants = variants
         self.split = split
+        self.displayName = displayName
+        self.speakers = speakers
+        self.speakerNames = speakerNames
+        self.packName = packName
+        self.languageGroup = languageGroup
+        self.speakerLanguages = speakerLanguages
     }
 
     struct VoiceVariant: Decodable {
@@ -78,6 +112,42 @@ class Voice: Decodable {
         case trainingData = "training_data"
         case variants
         case split
+        case displayName = "display_name"
+        case speakers = "speaker_id_map"
+        case speakerNames = "speaker_names"
+        case packName = "pack_name"
+        case languageGroup = "language_group"
+        case speakerLanguages = "speaker_languages"
+    }
+
+    /// The names this voice's system voices should carry, stored with
+    /// the install. Nil when the catalog gives none, so the names from
+    /// the model config are used. A one-voice model takes its
+    /// `display_name`; a pack names its speakers instead.
+    var systemLabels: VoiceLabels? {
+        let isPack = (speakers?.count ?? 0) > 1
+        let labels = VoiceLabels(name: isPack ? nil : displayName,
+                                 pack: isPack ? packName : nil,
+                                 speakers: isPack ? speakerNames : nil,
+                                 speakerLanguages: isPack ? speakerLanguages : nil,
+                                 group: languageGroup)
+        return labels.isEmpty ? nil : labels
+    }
+
+    /// The name shown for this voice in lists.
+    var title: String {
+        displayName ?? (name.capitalized + " " + quality)
+    }
+
+    /// The voices inside a multi-speaker model, in speaker-id order,
+    /// labelled for display. Empty for an ordinary one-voice model.
+    var speakerLabels: [String] {
+        guard let speakers, speakers.count > 1 else {
+            return []
+        }
+        return speakers.sorted { $0.value < $1.value }.map { key, _ in
+            speakerNames?[key] ?? key.capitalized
+        }
     }
 
     /// The INT8 build of this voice, when the catalog offers one.

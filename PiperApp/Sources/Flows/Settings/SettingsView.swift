@@ -97,10 +97,6 @@ struct SettingsView: View {
                 }
 
                 InfoViewRow(title: "app_version".localized, value: hostModel.viewModel.appVersion)
-
-                if let feedbackURL = URL(string: "mailto:piper-feedback@ihor-shevchuk.dev?subject=Piper%20feedback") {
-                    Link("share_feedback", destination: feedbackURL)
-                }
             }
             .navigationTitle("settings")
         } // NavigationStack

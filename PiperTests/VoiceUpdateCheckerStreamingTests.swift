@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Ihor Shevchuk
 
 import XCTest
-@testable import Piper
+@testable import InkMoreVoices
 import Foundation
 
 /// Streaming voices setting cases for `VoiceUpdateCheckerTests`

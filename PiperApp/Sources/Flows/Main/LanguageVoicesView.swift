@@ -26,11 +26,11 @@ struct LanguageVoicesView: View {
         List {
             if voices.isEmpty {
                 Text("no_voices")
-                    .font(.title2)
+                    .font(.body)
             } else {
                 Section {
                     Text("warning_not_tested_voices")
-                        .font(.title2)
+                        .font(.body)
                         .accessibilityHidden(false)
                 }
                 Section {
@@ -40,7 +40,7 @@ struct LanguageVoicesView: View {
                 }
                 Section {
                     Text("warning_big_voice_files")
-                        .font(.title2)
+                        .font(.body)
                         .accessibilityHidden(false)
                 }
             }
