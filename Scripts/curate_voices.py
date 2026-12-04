@@ -44,12 +44,20 @@ INCLUDED = {
     # CC-BY-NC-SA-4.0: non-commercial use only, attribution, share-alike.
     "en_GB-semaine-medium",
 }
+# The same, by voice name: every language's build of these voices is kept.
+INCLUDED_NAMES = {
+    # CC-BY-NC-SA-4.0 (model licence): non-commercial use only.
+    "miro",
+    "sa_miro",
+    "sa_miro_v2",
+}
 
 # Extra fields this app understands, added to catalog entries:
 #   display_name   shown in the voice list instead of "<Name> <quality>"
 #   speaker_names  label per speaker key, for the voices inside a pack
 #   pack_name      short name added to each pack voice in the system voice
 #                  list, e.g. "Prudence (Semaine)"
+#   speaker_details    extra description per speaker key, shown in the app only
 #   language_group     list the voice under this name instead of its language
 #   speaker_languages  system language (BCP 47) per speaker key of a pack
 # display_name of a one-voice model, and speaker_names/pack_name of a pack,
@@ -94,24 +102,71 @@ def vctk_extras(speaker_ids) -> dict:
         if key in info
     }
     return {
+        "display_name": "English International Voice Pack (VCTK Project)",
         "language_group": "English, various",
         "speaker_names": vctk_speaker_names(speaker_ids, info),
+        "speaker_details": vctk_speaker_details(speaker_ids, info),
         "speaker_languages": languages,
     }
 
 
+# VCTK's speakers are anonymous, so each gets an invented first name that
+# suits their gender and accent, followed by the corpus id: "Isla (p264)".
+# Names are handed out in speaker-id order within each accent and gender, so
+# they stay the same from one build of the list to the next. Never reorder or
+# remove a name: add new ones at the end.
+VCTK_NAMES = {
+    ("English", "F"): "Alice Beatrice Charlotte Eleanor Emily Florence Georgia Harriet Imogen"
+                      " Jessica Lucy Matilda Olivia Phoebe Rosie Sophie Victoria Zara",
+    ("English", "M"): "Alfie Arthur Benjamin Charles Edward Freddie George Harry Henry Jack"
+                      " James Oliver Oscar Thomas William",
+    ("American", "F"): "Abigail Addison Ashley Avery Brianna Brooke Chloe Emma Grace Hailey"
+                       " Hannah Kayla Madison Megan Natalie Savannah Taylor",
+    ("American", "M"): "Austin Brandon Logan Tyler",
+    ("Scottish", "F"): "Ailsa Eilidh Isla Kirsty Morag",
+    ("Scottish", "M"): "Alasdair Angus Callum Craig Duncan Euan Fergus Finlay Fraser Gregor"
+                       " Hamish Lachlan Malcolm Rory",
+    ("Irish", "F"): "Aoife Ciara Niamh Orla Roisin Sinead",
+    ("Irish", "M"): "Cian Conor Declan",
+    ("NorthernIrish", "F"): "Aisling Catriona Erin Maeve",
+    ("NorthernIrish", "M"): "Eoin Ronan",
+    ("Canadian", "F"): "Claire Danielle Jenna Mackenzie Paige",
+    ("Canadian", "M"): "Ethan Liam Nathan",
+    ("SouthAfrican", "F"): "Anika Lerato Thandi",
+    ("SouthAfrican", "M"): "Pieter",
+    ("Indian", "F"): "Priya",
+    ("Indian", "M"): "Arjun Rohan",
+    ("Australian", "M"): "Cooper Mitchell",
+    ("Welsh", "F"): "Cerys",
+    ("NewZealand", "F"): "Aroha",
+}
+
+
 def vctk_speaker_names(speaker_ids, info) -> dict[str, str]:
+    pools = {group: names.split() for group, names in VCTK_NAMES.items()}
+    every_name = [name for names in pools.values() for name in names]
+    assert len(every_name) == len(set(every_name)), "VCTK_NAMES repeats a name"
     names = {}
+    used: dict[tuple, int] = {}
+    for key in sorted(k for k in speaker_ids if k in info):
+        group = (info[key]["accent"], info[key]["gender"])
+        index = used.get(group, 0)
+        used[group] = index + 1
+        # Fails loudly if a pool is too short, rather than reusing a name.
+        names[key] = f"{pools[group][index]} ({key})"
+    return names
+
+
+def vctk_speaker_details(speaker_ids, info) -> dict[str, str]:
+    details = {}
     for key in speaker_ids:
         speaker = info.get(key)
         if not speaker:
-            continue  # not in speaker-info.txt: the app shows the bare id
+            continue
         accent = ACCENTS.get(speaker["accent"], speaker["accent"])
-        person = "woman" if speaker["gender"] == "F" else "man"
         region = speaker["region"].removeprefix("English").strip()
-        label = f"{key.capitalize()} \u2013 {accent} {person}"
-        names[key] = f"{label}, {region}" if region else label
-    return names
+        details[key] = f"{accent}, {region}" if region else accent
+    return details
 
 
 def main() -> None:
@@ -124,12 +179,21 @@ def main() -> None:
     kept = {
         key: voice
         for key, voice in sorted(catalog.items())
-        if (voice.get("license") in ALLOWED or key in INCLUDED) and key not in HIDDEN
+        if (
+            voice.get("license") in ALLOWED
+            or key in INCLUDED
+            or voice.get("name") in INCLUDED_NAMES
+        )
+        and key not in HIDDEN
     }
     for key, extra in EXTRAS.items():
         if key in kept:
             kept[key] = {**kept[key], **extra}
     for key, voice in kept.items():
+        if voice.get("name") in INCLUDED_NAMES and "display_name" not in voice:
+            # These models' own config files name themselves "working", which
+            # is what the system voice list would show: name them properly.
+            kept[key] = voice = {**voice, "display_name": voice["name"].replace("_", " ").title()}
         if voice.get("name") == "vctk":
             kept[key] = {**voice, **vctk_extras(voice["speaker_id_map"])}
     OUTPUT.write_text(

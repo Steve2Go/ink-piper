@@ -1,9 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@" : {
-
-    },
+    "%@" : {},
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -14,9 +12,7 @@
         }
       }
     },
-    "+ %@ more" : {
-
-    },
+    "+ %@ more" : {},
     "all_languages" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -132,6 +128,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "所有语言"
+          }
+        }
+      }
+    },
+    "app_help_forked_from" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forked from [Piper App](https://github.com/piper-tts-apps/piper-app-apple) for easier voice discovery by new users."
           }
         }
       }

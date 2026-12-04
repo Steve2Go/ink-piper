@@ -25,24 +25,12 @@ struct HelpView: View {
                              icon: "magnifyingglass")
                     helpItem(text: String(localized: "app_help_line_6"),
                              icon: "arrow.down.circle")
-#if os(iOS)
-                    helpItem(text: String(localized: "app_help_line_2_ios"),
-                             icon: "gearshape")
-                    helpItem(text: String(localized: "app_help_line_3_ios"),
-                             icon: "globe")
-#elseif os(macOS)
-                    helpItem(text: String(localized: "app_help_line_2_macos"),
-                             icon: "gearshape")
-                    helpItem(text: String(localized: "app_help_line_3_macos"),
-                             icon: "globe")
-#else
-#error("Unsupported platform")
-#endif
-                    helpItem(text: String(localized: "app_help_line_4"),
-                             icon: "magnifyingglass")
                     Divider()
                     helpItem(text: String(localized: "app_help_line_5"),
                              icon: "square.and.arrow.down")
+                    Divider()
+                    helpItem(text: String(localized: "app_help_forked_from"),
+                             icon: "arrow.triangle.branch")
                 }
                 .padding()
                 .font(.body)

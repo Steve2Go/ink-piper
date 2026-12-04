@@ -89,9 +89,16 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
                 self.catalogVoices = voices
                 Self.syncSystemVoiceNames(with: voices)
                 self.loader.checkForUpdates(voices: voices, installed: self.piper.installedVoices)
-                self.languages = Dictionary(grouping: voices) { voice in
-                    voice.languageGroup ?? Self.canonicalLanguageCode(voice.language.code)
+                var groups: [String: [Voice]] = [:]
+                for voice in voices {
+                    let primary = voice.languageGroup ?? Self.canonicalLanguageCode(voice.language.code)
+                    // A pack of mixed accents is also listed under each
+                    // language variant it has voices for.
+                    for group in voice.additionalLanguageGroups.union([primary]) {
+                        groups[group, default: []].append(voice)
+                    }
                 }
+                self.languages = groups
                 let codes = self.languages.keys
                     .sorted(by: { lang1, lang2 in
                         return lang1.localizedLanguageFromCode < lang2.localizedLanguageFromCode
@@ -241,7 +248,9 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
         guard !foldedQuery.isEmpty else {
             return []
         }
-        return languages.values.flatMap { $0 }
+        // The whole catalog, not the language groups: a voice listed
+        // under several groups must appear once.
+        return catalogVoices
             .filter { voice in
                 return voice.isSupported
             }

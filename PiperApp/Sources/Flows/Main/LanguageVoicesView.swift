@@ -35,7 +35,7 @@ struct LanguageVoicesView: View {
                 }
                 Section {
                     ForEach(voices, id: \.key) { voice in
-                        VoiceRowView(hostModel: hostModel, voice: voice)
+                        VoiceRowView(hostModel: hostModel, voice: voice, languageCode: languageCode)
                     }
                 }
                 Section {
@@ -46,5 +46,10 @@ struct LanguageVoicesView: View {
             }
         }
         .navigationTitle(languageCode.localizedLanguageFromCode)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                InkReaderButton()
+            }
+        }
     }
 }

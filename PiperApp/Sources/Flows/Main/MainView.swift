@@ -166,6 +166,9 @@ struct MainView: View {
             .searchable(text: $searchText, prompt: Text("search_voices"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
+                    InkReaderButton()
+                }
+                ToolbarItem(placement: .primaryAction) {
                     helpButtonView()
                 }
                 ToolbarItem(placement: .primaryAction) {
@@ -173,5 +176,43 @@ struct MainView: View {
                 }
             }
         }
+    }
+}
+
+/// Toolbar button that switches back to InkReader, the app these
+/// voices are installed for. InkReader answers the `inkreader-web`
+/// URL scheme. The button is hidden unless InkReader has left its
+/// marker in the app group the two apps share.
+struct InkReaderButton: View {
+    @Environment(\.openURL) private var openURL
+
+    /// InkReader sets this in its shared group every time it starts.
+    static var isInkReaderInstalled: Bool {
+        UserDefaults(suiteName: "group.com.srgim.inkreader")?.bool(forKey: "inkReaderInstalled") ?? false
+    }
+
+    var body: some View {
+        if Self.isInkReaderInstalled {
+            button
+        }
+    }
+
+    private var button: some View {
+        Button {
+            if let url = URL(string: "inkreader-web://open") {
+                openURL(url)
+            }
+        } label: {
+            Label {
+                Text(verbatim: "InkReader")
+            } icon: {
+                Image("ink.icon")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 22, height: 22)
+            }
+        }
+        .accessibilityLabel(Text(verbatim: "InkReader"))
     }
 }

@@ -96,3 +96,16 @@ fastlane/swift
 fastlane/FastlaneRunner
 vendor
 .bundle/config
+
+# Secrets: signing keys, certificates, profiles and API keys never belong here
+*.p8
+*.p12
+*.cer
+*.pem
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+fastlane/apikey.json
+**/apikey*.json
+secrets.json

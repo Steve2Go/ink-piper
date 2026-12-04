@@ -48,15 +48,23 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
 
     /// The system voice name of a one-voice model.
     public static func voiceName(for info: ModelInfo, labels: VoiceLabels?) -> String {
-        labels?.name ?? info.name.capitalized
+        labels?.name ?? info.name.voiceDisplayName
     }
 
     /// The system voice name of one speaker of a multi-voice model.
     public static func speakerName(forKey key: String, labels: VoiceLabels?) -> String {
-        let name = labels?.speakers?[key] ?? key.capitalized
+        let name = labels?.speakers?[key] ?? key.voiceDisplayName
         guard let pack = labels?.pack, !pack.isEmpty else {
             return name
         }
         return "\(name) (\(pack))"
+    }
+}
+
+extension String {
+    /// A voice or speaker name from a model config, made readable:
+    /// "northern_english_male" -> "Northern English Male".
+    public var voiceDisplayName: String {
+        replacingOccurrences(of: "_", with: " ").capitalized
     }
 }

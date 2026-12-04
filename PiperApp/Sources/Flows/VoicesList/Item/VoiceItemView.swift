@@ -10,6 +10,9 @@ struct VoiceItemView: View {
     /// Search results are a flat list without language sections, so
     /// their rows name the voice's language explicitly.
     var showsLanguage: Bool = false
+    /// The language group this row is listed under, if any: a pack
+    /// that spans several variants names its voices for this one.
+    var languageCode: String?
     var voice: Voice {
         hostModel.viewModel.voice
     }
@@ -172,10 +175,10 @@ struct VoiceItemView: View {
 
     var body: some View {
         let voiceTitle = voice.title + " "
-        let speakerLabels = voice.speakerLabels
+        let speakerLabels = voice.speakerLabels(inLanguage: languageCode)
         let shownSpeakers = speakerLabels.prefix(Self.maxListedSpeakers)
-        let hiddenSpeakers = speakerLabels.count - shownSpeakers.count
-        let speakersSuffix = speakerLabels.isEmpty ? "" : ", \(speakerLabels.count) voices: "
+        let hiddenSpeakers = voice.speakerCount - shownSpeakers.count
+        let speakersSuffix = speakerLabels.isEmpty ? "" : ", \(voice.speakerCount) voices: "
             + shownSpeakers.joined(separator: ", ")
         let languageName = voice.language.code.localizedLanguageFromCode
         let baseAccessibilityLabel = showsLanguage ? voiceTitle + languageName : voiceTitle

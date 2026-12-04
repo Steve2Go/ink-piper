@@ -233,6 +233,6 @@ extension FileManager.ModelPaths {
             return "Unknown"
         }
 
-        return "\(modelInfo.name.capitalized) \(modelInfo.language.code.localizedLanguageFromCode)"
+        return "\(modelInfo.name.voiceDisplayName) \(modelInfo.language.code.localizedLanguageFromCode)"
     }
 }

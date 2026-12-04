@@ -9,7 +9,7 @@ struct ModelInfoView: View {
     var detailed: Bool = false
     var body: some View {
         Section("app_voice_info") {
-            InfoViewRow(title: "model".localized, value: info.name.capitalized)
+            InfoViewRow(title: "model".localized, value: info.name.voiceDisplayName)
             InfoViewRow(title: "country".localized, value: info.language.country)
             InfoViewRow(title: "language".localized, value: info.language.language)
             if detailed {

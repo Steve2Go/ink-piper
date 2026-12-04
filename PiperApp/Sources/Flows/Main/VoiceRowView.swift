@@ -12,13 +12,17 @@ struct VoiceRowView: View {
     @ObservedObject var hostModel: MainHostModel
     let voice: Voice
     var showsLanguage = false
+    /// The language group this row is shown in, so a mixed-accent pack
+    /// names its voices for that variant first.
+    var languageCode: String?
 
     var body: some View {
         let item = VoiceItemView(hostModel: VoiceItemHostModel(piper: hostModel.piper,
                                                                loader: hostModel.loader,
                                                                voice: voice,
                                                                delegate: hostModel),
-                                 showsLanguage: showsLanguage)
+                                 showsLanguage: showsLanguage,
+                                 languageCode: languageCode)
         if let paths = hostModel.installedPaths(for: voice) {
             NavigationLink {
                 VoiceView(hostModel: VoiceHostModel(piper: hostModel.piper,

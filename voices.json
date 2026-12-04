@@ -1,4 +1,100 @@
 {
+ "ar_JO-sa_miro-high": {
+  "key": "ar_JO-sa_miro-high",
+  "name": "sa_miro",
+  "language": {
+   "code": "ar_JO",
+   "family": "ar",
+   "region": "JO",
+   "name_native": "العربية",
+   "name_english": "Arabic",
+   "country_english": "Jordan"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "ar/ar_JO/sa_miro/high/ar_JO-sa_miro-high.onnx": {
+    "size_bytes": 31818144,
+    "md5_digest": "aab12c967d55c166f18b85568188cde7"
+   },
+   "ar/ar_JO/sa_miro/high/ar_JO-sa_miro-high.onnx.json": {
+    "size_bytes": 4949,
+    "md5_digest": "bd42aeb920fcc77923ca76eb8fac1923"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "ar/ar_JO/sa_miro/high/ar_JO-sa_miro-high.int8.onnx",
+    "size_bytes": 18566248
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "ar/ar_JO/sa_miro/high/ar_JO-sa_miro-high.encoder.onnx",
+    "size_bytes": 28467497,
+    "md5_digest": "2ea6b0909c9afebb91a653d9dc235608"
+   },
+   "decoder": {
+    "model": "ar/ar_JO/sa_miro/high/ar_JO-sa_miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "49416e553b414d0edd0f66c147b57a1a"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Sa Miro"
+ },
+ "ar_JO-sa_miro_v2-high": {
+  "key": "ar_JO-sa_miro_v2-high",
+  "name": "sa_miro_v2",
+  "language": {
+   "code": "ar_JO",
+   "family": "ar",
+   "region": "JO",
+   "name_native": "العربية",
+   "name_english": "Arabic",
+   "country_english": "Jordan"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "ar/ar_JO/sa_miro_v2/high/ar_JO-sa_miro_v2-high.onnx": {
+    "size_bytes": 31818144,
+    "md5_digest": "8af26a6df7ae9bcd6f207bdec7584b60"
+   },
+   "ar/ar_JO/sa_miro_v2/high/ar_JO-sa_miro_v2-high.onnx.json": {
+    "size_bytes": 7346,
+    "md5_digest": "fbf8c7727f87e07816703a4822559af3"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "ar/ar_JO/sa_miro_v2/high/ar_JO-sa_miro_v2-high.int8.onnx",
+    "size_bytes": 18566247
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "ar/ar_JO/sa_miro_v2/high/ar_JO-sa_miro_v2-high.encoder.onnx",
+    "size_bytes": 28467497,
+    "md5_digest": "375e8d1e7047a4015004b8d77bf98bde"
+   },
+   "decoder": {
+    "model": "ar/ar_JO/sa_miro_v2/high/ar_JO-sa_miro_v2-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "7094827b8b7adeed79baf68bd87f60f7"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Sa Miro V2"
+ },
  "bg_BG-dimitar-medium": {
   "key": "bg_BG-dimitar-medium",
   "name": "dimitar",
@@ -752,6 +848,54 @@
    "license_raw": "CC0"
   },
   "license": "MIT"
+ },
+ "de_DE-miro-high": {
+  "key": "de_DE-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "de_DE",
+   "family": "de",
+   "region": "DE",
+   "name_native": "Deutsch",
+   "name_english": "German",
+   "country_english": "Germany"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "de/de_DE/miro/high/de_DE-miro-high.onnx": {
+    "size_bytes": 31854240,
+    "md5_digest": "22d26ebf2dc4afef4cf77623c4d1f0c4"
+   },
+   "de/de_DE/miro/high/de_DE-miro-high.onnx.json": {
+    "size_bytes": 7169,
+    "md5_digest": "593282f0fa076ec3a0873eb08ecd2a91"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "de/de_DE/miro/high/de_DE-miro-high.int8.onnx",
+    "size_bytes": 18584291
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "de/de_DE/miro/high/de_DE-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "f306705b39d3f17ad66f55f412e25267"
+   },
+   "decoder": {
+    "model": "de/de_DE/miro/high/de_DE-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "bcc7bae342ad33169dde4ee625c2fc67"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
  },
  "de_DE-mls-medium": {
   "key": "de_DE-mls-medium",
@@ -1733,6 +1877,54 @@
   },
   "license": "Custom (attribution required; commercial use permitted)"
  },
+ "en_GB-miro-high": {
+  "key": "en_GB-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "en_GB",
+   "family": "en",
+   "region": "GB",
+   "name_native": "English",
+   "name_english": "English",
+   "country_english": "Great Britain"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "en/en_GB/miro/high/en_GB-miro-high.onnx": {
+    "size_bytes": 31854258,
+    "md5_digest": "4d6dab7d40e06ff2212184ec569c608d"
+   },
+   "en/en_GB/miro/high/en_GB-miro-high.onnx.json": {
+    "size_bytes": 7185,
+    "md5_digest": "19346838ddc9e486a23bc1c5d93b7406"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "en/en_GB/miro/high/en_GB-miro-high.int8.onnx",
+    "size_bytes": 18584305
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "en/en_GB/miro/high/en_GB-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "0105d78623a7a0a3de90fd896cb7260b"
+   },
+   "decoder": {
+    "model": "en/en_GB/miro/high/en_GB-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "b90b2a54aea19d2399ba0ae85b68b344"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
+ },
  "en_GB-northern_english_male-medium": {
   "key": "en_GB-northern_english_male-medium",
   "name": "northern_english_male",
@@ -2127,115 +2319,225 @@
    "license_raw": "https://creativecommons.org/licenses/by/4.0/"
   },
   "license": "CC-BY-4.0",
+  "display_name": "English International Voice Pack (VCTK Project)",
   "language_group": "English, various",
   "speaker_names": {
-   "p239": "P239 – English woman, SW England",
-   "p236": "P236 – English woman, Manchester",
-   "p264": "P264 – Scottish woman, West Lothian",
-   "p250": "P250 – English woman, SE England",
-   "p259": "P259 – English man, Nottingham",
-   "p247": "P247 – Scottish man, Argyll",
-   "p261": "P261 – Northern Irish woman, Belfast",
-   "p263": "P263 – Scottish man, Aberdeen",
-   "p283": "P283 – Irish woman, Cork",
-   "p286": "P286 – English man, Newcastle",
-   "p274": "P274 – English man, Essex",
-   "p276": "P276 – English woman, Oxford",
-   "p270": "P270 – English man, Yorkshire",
-   "p281": "P281 – Scottish man, Edinburgh",
-   "p277": "P277 – English woman, NE England",
-   "p231": "P231 – English woman, Southern England",
-   "p271": "P271 – Scottish man, Fife",
-   "p238": "P238 – Northern Irish woman, Belfast",
-   "p257": "P257 – English woman, Southern England",
-   "p273": "P273 – English man, Suffolk",
-   "p284": "P284 – Scottish man, Fife",
-   "p329": "P329 – American woman",
-   "p361": "P361 – American woman, New Jersey",
-   "p287": "P287 – English man, York",
-   "p360": "P360 – American man, New Jersey",
-   "p374": "P374 – Australian man",
-   "p376": "P376 – Indian man",
-   "p310": "P310 – American woman, Tennessee",
-   "p304": "P304 – Northern Irish man, Belfast",
-   "p334": "P334 – American man, Chicago",
-   "p340": "P340 – Irish woman, Dublin",
-   "p323": "P323 – South African woman, Pretoria",
-   "p347": "P347 – South African man, Johannesburg",
-   "p330": "P330 – American woman",
-   "p308": "P308 – American woman, Alabama",
-   "p314": "P314 – South African woman, Cape Town",
-   "p317": "P317 – Canadian woman, Hamilton",
-   "p339": "P339 – American woman, Pennsylvania",
-   "p311": "P311 – American man, Iowa",
-   "p294": "P294 – American woman, San Francisco",
-   "p305": "P305 – American woman, Philadelphia",
-   "p266": "P266 – Irish woman, Athlone",
-   "p335": "P335 – New Zealand woman",
-   "p318": "P318 – American woman, Napa",
-   "p351": "P351 – Northern Irish woman, Derry",
-   "p333": "P333 – American woman, Indiana",
-   "p313": "P313 – Irish woman, County Down",
-   "p316": "P316 – Canadian man, Alberta",
-   "p244": "P244 – English woman, Manchester",
-   "p307": "P307 – Canadian woman, Ontario",
-   "p363": "P363 – Canadian man, Toronto",
-   "p336": "P336 – South African woman, Johannesburg",
-   "p297": "P297 – American woman, New York",
-   "p312": "P312 – Canadian woman, Hamilton",
-   "p267": "P267 – English woman, Yorkshire",
-   "p275": "P275 – Scottish man, Midlothian",
-   "p295": "P295 – Irish woman, Dublin",
-   "p258": "P258 – English man, Southern England",
-   "p288": "P288 – Irish woman, Dublin",
-   "p301": "P301 – American woman, North Carolina",
-   "p232": "P232 – English man, Southern England",
-   "p292": "P292 – Northern Irish man, Belfast",
-   "p272": "P272 – Scottish man, Edinburgh",
-   "p278": "P278 – English man, Cheshire",
-   "p341": "P341 – American woman, Ohio",
-   "p268": "P268 – English woman, Southern England",
-   "p298": "P298 – Irish man, Tipperary",
-   "p299": "P299 – American woman, California",
-   "p279": "P279 – English man, Leicester",
-   "p285": "P285 – Scottish man, Edinburgh",
-   "p326": "P326 – Australian man, Sydney",
-   "p300": "P300 – American woman, California",
-   "p230": "P230 – English woman, Stockton-on-tees",
-   "p345": "P345 – American man, Florida",
-   "p254": "P254 – English man, Surrey",
-   "p269": "P269 – English woman, Newcastle",
-   "p293": "P293 – Northern Irish woman, Belfast",
-   "p252": "P252 – Scottish man, Edinburgh",
-   "p262": "P262 – Scottish woman, Edinburgh",
-   "p243": "P243 – English man, London",
-   "p227": "P227 – English man, Cumbria",
-   "p343": "P343 – Canadian woman, Alberta",
-   "p255": "P255 – Scottish man, Galloway",
-   "p229": "P229 – English woman, Southern England",
-   "p240": "P240 – English woman, Southern England",
-   "p248": "P248 – Indian woman",
-   "p253": "P253 – Welsh woman, Cardiff",
-   "p233": "P233 – English woman, Staffordshire",
-   "p228": "P228 – English woman, Southern England",
-   "p282": "P282 – English woman, Newcastle",
-   "p251": "P251 – Indian man",
-   "p246": "P246 – Scottish man, Selkirk",
-   "p234": "P234 – Scottish woman, West Dumfries",
-   "p226": "P226 – English man, Surrey",
-   "p260": "P260 – Scottish man, Orkney",
-   "p245": "P245 – Irish man, Dublin",
-   "p241": "P241 – Scottish man, Perth",
-   "p303": "P303 – Canadian woman, Toronto",
-   "p265": "P265 – Scottish woman, Ross",
-   "p306": "P306 – American woman, New York",
-   "p237": "P237 – Scottish man, Fife",
-   "p249": "P249 – Scottish woman, Aberdeen",
-   "p256": "P256 – English man, Birmingham",
-   "p302": "P302 – Canadian man, Montreal",
-   "p364": "P364 – Irish man, Donegal",
-   "p225": "P225 – English woman, Southern England",
-   "p362": "P362 – American woman"
+   "p225": "Alice (p225)",
+   "p226": "Alfie (p226)",
+   "p227": "Arthur (p227)",
+   "p228": "Beatrice (p228)",
+   "p229": "Charlotte (p229)",
+   "p230": "Eleanor (p230)",
+   "p231": "Emily (p231)",
+   "p232": "Benjamin (p232)",
+   "p233": "Florence (p233)",
+   "p234": "Ailsa (p234)",
+   "p236": "Georgia (p236)",
+   "p237": "Alasdair (p237)",
+   "p238": "Aisling (p238)",
+   "p239": "Harriet (p239)",
+   "p240": "Imogen (p240)",
+   "p241": "Angus (p241)",
+   "p243": "Charles (p243)",
+   "p244": "Jessica (p244)",
+   "p245": "Cian (p245)",
+   "p246": "Callum (p246)",
+   "p247": "Craig (p247)",
+   "p248": "Priya (p248)",
+   "p249": "Eilidh (p249)",
+   "p250": "Lucy (p250)",
+   "p251": "Arjun (p251)",
+   "p252": "Duncan (p252)",
+   "p253": "Cerys (p253)",
+   "p254": "Edward (p254)",
+   "p255": "Euan (p255)",
+   "p256": "Freddie (p256)",
+   "p257": "Matilda (p257)",
+   "p258": "George (p258)",
+   "p259": "Harry (p259)",
+   "p260": "Fergus (p260)",
+   "p261": "Catriona (p261)",
+   "p262": "Isla (p262)",
+   "p263": "Finlay (p263)",
+   "p264": "Kirsty (p264)",
+   "p265": "Morag (p265)",
+   "p266": "Aoife (p266)",
+   "p267": "Olivia (p267)",
+   "p268": "Phoebe (p268)",
+   "p269": "Rosie (p269)",
+   "p270": "Henry (p270)",
+   "p271": "Fraser (p271)",
+   "p272": "Gregor (p272)",
+   "p273": "Jack (p273)",
+   "p274": "James (p274)",
+   "p275": "Hamish (p275)",
+   "p276": "Sophie (p276)",
+   "p277": "Victoria (p277)",
+   "p278": "Oliver (p278)",
+   "p279": "Oscar (p279)",
+   "p281": "Lachlan (p281)",
+   "p282": "Zara (p282)",
+   "p283": "Ciara (p283)",
+   "p284": "Malcolm (p284)",
+   "p285": "Rory (p285)",
+   "p286": "Thomas (p286)",
+   "p287": "William (p287)",
+   "p288": "Niamh (p288)",
+   "p292": "Eoin (p292)",
+   "p293": "Erin (p293)",
+   "p294": "Abigail (p294)",
+   "p295": "Orla (p295)",
+   "p297": "Addison (p297)",
+   "p298": "Conor (p298)",
+   "p299": "Ashley (p299)",
+   "p300": "Avery (p300)",
+   "p301": "Brianna (p301)",
+   "p302": "Ethan (p302)",
+   "p303": "Claire (p303)",
+   "p304": "Ronan (p304)",
+   "p305": "Brooke (p305)",
+   "p306": "Chloe (p306)",
+   "p307": "Danielle (p307)",
+   "p308": "Emma (p308)",
+   "p310": "Grace (p310)",
+   "p311": "Austin (p311)",
+   "p312": "Jenna (p312)",
+   "p313": "Roisin (p313)",
+   "p314": "Anika (p314)",
+   "p316": "Liam (p316)",
+   "p317": "Mackenzie (p317)",
+   "p318": "Hailey (p318)",
+   "p323": "Lerato (p323)",
+   "p326": "Cooper (p326)",
+   "p329": "Hannah (p329)",
+   "p330": "Kayla (p330)",
+   "p333": "Madison (p333)",
+   "p334": "Brandon (p334)",
+   "p335": "Aroha (p335)",
+   "p336": "Thandi (p336)",
+   "p339": "Megan (p339)",
+   "p340": "Sinead (p340)",
+   "p341": "Natalie (p341)",
+   "p343": "Paige (p343)",
+   "p345": "Logan (p345)",
+   "p347": "Pieter (p347)",
+   "p351": "Maeve (p351)",
+   "p360": "Tyler (p360)",
+   "p361": "Savannah (p361)",
+   "p362": "Taylor (p362)",
+   "p363": "Nathan (p363)",
+   "p364": "Declan (p364)",
+   "p374": "Mitchell (p374)",
+   "p376": "Rohan (p376)"
+  },
+  "speaker_details": {
+   "p239": "English, SW England",
+   "p236": "English, Manchester",
+   "p264": "Scottish, West Lothian",
+   "p250": "English, SE England",
+   "p259": "English, Nottingham",
+   "p247": "Scottish, Argyll",
+   "p261": "Northern Irish, Belfast",
+   "p263": "Scottish, Aberdeen",
+   "p283": "Irish, Cork",
+   "p286": "English, Newcastle",
+   "p274": "English, Essex",
+   "p276": "English, Oxford",
+   "p270": "English, Yorkshire",
+   "p281": "Scottish, Edinburgh",
+   "p277": "English, NE England",
+   "p231": "English, Southern England",
+   "p271": "Scottish, Fife",
+   "p238": "Northern Irish, Belfast",
+   "p257": "English, Southern England",
+   "p273": "English, Suffolk",
+   "p284": "Scottish, Fife",
+   "p329": "American",
+   "p361": "American, New Jersey",
+   "p287": "English, York",
+   "p360": "American, New Jersey",
+   "p374": "Australian",
+   "p376": "Indian",
+   "p310": "American, Tennessee",
+   "p304": "Northern Irish, Belfast",
+   "p334": "American, Chicago",
+   "p340": "Irish, Dublin",
+   "p323": "South African, Pretoria",
+   "p347": "South African, Johannesburg",
+   "p330": "American",
+   "p308": "American, Alabama",
+   "p314": "South African, Cape Town",
+   "p317": "Canadian, Hamilton",
+   "p339": "American, Pennsylvania",
+   "p311": "American, Iowa",
+   "p294": "American, San Francisco",
+   "p305": "American, Philadelphia",
+   "p266": "Irish, Athlone",
+   "p335": "New Zealand",
+   "p318": "American, Napa",
+   "p351": "Northern Irish, Derry",
+   "p333": "American, Indiana",
+   "p313": "Irish, County Down",
+   "p316": "Canadian, Alberta",
+   "p244": "English, Manchester",
+   "p307": "Canadian, Ontario",
+   "p363": "Canadian, Toronto",
+   "p336": "South African, Johannesburg",
+   "p297": "American, New York",
+   "p312": "Canadian, Hamilton",
+   "p267": "English, Yorkshire",
+   "p275": "Scottish, Midlothian",
+   "p295": "Irish, Dublin",
+   "p258": "English, Southern England",
+   "p288": "Irish, Dublin",
+   "p301": "American, North Carolina",
+   "p232": "English, Southern England",
+   "p292": "Northern Irish, Belfast",
+   "p272": "Scottish, Edinburgh",
+   "p278": "English, Cheshire",
+   "p341": "American, Ohio",
+   "p268": "English, Southern England",
+   "p298": "Irish, Tipperary",
+   "p299": "American, California",
+   "p279": "English, Leicester",
+   "p285": "Scottish, Edinburgh",
+   "p326": "Australian, Sydney",
+   "p300": "American, California",
+   "p230": "English, Stockton-on-tees",
+   "p345": "American, Florida",
+   "p254": "English, Surrey",
+   "p269": "English, Newcastle",
+   "p293": "Northern Irish, Belfast",
+   "p252": "Scottish, Edinburgh",
+   "p262": "Scottish, Edinburgh",
+   "p243": "English, London",
+   "p227": "English, Cumbria",
+   "p343": "Canadian, Alberta",
+   "p255": "Scottish, Galloway",
+   "p229": "English, Southern England",
+   "p240": "English, Southern England",
+   "p248": "Indian",
+   "p253": "Welsh, Cardiff",
+   "p233": "English, Staffordshire",
+   "p228": "English, Southern England",
+   "p282": "English, Newcastle",
+   "p251": "Indian",
+   "p246": "Scottish, Selkirk",
+   "p234": "Scottish, West Dumfries",
+   "p226": "English, Surrey",
+   "p260": "Scottish, Orkney",
+   "p245": "Irish, Dublin",
+   "p241": "Scottish, Perth",
+   "p303": "Canadian, Toronto",
+   "p265": "Scottish, Ross",
+   "p306": "American, New York",
+   "p237": "Scottish, Fife",
+   "p249": "Scottish, Aberdeen",
+   "p256": "English, Birmingham",
+   "p302": "Canadian, Montreal",
+   "p364": "Irish, Donegal",
+   "p225": "English, Southern England",
+   "p362": "American"
   },
   "speaker_languages": {
    "p239": "en-GB",
@@ -6188,6 +6490,54 @@
   },
   "license": "MIT"
  },
+ "en_US-miro-high": {
+  "key": "en_US-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "en_US",
+   "family": "en",
+   "region": "US",
+   "name_native": "English",
+   "name_english": "English",
+   "country_english": "United States"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "en/en_US/miro/high/en_US-miro-high.onnx": {
+    "size_bytes": 31854248,
+    "md5_digest": "c92a4aedbc592150eb05bff6c185d0cd"
+   },
+   "en/en_US/miro/high/en_US-miro-high.onnx.json": {
+    "size_bytes": 7175,
+    "md5_digest": "fd03591c8137a5032b4eb9ccfd6afcd1"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "en/en_US/miro/high/en_US-miro-high.int8.onnx",
+    "size_bytes": 18584300
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "en/en_US/miro/high/en_US-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "dad38a17a50a1a0013805a54f9d888d2"
+   },
+   "decoder": {
+    "model": "en/en_US/miro/high/en_US-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "2478e5da5ac9d89b29de722540862e43"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
+ },
  "en_US-norman-medium": {
   "key": "en_US-norman-medium",
   "name": "norman",
@@ -6519,6 +6869,54 @@
    "license_raw": "CC0"
   },
   "license": "MIT"
+ },
+ "es_ES-miro-high": {
+  "key": "es_ES-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "es_ES",
+   "family": "es",
+   "region": "ES",
+   "name_native": "Español",
+   "name_english": "Spanish",
+   "country_english": "Spain"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "es/es_ES/miro/high/es_ES-miro-high.onnx": {
+    "size_bytes": 31854242,
+    "md5_digest": "a77696ac0c9661af5851f3020204165e"
+   },
+   "es/es_ES/miro/high/es_ES-miro-high.onnx.json": {
+    "size_bytes": 7169,
+    "md5_digest": "01860db5dee82f475ef7d6d827938b14"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "es/es_ES/miro/high/es_ES-miro-high.int8.onnx",
+    "size_bytes": 18584294
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "es/es_ES/miro/high/es_ES-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "f3de59fcba5c1ca34bd996a86d0cf2f4"
+   },
+   "decoder": {
+    "model": "es/es_ES/miro/high/es_ES-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "e603b75d0dbea71f11b2de5bd5d54a87"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
  },
  "es_ES-mls_10246-low": {
   "key": "es_ES-mls_10246-low",
@@ -7452,6 +7850,54 @@
   },
   "license": "MIT"
  },
+ "fr_FR-miro-high": {
+  "key": "fr_FR-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "fr_FR",
+   "family": "fr",
+   "region": "FR",
+   "name_native": "Français",
+   "name_english": "French",
+   "country_english": "France"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "fr/fr_FR/miro/high/fr_FR-miro-high.onnx": {
+    "size_bytes": 31854240,
+    "md5_digest": "10b3ea9ee31d89ef35db9fcbc8f22cc5"
+   },
+   "fr/fr_FR/miro/high/fr_FR-miro-high.onnx.json": {
+    "size_bytes": 7169,
+    "md5_digest": "c0620a80314d30c869d5d6ff0e129b20"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "fr/fr_FR/miro/high/fr_FR-miro-high.int8.onnx",
+    "size_bytes": 18584295
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "fr/fr_FR/miro/high/fr_FR-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "87050d5be6af429e399c5f7d843b8d3b"
+   },
+   "decoder": {
+    "model": "fr/fr_FR/miro/high/fr_FR-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "2ccbc62caf530cf2786f0df14c78ccfd"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
+ },
  "fr_FR-mls-medium": {
   "key": "fr_FR-mls-medium",
   "name": "mls",
@@ -8258,6 +8704,54 @@
    "license_evidence": "https://repository.clarin.is/repository/xmlui/handle/20.500.12537/104?show=full&locale-attribute=en"
   },
   "license": "CC-BY-4.0"
+ },
+ "it_IT-miro-high": {
+  "key": "it_IT-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "it_IT",
+   "family": "it",
+   "region": "IT",
+   "name_native": "Italiano",
+   "name_english": "Italian",
+   "country_english": "Italy"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "it/it_IT/miro/high/it_IT-miro-high.onnx": {
+    "size_bytes": 31854242,
+    "md5_digest": "587b0bc3451e67920df4226c2e1be3a5"
+   },
+   "it/it_IT/miro/high/it_IT-miro-high.onnx.json": {
+    "size_bytes": 7169,
+    "md5_digest": "085cd08db12a970968c86cad49afaf11"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "it/it_IT/miro/high/it_IT-miro-high.int8.onnx",
+    "size_bytes": 18584288
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "it/it_IT/miro/high/it_IT-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "7e6c07a4a68c647bb6e2c4c0860c0fd5"
+   },
+   "decoder": {
+    "model": "it/it_IT/miro/high/it_IT-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "d29294aeddafe4f51d2fb346206f1576"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
  },
  "it_IT-paola-medium": {
   "key": "it_IT-paola-medium",
@@ -9317,6 +9811,54 @@
    "license_raw": "CC0"
   },
   "license": "MIT"
+ },
+ "nl_NL-miro-high": {
+  "key": "nl_NL-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "nl_NL",
+   "family": "nl",
+   "region": "NL",
+   "name_native": "Nederlands",
+   "name_english": "Dutch",
+   "country_english": "Netherlands"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "nl/nl_NL/miro/high/nl_NL-miro-high.onnx": {
+    "size_bytes": 31854238,
+    "md5_digest": "c1201f593caebad41cc4c8139b05c276"
+   },
+   "nl/nl_NL/miro/high/nl_NL-miro-high.onnx.json": {
+    "size_bytes": 7169,
+    "md5_digest": "21c2ea9c42e3acd882269d208cb23e15"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "nl/nl_NL/miro/high/nl_NL-miro-high.int8.onnx",
+    "size_bytes": 18584295
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "nl/nl_NL/miro/high/nl_NL-miro-high.encoder.onnx",
+    "size_bytes": 28503593,
+    "md5_digest": "960ebad440711316c01929ace1922807"
+   },
+   "decoder": {
+    "model": "nl/nl_NL/miro/high/nl_NL-miro-high.decoder.onnx",
+    "size_bytes": 3344333,
+    "md5_digest": "c6d3d5fbd2028de4661d01aea4910e8a"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
  },
  "nl_NL-mls-medium": {
   "key": "nl_NL-mls-medium",
@@ -10457,6 +10999,102 @@
    "license_raw": "CC0"
   },
   "license": "MIT"
+ },
+ "pt_BR-miro-high": {
+  "key": "pt_BR-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "pt_BR",
+   "family": "pt",
+   "region": "BR",
+   "name_native": "Português",
+   "name_english": "Portuguese",
+   "country_english": "Brazil"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "pt/pt_BR/miro/high/pt_BR-miro-high.onnx": {
+    "size_bytes": 32589947,
+    "md5_digest": "5dd7991f8b65be2bee243fc52f6fc607"
+   },
+   "pt/pt_BR/miro/high/pt_BR-miro-high.onnx.json": {
+    "size_bytes": 4911,
+    "md5_digest": "85c891f4e9520d7b618dc34c60c73497"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "pt/pt_BR/miro/high/pt_BR-miro-high.int8.onnx",
+    "size_bytes": 19320506
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "pt/pt_BR/miro/high/pt_BR-miro-high.encoder.onnx",
+    "size_bytes": 29245259,
+    "md5_digest": "172f4cb1094fd5da39a337f8826f2fa0"
+   },
+   "decoder": {
+    "model": "pt/pt_BR/miro/high/pt_BR-miro-high.decoder.onnx",
+    "size_bytes": 3344734,
+    "md5_digest": "0cb9a06cd7cc1c65cda39e4952599da4"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
+ },
+ "pt_PT-miro-high": {
+  "key": "pt_PT-miro-high",
+  "name": "miro",
+  "language": {
+   "code": "pt_PT",
+   "family": "pt",
+   "region": "PT",
+   "name_native": "Português",
+   "name_english": "Portuguese",
+   "country_english": "Portugal"
+  },
+  "quality": "high",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "pt/pt_PT/miro/high/pt_PT-miro-high.onnx": {
+    "size_bytes": 32589944,
+    "md5_digest": "ed33a112b87e9ef9b7ce568ca81862c8"
+   },
+   "pt/pt_PT/miro/high/pt_PT-miro-high.onnx.json": {
+    "size_bytes": 4905,
+    "md5_digest": "f2f6dc782682ac6af2989d98773e1334"
+   }
+  },
+  "aliases": [],
+  "license": "CC-BY-NC-SA-4.0",
+  "variants": {
+   "int8": {
+    "model": "pt/pt_PT/miro/high/pt_PT-miro-high.int8.onnx",
+    "size_bytes": 19320502
+   }
+  },
+  "split": {
+   "encoder": {
+    "model": "pt/pt_PT/miro/high/pt_PT-miro-high.encoder.onnx",
+    "size_bytes": 29245259,
+    "md5_digest": "62442f594348692979bc81b71d2ffd18"
+   },
+   "decoder": {
+    "model": "pt/pt_PT/miro/high/pt_PT-miro-high.decoder.onnx",
+    "size_bytes": 3344734,
+    "md5_digest": "5e16dd8e849e07e320363f3ddd2234b0"
+   }
+  },
+  "model_license": "CC-BY-NC-SA-4.0",
+  "training_data": null,
+  "display_name": "Miro"
  },
  "pt_PT-tugão-medium": {
   "key": "pt_PT-tugão-medium",

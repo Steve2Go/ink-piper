@@ -52,6 +52,9 @@ class Voice: Decodable {
     /// System language per speaker key, BCP 47 (catalog field
     /// `speaker_languages`).
     let speakerLanguages: [String: String]?
+    /// Extra description per speaker key, shown after its name in the
+    /// app's lists only (catalog field `speaker_details`).
+    let speakerDetails: [String: String]?
 
     /// Builds a voice without decoding a catalog entry. Used for
     /// installed-only voices, which have a model config but no
@@ -72,7 +75,8 @@ class Voice: Decodable {
          speakerNames: [String: String]? = nil,
          packName: String? = nil,
          languageGroup: String? = nil,
-         speakerLanguages: [String: String]? = nil) {
+         speakerLanguages: [String: String]? = nil,
+         speakerDetails: [String: String]? = nil) {
         self.key = key
         self.name = name
         self.quality = quality
@@ -89,6 +93,7 @@ class Voice: Decodable {
         self.packName = packName
         self.languageGroup = languageGroup
         self.speakerLanguages = speakerLanguages
+        self.speakerDetails = speakerDetails
     }
 
     struct VoiceVariant: Decodable {
@@ -118,6 +123,7 @@ class Voice: Decodable {
         case packName = "pack_name"
         case languageGroup = "language_group"
         case speakerLanguages = "speaker_languages"
+        case speakerDetails = "speaker_details"
     }
 
     /// The names this voice's system voices should carry, stored with
@@ -136,18 +142,59 @@ class Voice: Decodable {
 
     /// The name shown for this voice in lists.
     var title: String {
-        displayName ?? (name.capitalized + " " + quality)
+        displayName ?? (name.voiceDisplayName + " " + quality)
     }
 
     /// The voices inside a multi-speaker model, in speaker-id order,
     /// labelled for display. Empty for an ordinary one-voice model.
     var speakerLabels: [String] {
+        speakerLabels(inLanguage: nil)
+    }
+
+    /// The same, narrowed to the speakers registered under one
+    /// language variant ("en_AU") when the pack spans several and has
+    /// any there; otherwise every speaker.
+    func speakerLabels(inLanguage languageCode: String?) -> [String] {
         guard let speakers, speakers.count > 1 else {
             return []
         }
-        return speakers.sorted { $0.value < $1.value }.map { key, _ in
-            speakerNames?[key] ?? key.capitalized
+        var keys = speakers.sorted { $0.value < $1.value }.map(\.key)
+        if let languageCode, let speakerLanguages {
+            let matching = keys.filter { key in
+                speakerLanguages[key].map(Self.groupCode) == languageCode
+            }
+            if !matching.isEmpty {
+                keys = matching
+            }
         }
+        return keys.map { key in
+            let name = speakerNames?[key] ?? key.voiceDisplayName
+            guard let detail = speakerDetails?[key], !detail.isEmpty else {
+                return name
+            }
+            return "\(name) · \(detail)"
+        }
+    }
+
+    /// Number of voices inside a multi-speaker model (0 for an
+    /// ordinary one-voice model).
+    var speakerCount: Int {
+        guard let speakers, speakers.count > 1 else {
+            return 0
+        }
+        return speakers.count
+    }
+
+    /// The language groups this voice is also listed under, besides
+    /// its own: one per language variant its speakers are registered
+    /// under, so a pack of mixed accents can be found from each.
+    var additionalLanguageGroups: Set<String> {
+        Set((speakerLanguages ?? [:]).values.map(Self.groupCode))
+    }
+
+    /// "en-AU" -> "en_AU": the form the catalog's language groups use.
+    private static func groupCode(_ language: String) -> String {
+        language.replacingOccurrences(of: "-", with: "_")
     }
 
     /// The INT8 build of this voice, when the catalog offers one.

@@ -51,7 +51,7 @@ struct VoiceView: View {
                 if !modelInfo.speakers.isEmpty {
                     Picker("speaker".localized, selection: $hostModel.viewModel.selectedSpeaker) {
                         ForEach(modelInfo.speakers.keys.sorted(), id: \.self) { speakerKey in
-                            Text(speakerKey.capitalized)
+                            Text(speakerKey.voiceDisplayName)
                                 .tag(modelInfo.speakers[speakerKey]!)
                         }
                     }
@@ -160,6 +160,11 @@ struct VoiceView: View {
                 uninstall()
             }
         }
-        .navigationTitle(hostModel.viewModel.paths.info?.name.capitalized ?? "voice")
+        .navigationTitle(hostModel.viewModel.paths.info?.name.voiceDisplayName ?? "voice")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                InkReaderButton()
+            }
+        }
     }
 }
