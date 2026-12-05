@@ -121,11 +121,13 @@ EXTRAS: dict[str, dict] = {
 _AU = "en_AU-librivox-medium"
 _AU_HOST = ("https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium"
             "/resolve/7f35faf19fe1789ece4b14233448f7c04e35a84f")
+# (speaker id in the model, LibriVox reader, name). The model has ten speakers;
+# four are not offered (ids 1 jenno, 2 lucy_burgoyne_1950_2014, 4 algy_pug and
+# 6 howard_skyman). They are left out here and out of the config copy in
+# voices/, which is what the apps list voices from; the model file is unchanged.
 _AU_READERS = [
-    ("son_of_the_exiles", "Clancy"), ("jenno", "Bindi"), ("lucy_burgoyne_1950_2014", "Marlo"),
-    ("magdalena", "Kirra"), ("algy_pug", "Jarrah"), ("timothy_ferguson", "Banjo"),
-    ("howard_skyman", "Flynn"), ("ophelia_darcy", "Adelaide"), ("kirsty_leishman", "Tully"),
-    ("jane_bennett", "Willow"),
+    (0, "son_of_the_exiles", "Clancy"), (3, "magdalena", "Kirra"), (5, "timothy_ferguson", "Banjo"),
+    (7, "ophelia_darcy", "Adelaide"), (8, "kirsty_leishman", "Tully"), (9, "jane_bennett", "Willow"),
 ]
 ADDITIONS = {
     _AU: {
@@ -137,10 +139,10 @@ ADDITIONS = {
         },
         "quality": "medium",
         "num_speakers": len(_AU_READERS),
-        "speaker_id_map": {reader: index for index, (reader, _) in enumerate(_AU_READERS)},
+        "speaker_id_map": {reader: index for index, reader, _ in _AU_READERS},
         "files": {
             f"{_AU}.onnx": {"size_bytes": 77072486, "md5_digest": "4a2b7e9c28de44374a739cba816efe34"},
-            f"{_AU}.onnx.json": {"size_bytes": 5514, "md5_digest": "a9b504d440ff833a13bbefb41402afcb"},
+            f"{_AU}.onnx.json": {"size_bytes": 5421, "md5_digest": "fae578068416813315181a628c5b4adb"},
         },
         "file_urls": {
             f"{_AU}.onnx": f"{_AU_HOST}/{_AU}.onnx",
@@ -149,8 +151,8 @@ ADDITIONS = {
         "sample_url": f"{_AU_HOST}/samples/banjo.wav",
         "aliases": [],
         "display_name": "Australian English Voice Pack",
-        "speaker_names": {reader: name for reader, name in _AU_READERS},
-        "speaker_details": {reader: f"LibriVox reader {reader}" for reader, _ in _AU_READERS},
+        "speaker_names": {reader: name for _, reader, name in _AU_READERS},
+        "speaker_details": {reader: f"LibriVox reader {reader}" for _, reader, _ in _AU_READERS},
         "license": "CC-BY-4.0 (Data Craftsman Australia; LibriVox readers; built on Jenny (Dioco))",
         "model_license": "CC-BY-4.0",
         "training_data": {

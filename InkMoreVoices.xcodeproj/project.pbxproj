@@ -1305,6 +1305,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = PiperApp/Resources/InkMoreVoices.entitlements;
+				CURRENT_PROJECT_VERSION = 1.0.19;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = PiperApp/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1377,6 +1378,7 @@
 			baseConfigurationReference = CC638FCFC9806AD758C61B7D /* extension_debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = PiperTTS/PiperTTS.entitlements;
+				CURRENT_PROJECT_VERSION = 1.0.19;
 				INFOPLIST_FILE = PiperTTS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1412,6 +1414,7 @@
 			baseConfigurationReference = 495EB5BC59381DFE17C13336 /* extension_release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = PiperTTS/PiperTTS.entitlements;
+				CURRENT_PROJECT_VERSION = 1.0.19;
 				INFOPLIST_FILE = PiperTTS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1488,6 +1491,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = PiperApp/Resources/InkMoreVoices.entitlements;
+				CURRENT_PROJECT_VERSION = 1.0.19;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = PiperApp/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

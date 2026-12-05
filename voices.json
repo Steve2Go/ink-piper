@@ -1601,15 +1601,11 @@
    "country_english": "Australia"
   },
   "quality": "medium",
-  "num_speakers": 10,
+  "num_speakers": 6,
   "speaker_id_map": {
    "son_of_the_exiles": 0,
-   "jenno": 1,
-   "lucy_burgoyne_1950_2014": 2,
    "magdalena": 3,
-   "algy_pug": 4,
    "timothy_ferguson": 5,
-   "howard_skyman": 6,
    "ophelia_darcy": 7,
    "kirsty_leishman": 8,
    "jane_bennett": 9
@@ -1620,8 +1616,8 @@
     "md5_digest": "4a2b7e9c28de44374a739cba816efe34"
    },
    "en_AU-librivox-medium.onnx.json": {
-    "size_bytes": 5514,
-    "md5_digest": "a9b504d440ff833a13bbefb41402afcb"
+    "size_bytes": 5421,
+    "md5_digest": "fae578068416813315181a628c5b4adb"
    }
   },
   "file_urls": {
@@ -1633,24 +1629,16 @@
   "display_name": "Australian English Voice Pack",
   "speaker_names": {
    "son_of_the_exiles": "Clancy",
-   "jenno": "Bindi",
-   "lucy_burgoyne_1950_2014": "Marlo",
    "magdalena": "Kirra",
-   "algy_pug": "Jarrah",
    "timothy_ferguson": "Banjo",
-   "howard_skyman": "Flynn",
    "ophelia_darcy": "Adelaide",
    "kirsty_leishman": "Tully",
    "jane_bennett": "Willow"
   },
   "speaker_details": {
    "son_of_the_exiles": "LibriVox reader son_of_the_exiles",
-   "jenno": "LibriVox reader jenno",
-   "lucy_burgoyne_1950_2014": "LibriVox reader lucy_burgoyne_1950_2014",
    "magdalena": "LibriVox reader magdalena",
-   "algy_pug": "LibriVox reader algy_pug",
    "timothy_ferguson": "LibriVox reader timothy_ferguson",
-   "howard_skyman": "LibriVox reader howard_skyman",
    "ophelia_darcy": "LibriVox reader ophelia_darcy",
    "kirsty_leishman": "LibriVox reader kirsty_leishman",
    "jane_bennett": "LibriVox reader jane_bennett"

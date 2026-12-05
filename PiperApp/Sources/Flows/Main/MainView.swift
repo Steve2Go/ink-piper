@@ -225,25 +225,7 @@ struct MainView: View {
                     catalogContent
                 }
             }
-            .toolbar {
-                ToolbarItem( placement: .navigation) {
-                    HStack {
-                        Image(systemName: "bookmark.fill")
-                            .renderingMode(.template)
-                            .foregroundStyle(.primary)
-                            .font(.headline)
-                        Text("piper_app_name")
-                            .font(.headline)
-                            .padding(.leading, -5)
-                    }
-#if os(iOS)
-.frame(width: 190)
-#endif
-                }
-                
-                .backport.sharedToolBarBackgroundVisibility(.hidden)
-
-            }
+            .modifier(AppTitleToolbar())
             //.navigationTitle("piper_app_name")
             .navigationDestination(isPresented: Binding(get: { linkedLanguageCode != nil },
                                                         set: { if !$0 { linkedLanguageCode = nil } })) {
@@ -313,5 +295,41 @@ struct InkReaderButton: View {
                 .frame(width: 22, height: 22)
         }
         .accessibilityLabel(Text(verbatim: "InkReader"))
+    }
+}
+
+/// The app's name at the leading edge of the toolbar, without the shared glass
+/// background on systems that draw one.
+///
+/// The system check is made here, around the whole toolbar, and not inside the
+/// toolbar's own content: an availability check inside toolbar content fails
+/// to link in release builds.
+private struct AppTitleToolbar: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            content.toolbar {
+                ToolbarItem(placement: .navigation) { title }
+                    .sharedBackgroundVisibility(.hidden)
+            }
+        } else {
+            content.toolbar {
+                ToolbarItem(placement: .navigation) { title }
+            }
+        }
+    }
+
+    private var title: some View {
+        HStack {
+            Image(systemName: "bookmark.fill")
+                .renderingMode(.template)
+                .foregroundStyle(.primary)
+                .font(.headline)
+            Text("piper_app_name")
+                .font(.headline)
+                .padding(.leading, -5)
+        }
+#if os(iOS)
+        .frame(width: 190)
+#endif
     }
 }
