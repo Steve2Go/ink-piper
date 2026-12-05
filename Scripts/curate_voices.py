@@ -36,7 +36,13 @@ ALLOWED = {
 }
 
 # Voices left out although their licence would allow them.
-HIDDEN: set[str] = set()
+HIDDEN: set[str] = {
+    # Hidden for now: their voices are only letter codes or numbers (ARCTIC's
+    # 18, LibriTTS's 904 and 2,306), with no names to show.
+    "en_US-arctic-medium",
+    "en_US-libritts-high",
+    "en_US-libritts_r-medium",
+}
 
 # Voices kept although their licence is not in ALLOWED. Each one is a
 # deliberate choice: check its terms before the app is distributed.
