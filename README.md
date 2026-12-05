@@ -27,8 +27,10 @@ The voices it installs are ordinary system voices, and the app can be opened at 
 with a simple link, returning to your app when the voice is ready. Any app is welcome to use both.
 See [INTEGRATION.md](INTEGRATION.md).
 
-InkReader, the reading app this fork was made for, uses exactly those
-links and nothing private.
+InkReader, the reading app this fork was made for, uses those same links. The one thing it has that
+other apps don't is a shared app group, which Apple only allows between apps from the same developer;
+it uses that to know which voices are installed. INTEGRATION.md describes how to work that out
+without it.
 
 ## Building
 
