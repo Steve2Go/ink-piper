@@ -15,6 +15,8 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
     /// when the installed set changes without refetching it.
     private var catalogVoices: [Voice] = []
     private var defaultsObserver: NSObjectProtocol?
+    /// Keeps a download started from a link alive until it finishes.
+    private var linkDownloader: VoiceItemHostModel?
 
     init(piper: PiperManager,
          loader: VoiceLoader = AppManager.shared.loader) {
@@ -32,6 +34,70 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
         }
         connect()
         loadVoices()
+        publishInstalledVoices()
+    }
+
+    // MARK: - InkReader
+
+    /// InkReader lists this app's voices in its own picker. The two
+    /// apps share InkReader's app group: this app keeps the catalog
+    /// keys of its installed voices there, and InkReader leaves the
+    /// voice a user asked for there when this app still had to be
+    /// installed.
+    private enum InkReaderShared {
+        static let group = "group.com.srgim.inkreader"
+        static let installedKeys = "inkVoicesInstalledKeys"
+        static let pendingVoice = "inkVoicesPendingVoice"
+        static var defaults: UserDefaults? { UserDefaults(suiteName: group) }
+    }
+
+    /// Writes the catalog keys of the installed voices where InkReader
+    /// reads them, so it knows which voices still need downloading.
+    func publishInstalledVoices() {
+        let installed = piper.installedVoices
+        var keys = Set(installed.compactMap(\.catalogKey))
+        for voice in catalogVoices where VoiceItemHostModel.installedPaths(for: voice, in: installed) != nil {
+            keys.insert(voice.key)
+        }
+        InkReaderShared.defaults?.set(keys.sorted(), forKey: InkReaderShared.installedKeys)
+    }
+
+    /// The voice InkReader asked for before this app was installed,
+    /// if any. Reading it clears it.
+    func takeRequestedVoiceKey() -> String? {
+        guard let key = InkReaderShared.defaults?.string(forKey: InkReaderShared.pendingVoice) else {
+            return nil
+        }
+        InkReaderShared.defaults?.removeObject(forKey: InkReaderShared.pendingVoice)
+        return key
+    }
+
+    /// The language list to show for a requested voice: the one the
+    /// link names when the voice is listed there, else the voice's own.
+    func languageGroup(forVoiceKey key: String, preferring linkLanguage: String?) -> String? {
+        guard let voice = catalogVoices.first(where: { $0.key == key }) else {
+            return nil
+        }
+        if let linkLanguage,
+           let group = languageGroup(forLinkValue: linkLanguage),
+           languages[group]?.contains(where: { $0.key == key }) == true {
+            return group
+        }
+        return voice.languageGroup ?? Self.canonicalLanguageCode(voice.language.code)
+    }
+
+    /// Starts downloading a catalog voice unless it is installed or
+    /// already downloading. Rows show its progress as for any download.
+    func downloadIfNeeded(voiceKey key: String) {
+        guard let voice = catalogVoices.first(where: { $0.key == key }) else {
+            return
+        }
+        let downloader = VoiceItemHostModel(piper: piper, loader: loader, voice: voice, delegate: self)
+        guard !downloader.isInstalled(voice) else {
+            return
+        }
+        linkDownloader = downloader
+        downloader.download(voice: voice)
     }
 
     /// Model configs do not always use the catalog's language code:
@@ -118,6 +184,7 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
             do {
                 let voices = try await self.loader.loadVoices()
                 self.catalogVoices = voices
+                self.publishInstalledVoices()
                 Self.syncSystemVoiceNames(with: voices)
                 self.loader.checkForUpdates(voices: voices, installed: self.piper.installedVoices)
                 var groups: [String: [Voice]] = [:]
@@ -378,6 +445,7 @@ extension MainHostModel: ModelChangeDelegate {
     func modelDidChange() {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
+            self.publishInstalledVoices()
             var updated = Self.makeViewModel(installed: self.piper.installedVoices)
             updated.languageCodes = self.viewModel.languageCodes
             updated.catalogState = self.viewModel.catalogState

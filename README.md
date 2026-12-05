@@ -16,6 +16,10 @@
 > Licences are unchanged: see [LICENSES.md](LICENSES.md). If you are comfortable choosing voices
 > yourself, use the original app: it offers more of them.
 >
+> **Use it from your own app.** The voices it installs are ordinary system voices, and the app can be
+> opened at a language or a voice with a simple link. Any app is welcome to use both: see
+> [INTEGRATION.md](INTEGRATION.md).
+>
 > The build instructions below describe the original project; for this fork, open
 > `InkMoreVoices.xcodeproj` and build the `InkMoreVoices` scheme.
 

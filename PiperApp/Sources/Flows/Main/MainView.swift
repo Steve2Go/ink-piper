@@ -13,25 +13,52 @@ struct MainView: View {
     /// InkReader), kept until the catalog has loaded and it can be
     /// turned into a language list to show.
     @State private var pendingLinkLanguage: String?
+    /// The voice a link asked for (`voice=en_GB-cori-medium`), or the one
+    /// InkReader left a request for before this app was installed.
+    @State private var pendingLinkVoice: String?
     @State private var linkedLanguageCode: String?
+    @Environment(\.scenePhase) private var scenePhase
 
     /// `inkvoices://open?L=en-GB` (or `L=UK`): show that language's voices.
+    /// With `voice=<catalog key>` as well: show that voice's list and
+    /// start downloading it.
     private func handleLink(_ url: URL) {
-        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
-        guard let value = items?.first(where: { $0.name.uppercased() == "L" })?.value else {
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let language = items.first(where: { $0.name.uppercased() == "L" })?.value
+        let voice = items.first(where: { $0.name.lowercased() == "voice" })?.value
+        guard language != nil || voice != nil else {
             return
         }
-        pendingLinkLanguage = value
+        pendingLinkLanguage = language
+        pendingLinkVoice = voice
+        showLinkedLanguageIfReady()
+    }
+
+    /// A voice InkReader asked for before this app was installed is
+    /// treated like a link to it, the first time the app is in front.
+    private func takeRequestFromInkReader() {
+        guard scenePhase == .active, let key = hostModel.takeRequestedVoiceKey() else {
+            return
+        }
+        pendingLinkVoice = key
         showLinkedLanguageIfReady()
     }
 
     private func showLinkedLanguageIfReady() {
-        guard let value = pendingLinkLanguage,
+        guard pendingLinkLanguage != nil || pendingLinkVoice != nil,
               hostModel.viewModel.catalogState == .loaded else {
             return
         }
+        let language = pendingLinkLanguage
+        let voice = pendingLinkVoice
         pendingLinkLanguage = nil
-        linkedLanguageCode = hostModel.languageGroup(forLinkValue: value)
+        pendingLinkVoice = nil
+        if let voice, let group = hostModel.languageGroup(forVoiceKey: voice, preferring: language) {
+            linkedLanguageCode = group
+            hostModel.downloadIfNeeded(voiceKey: voice)
+        } else if let language {
+            linkedLanguageCode = hostModel.languageGroup(forLinkValue: language)
+        }
     }
 
     @ViewBuilder
@@ -219,6 +246,9 @@ struct MainView: View {
             // A link that arrives before the catalog has loaded waits for it.
             .task(id: hostModel.viewModel.catalogState) {
                 showLinkedLanguageIfReady()
+            }
+            .task(id: scenePhase) {
+                takeRequestFromInkReader()
             }
             .searchable(text: $searchText, prompt: Text("search_voices"))
             .toolbar {
