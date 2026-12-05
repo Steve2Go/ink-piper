@@ -3,6 +3,11 @@
 
 import AVFoundation
 import Foundation
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 import Combine
 import PiperAppUtils
 
@@ -17,6 +22,16 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
     private var defaultsObserver: NSObjectProtocol?
     /// Keeps a download started from a link alive until it finishes.
     private var linkDownloader: VoiceItemHostModel?
+    /// The app to return to once a requested voice is installed.
+    private var pendingCallback: VoiceCallback?
+
+    struct VoiceCallback {
+        let voiceKey: String
+        let url: URL
+        /// The language the request came from ("en-AU"), used to pick
+        /// which voice of a mixed-accent pack to report.
+        let language: String?
+    }
 
     init(piper: PiperManager,
          loader: VoiceLoader = AppManager.shared.loader) {
@@ -86,18 +101,90 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
         return voice.languageGroup ?? Self.canonicalLanguageCode(voice.language.code)
     }
 
+    /// Where InkReader is told a voice it asked for has arrived.
+    static let inkReaderCallback = URL(string: "inkreader-web://voice-installed")
+
     /// Starts downloading a catalog voice unless it is installed or
     /// already downloading. Rows show its progress as for any download.
-    func downloadIfNeeded(voiceKey key: String) {
+    /// With a callback, the calling app is opened again once the voice
+    /// is installed (straight away if it already is).
+    func downloadIfNeeded(voiceKey key: String, callback: URL? = nil, language: String? = nil) {
         guard let voice = catalogVoices.first(where: { $0.key == key }) else {
             return
         }
+        pendingCallback = callback.flatMap(Self.safeCallback).map {
+            VoiceCallback(voiceKey: key, url: $0, language: language)
+        }
         let downloader = VoiceItemHostModel(piper: piper, loader: loader, voice: voice, delegate: self)
         guard !downloader.isInstalled(voice) else {
+            returnToCallerIfInstalled()
             return
         }
         linkDownloader = downloader
         downloader.download(voice: voice)
+    }
+
+    /// A callback may open another app, never a web page, a file or a
+    /// system action such as a phone call.
+    static func safeCallback(_ url: URL) -> URL? {
+        let refused: Set<String> = ["http", "https", "file", "tel", "telprompt", "sms", "mailto",
+                                    "facetime", "facetime-audio", "prefs", "app-settings", "inkvoices"]
+        guard let scheme = url.scheme?.lowercased(), !scheme.isEmpty, !refused.contains(scheme) else {
+            return nil
+        }
+        return url
+    }
+
+    /// The system voice a requested catalog voice became: the voice
+    /// itself, or for a pack the first speaker registered under the
+    /// requested language (else its first speaker).
+    static func systemIdentifier(for paths: FileManager.ModelPaths, language: String?) -> String? {
+        guard let info = paths.info else {
+            return nil
+        }
+        var speakerId = 0
+        if info.numberOfSpeakers > 1 {
+            let ordered = info.speakers.sorted { $0.value < $1.value }
+            let wanted = language?.replacingOccurrences(of: "_", with: "-").lowercased()
+            let match = ordered.first { key, _ in
+                wanted != nil && paths.labels?.speakerLanguages?[key]?.lowercased() == wanted
+            }
+            speakerId = (match ?? ordered.first)?.value ?? 0
+        }
+        return SystemVoiceVisibility.systemIdentifier(for: info, speakerId: speakerId)
+    }
+
+    /// Once the requested voice is installed, opens the calling app
+    /// with `voice=<catalog key>&id=<system voice identifier>` added
+    /// to its callback. Waits briefly for the system to list the voice.
+    private func returnToCallerIfInstalled() {
+        guard let callback = pendingCallback,
+              let voice = catalogVoices.first(where: { $0.key == callback.voiceKey }),
+              let paths = VoiceItemHostModel.installedPaths(for: voice, in: piper.installedVoices),
+              let identifier = Self.systemIdentifier(for: paths, language: callback.language) else {
+            return
+        }
+        pendingCallback = nil
+        guard var components = URLComponents(url: callback.url, resolvingAgainstBaseURL: false) else {
+            return
+        }
+        components.queryItems = (components.queryItems ?? []) + [
+            URLQueryItem(name: "voice", value: callback.voiceKey),
+            URLQueryItem(name: "id", value: identifier)
+        ]
+        guard let url = components.url else {
+            return
+        }
+        Task { @MainActor in
+            for _ in 0..<16 where AVSpeechSynthesisVoice(identifier: identifier) == nil {
+                try? await Task.sleep(nanoseconds: 250_000_000)
+            }
+#if os(macOS)
+            NSWorkspace.shared.open(url)
+#else
+            _ = await UIApplication.shared.open(url)
+#endif
+        }
     }
 
     /// Model configs do not always use the catalog's language code:
@@ -446,6 +533,7 @@ extension MainHostModel: ModelChangeDelegate {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             self.publishInstalledVoices()
+            self.returnToCallerIfInstalled()
             var updated = Self.makeViewModel(installed: self.piper.installedVoices)
             updated.languageCodes = self.viewModel.languageCodes
             updated.catalogState = self.viewModel.catalogState

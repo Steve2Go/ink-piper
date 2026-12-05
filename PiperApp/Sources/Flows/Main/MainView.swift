@@ -16,7 +16,11 @@ struct MainView: View {
     /// The voice a link asked for (`voice=en_GB-cori-medium`), or the one
     /// InkReader left a request for before this app was installed.
     @State private var pendingLinkVoice: String?
+    /// Where to return once the requested voice is installed (`callback=`).
+    @State private var pendingLinkCallback: URL?
     @State private var linkedLanguageCode: String?
+    /// The requested voice, so its list scrolls to it while it downloads.
+    @State private var linkedVoiceKey: String?
     @Environment(\.scenePhase) private var scenePhase
 
     /// `inkvoices://open?L=en-GB` (or `L=UK`): show that language's voices.
@@ -31,6 +35,8 @@ struct MainView: View {
         }
         pendingLinkLanguage = language
         pendingLinkVoice = voice
+        pendingLinkCallback = items.first(where: { $0.name.lowercased() == "callback" })?.value
+            .flatMap { URL(string: $0) }
         showLinkedLanguageIfReady()
     }
 
@@ -41,6 +47,7 @@ struct MainView: View {
             return
         }
         pendingLinkVoice = key
+        pendingLinkCallback = MainHostModel.inkReaderCallback
         showLinkedLanguageIfReady()
     }
 
@@ -51,11 +58,15 @@ struct MainView: View {
         }
         let language = pendingLinkLanguage
         let voice = pendingLinkVoice
+        let callback = pendingLinkCallback
         pendingLinkLanguage = nil
         pendingLinkVoice = nil
+        pendingLinkCallback = nil
+        linkedVoiceKey = nil
         if let voice, let group = hostModel.languageGroup(forVoiceKey: voice, preferring: language) {
+            linkedVoiceKey = voice
             linkedLanguageCode = group
-            hostModel.downloadIfNeeded(voiceKey: voice)
+            hostModel.downloadIfNeeded(voiceKey: voice, callback: callback, language: language)
         } else if let language {
             linkedLanguageCode = hostModel.languageGroup(forLinkValue: language)
         }
@@ -237,7 +248,7 @@ struct MainView: View {
             .navigationDestination(isPresented: Binding(get: { linkedLanguageCode != nil },
                                                         set: { if !$0 { linkedLanguageCode = nil } })) {
                 if let code = linkedLanguageCode {
-                    LanguageVoicesView(hostModel: hostModel, languageCode: code)
+                    LanguageVoicesView(hostModel: hostModel, languageCode: code, scrollToVoiceKey: linkedVoiceKey)
                 }
             }
             .onOpenURL { url in

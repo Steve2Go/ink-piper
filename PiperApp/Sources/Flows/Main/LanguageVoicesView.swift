@@ -17,12 +17,31 @@ struct LanguageVoicesView: View {
 
     @ObservedObject var hostModel: MainHostModel
     let languageCode: String
+    /// A voice to bring into view when the list appears: the one a
+    /// link asked for, so its download progress is visible.
+    var scrollToVoiceKey: String?
 
     private var voices: [Voice] {
         hostModel.voices(for: languageCode)
     }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            list
+                .task(id: scrollToVoiceKey) {
+                    guard let key = scrollToVoiceKey, voices.contains(where: { $0.key == key }) else {
+                        return
+                    }
+                    // Let the list lay out before scrolling to the row.
+                    try? await Task.sleep(nanoseconds: 300_000_000)
+                    withAnimation {
+                        proxy.scrollTo(key, anchor: .center)
+                    }
+                }
+        }
+    }
+
+    private var list: some View {
         List {
             if voices.isEmpty {
                 Text("no_voices")
@@ -36,6 +55,7 @@ struct LanguageVoicesView: View {
                 Section {
                     ForEach(voices, id: \.key) { voice in
                         VoiceRowView(hostModel: hostModel, voice: voice, languageCode: languageCode)
+                            .id(voice.key)
                     }
                 }
                 Section {

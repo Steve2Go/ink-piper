@@ -119,11 +119,11 @@ def vctk_extras(speaker_ids) -> dict:
 # they stay the same from one build of the list to the next. Never reorder or
 # remove a name: replace one in place, or add new ones at the end.
 VCTK_NAMES = {
-    ("English", "F"): "Amelia Beatrice Charlotte Eleanor Evie Florence Georgia Harriet Imogen"
+    ("English", "F"): "Alice Beatrice Charlotte Eleanor Evie Florence Georgia Harriet Imogen"
                       " Jessica Lucy Millie Olivia Phoebe Rosie Sophie Verity Zara",
     ("English", "M"): "Alfie Archie Benjamin Charles Edward Freddie George Harry Henry Jack"
-                      " James Lewis Oscar Toby William",
-    ("American", "F"): "Abigail Addison Ashley Avery Brianna Brooke Chloe Ella Grace Hailey"
+                      " James Lewis Oscar Thomas William",
+    ("American", "F"): "Abigail Addison Ashley Avery Brianna Brooke Chloe Emma Grace Hailey"
                        " Hannah Kayla Madison Megan Natalie Savannah Taylor",
     ("American", "M"): "Austin Brandon Logan Tyler",
     ("Scottish", "F"): "Ailsa Eilidh Isla Kirsty Morag",
@@ -133,7 +133,7 @@ VCTK_NAMES = {
     ("Irish", "M"): "Cian Conor Declan",
     ("NorthernIrish", "F"): "Aisling Catriona Erin Maeve",
     ("NorthernIrish", "M"): "Eoin Ronan",
-    ("Canadian", "F"): "Courtney Danielle Jenna Mackenzie Paige",
+    ("Canadian", "F"): "Claire Danielle Jenna Mackenzie Paige",
     ("Canadian", "M"): "Ethan Liam Noah",
     ("SouthAfrican", "F"): "Anika Lerato Thandi",
     ("SouthAfrican", "M"): "Pieter",
@@ -145,19 +145,15 @@ VCTK_NAMES = {
 }
 
 
-# Names Apple uses for its own system voices, in any language. An invented
-# name must not match one: "Arthur" beside Apple's Arthur would be confusing.
-APPLE_VOICE_NAMES = set("""
-Aaron Agnes Albert Alex Alice Allison Alva Aman Amelie Amira Angelica Anna Arthur Audrey Aurelie Ava
-Bin Bruce Carlos Carmit Catarina Catherine Cem Chantal Claire Damayanti Daniel Daria Diego Eddy Ellen
-Emily Emma Evan Ewa Federica Felipe Fernanda Fiona Flo Francisca Fred Geeta Gordon Grandma Grandpa Han
-Hattori Helena Henrik Ioana Isabela Isha Iveta Jacques Jamie Jester Jian Joana Joaquim Joelle Jordi
-Jorge Juan Junior Kanya Karen Kate Kathy Katya Kiyara Krzysztof Kyoko Laila Lana Laura Lee Lekha Lesya
-Lili Linh Luca Luciana Maged Magnus Majed Malcolm Mariam Marie Marisol Markus Martha Martin Matilda
-Melina Milena Minsu Moira Monica Montse Narisa Nathan Nicky Nicolas Nikos Noelle Nora Oliver Onni
-Oskar Otoya Paola Pau Paulina Petra Princess Ralph Reed Rishi Rocko Sakura Samantha Sandy Sangeeta Sara
-Satu Serena Shelley Soledad Sora Stephanie Suhyun Susan Tara Tarik Tessa Thomas Tina Tom Veena Vicki
-Victoria Viktor Xander Yannick Yelda Yuna Yuri Zoe Zosia Zuzana
+# Names Apple uses for its own English system voices. An invented name must
+# not match one: "Arthur" beside Apple's Arthur would be confusing. A name
+# Apple uses only in another language (Thomas is French, Alice Italian) never
+# sits beside ours, so it is fine.
+APPLE_ENGLISH_VOICE_NAMES = set("""
+Aaron Agnes Albert Alex Allison Aman Arthur Ava Bruce Catherine Daniel Eddy Emily Evan Fiona Flo Fred
+Gordon Grandma Grandpa Isha Jamie Jester Joelle Junior Karen Kate Kathy Lee Malcolm Martha Matilda
+Moira Nathan Nicky Noelle Oliver Princess Ralph Reed Rishi Rocko Samantha Sandy Sangeeta Serena
+Shelley Stephanie Susan Tara Tessa Tom Veena Vicki Victoria Zoe
 """.split())
 
 
@@ -165,8 +161,8 @@ def vctk_speaker_names(speaker_ids, info) -> dict[str, str]:
     pools = {group: names.split() for group, names in VCTK_NAMES.items()}
     every_name = [name for names in pools.values() for name in names]
     assert len(every_name) == len(set(every_name)), "VCTK_NAMES repeats a name"
-    clashes = sorted(set(every_name) & APPLE_VOICE_NAMES)
-    assert not clashes, f"VCTK_NAMES uses Apple voice names: {clashes}"
+    clashes = sorted(set(every_name) & APPLE_ENGLISH_VOICE_NAMES)
+    assert not clashes, f"VCTK_NAMES uses Apple's English voice names: {clashes}"
     names = {}
     used: dict[tuple, int] = {}
     for key in sorted(k for k in speaker_ids if k in info):

@@ -53,6 +53,7 @@ let installed = NSWorkspace.shared.urlForApplication(toOpen: URL(string: "inkvoi
 | `inkvoices://open?L=en-GB` | Opens the voices for one language. |
 | `inkvoices://open?voice=en_GB-cori-medium` | Opens that voice's language and starts downloading the voice, unless it is already installed. |
 | `inkvoices://open?voice=en_GB-cori-medium&L=en-GB` | The same, showing the `L` language's list when the voice is listed there. Useful for packs that appear under several languages. |
+| `…&callback=myapp%3A%2F%2Fdone` | As above, then opens your link when the voice is installed. See [Returning to your app](#returning-to-your-app). |
 
 **`L`** accepts:
 
@@ -68,8 +69,26 @@ the main list.
 If the app is not installed, send people to its App Store page:
 `https://apps.apple.com/app/idXXXXXXXXXX` (placeholder).
 
-There is no callback: the app does not return to yours when a download finishes. People switch back
-themselves, so re-read the system voice list when your app comes to the front.
+### Returning to your app
+
+Add `callback=<your link>` to a `voice=` link and the app opens that link once the voice is installed
+(straight away if it already was):
+
+```
+inkvoices://open?voice=en_GB-cori-medium&L=en-GB&callback=myapp%3A%2F%2Fvoice-installed
+```
+
+Your link is opened with two parameters added:
+
+| Parameter | Meaning |
+|---|---|
+| `voice` | The catalogue key that was requested. |
+| `id` | The identifier of the system voice it became, ready for `AVSpeechSynthesisVoice(identifier:)`. For a pack, this is the first voice registered under the `L` language, or the pack's first voice. |
+
+- The callback must be an app link. Web addresses, files and system actions such as phone calls are ignored.
+- If the download is cancelled or fails, the callback is not opened.
+- Without `callback`, people switch back themselves, so re-read the system voice list when your app
+  comes to the front.
 
 ## 4. The voice catalogue
 
