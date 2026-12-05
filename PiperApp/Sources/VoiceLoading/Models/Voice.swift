@@ -55,6 +55,10 @@ class Voice: Decodable {
     /// Extra description per speaker key, shown after its name in the
     /// app's lists only (catalog field `speaker_details`).
     let speakerDetails: [String: String]?
+    /// Marks a voice the catalog recommends (field `recommended`): its
+    /// title says so and it is listed first in its language. Shown in
+    /// the app only - system voice names are unaffected.
+    let recommended: Bool?
 
     /// Builds a voice without decoding a catalog entry. Used for
     /// installed-only voices, which have a model config but no
@@ -76,7 +80,8 @@ class Voice: Decodable {
          packName: String? = nil,
          languageGroup: String? = nil,
          speakerLanguages: [String: String]? = nil,
-         speakerDetails: [String: String]? = nil) {
+         speakerDetails: [String: String]? = nil,
+         recommended: Bool? = nil) {
         self.key = key
         self.name = name
         self.quality = quality
@@ -94,6 +99,7 @@ class Voice: Decodable {
         self.languageGroup = languageGroup
         self.speakerLanguages = speakerLanguages
         self.speakerDetails = speakerDetails
+        self.recommended = recommended
     }
 
     struct VoiceVariant: Decodable {
@@ -124,6 +130,11 @@ class Voice: Decodable {
         case languageGroup = "language_group"
         case speakerLanguages = "speaker_languages"
         case speakerDetails = "speaker_details"
+        case recommended
+    }
+
+    var isRecommended: Bool {
+        recommended ?? false
     }
 
     /// The names this voice's system voices should carry, stored with
@@ -142,7 +153,8 @@ class Voice: Decodable {
 
     /// The name shown for this voice in lists.
     var title: String {
-        displayName ?? (name.voiceDisplayName + " " + quality)
+        let title = displayName ?? (name.voiceDisplayName + " " + quality)
+        return isRecommended ? title + " (Recommended)" : title
     }
 
     /// The voices inside a multi-speaker model, in speaker-id order,

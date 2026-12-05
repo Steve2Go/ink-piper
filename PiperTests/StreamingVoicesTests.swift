@@ -33,12 +33,12 @@ final class StreamingVoicesTests: XCTestCase {
 
     // MARK: - Store
 
-    func testDisabledByDefaultWhenKeyAbsent() {
-        // Default OFF with no stored value: fresh installs use
-        // classic downloads unless the user opts in, with no
+    func testEnabledByDefaultWhenKeyAbsent() {
+        // Default ON with no stored value: fresh installs use
+        // streaming downloads unless the user opts out, with no
         // migration ever writing the key.
         setStreaming(nil)
-        XCTAssertFalse(StreamingVoices.isEnabled)
+        XCTAssertTrue(StreamingVoices.isEnabled)
     }
 
     func testExplicitOffPersists() {
@@ -101,10 +101,10 @@ final class StreamingVoicesTests: XCTestCase {
         XCTAssertEqual(voice.voiceSize, 15000000 + 16956298 + 4875)
     }
 
-    func testSplitNotSelectedByDefault() throws {
-        // The absent-key default (OFF) does not select the split
-        // layout: displayed size falls back to the classic total.
-        setStreaming(nil)
+    func testSplitNotSelectedWhenStreamingIsOff() throws {
+        // With streaming turned off the split layout is not selected:
+        // displayed size falls back to the classic total.
+        setStreaming(false)
         let voice = try JSONDecoder().decode(Voice.self, from: splitJSON)
         XCTAssertNil(voice.selectedSplit)
         XCTAssertEqual(voice.voiceSize, 31951473 + 4875)

@@ -58,6 +58,7 @@ INCLUDED_NAMES = {
 #   pack_name      short name added to each pack voice in the system voice
 #                  list, e.g. "Prudence (Semaine)"
 #   speaker_details    extra description per speaker key, shown in the app only
+#   recommended        true: "(Recommended)" after the name, and listed first
 #   language_group     list the voice under this name instead of its language
 #   speaker_languages  system language (BCP 47) per speaker key of a pack
 # display_name of a one-voice model, and speaker_names/pack_name of a pack,
@@ -65,6 +66,7 @@ INCLUDED_NAMES = {
 EXTRAS: dict[str, dict] = {
     "en_GB-semaine-medium": {
         "display_name": "Semaine British English Voice Pack",
+        "recommended": True,
         "pack_name": "Semaine",
     },
 }
@@ -103,6 +105,7 @@ def vctk_extras(speaker_ids) -> dict:
     }
     return {
         "display_name": "English International Voice Pack (VCTK Project)",
+        "recommended": True,
         "language_group": "English, various",
         "speaker_names": vctk_speaker_names(speaker_ids, info),
         "speaker_details": vctk_speaker_details(speaker_ids, info),
@@ -194,6 +197,8 @@ def main() -> None:
             # These models' own config files name themselves "working", which
             # is what the system voice list would show: name them properly.
             kept[key] = voice = {**voice, "display_name": voice["name"].replace("_", " ").title()}
+        if voice.get("name") == "miro":
+            kept[key] = voice = {**voice, "recommended": True}
         if voice.get("name") == "vctk":
             kept[key] = {**voice, **vctk_extras(voice["speaker_id_map"])}
     OUTPUT.write_text(

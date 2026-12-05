@@ -164,3 +164,29 @@ final class InstalledOnlyVoicesTests: XCTestCase {
                         catalog.key])
     }
 }
+
+/// The `L` value of an `inkvoices://open?L=...` link picks a language list.
+final class LinkLanguageTests: XCTestCase {
+    private let groups: Set<String> = ["en_GB", "en_US", "en_AU", "de_DE", "pt_BR", "pt_PT", "English, various"]
+
+    private func group(_ value: String) -> String? {
+        MainHostModel.languageGroup(forLinkValue: value, groups: groups)
+    }
+
+    func testLanguageTagsAndAliases() {
+        XCTAssertEqual(group("UK"), "en_GB")
+        XCTAssertEqual(group("uk"), "en_GB")
+        XCTAssertEqual(group("en-GB"), "en_GB")
+        XCTAssertEqual(group("en_us"), "en_US")
+        XCTAssertEqual(group("AU"), "en_AU")
+        XCTAssertEqual(group("de"), "de_DE")
+        XCTAssertEqual(group("de-AT"), "de_DE")
+        XCTAssertEqual(group("pt"), "pt_BR")
+    }
+
+    func testUnknownOrEmptyValueOpensNothing() {
+        XCTAssertNil(group(""))
+        XCTAssertNil(group("ja-JP"))
+        XCTAssertNil(group("xx"))
+    }
+}

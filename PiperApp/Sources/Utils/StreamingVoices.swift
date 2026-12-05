@@ -5,10 +5,9 @@ import Foundation
 
 /// Whether new downloads use a voice's split (streaming) build when
 /// the catalog offers one, chosen in Settings and persisted in
-/// UserDefaults. Unlike `ModelFormat`, the preference defaults to
-/// OFF for this bug-fix release: an absent key means disabled, so
-/// no migration is needed and only an explicit opt-in is ever
-/// stored. Downloads read
+/// UserDefaults. The preference defaults to ON: an absent key means
+/// enabled, so no migration is needed and only an explicit choice is
+/// ever stored. Downloads read
 /// `isEnabled` when they start; installed voices keep the layout
 /// they came with, voices imported from files are not affected,
 /// and update detection always compares the layout actually
@@ -18,7 +17,7 @@ enum StreamingVoices {
 
     static var isEnabled: Bool {
         guard UserDefaults.standard.object(forKey: userDefaultsKey) != nil else {
-            return false
+            return true
         }
         return UserDefaults.standard.bool(forKey: userDefaultsKey)
     }

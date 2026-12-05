@@ -123,6 +123,7 @@
 		E5FF5F68AA58CA47E7A7AC1A /* InfoViewRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C228CCAEB15FE4DCE8E4D3 /* InfoViewRow.swift */; };
 		E75D82A130C3835E001409B5 /* ios.icon in Resources */ = {isa = PBXBuildFile; fileRef = E75D82A030C3835E001409B5 /* ios.icon */; };
 		E75D82A330C38731001409B5 /* assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E75D82A230C38731001409B5 /* assets.xcassets */; };
+		E75D82A830C39332001409B5 /* SwiftUIBackports in Frameworks */ = {isa = PBXBuildFile; productRef = E75D82A730C39332001409B5 /* SwiftUIBackports */; };
 		E7716BD9612E7B25E2DF1B3E /* StreamingVoices.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADE31E7FF3B7E48C642CA263 /* StreamingVoices.swift */; };
 		EEB890643A09C1A2F4D8445B /* ModelInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70DB6770A2369557743239D5 /* ModelInfoView.swift */; };
 		EEFB265308D37A8F79235E73 /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1DF7BF1294DE601DAA93E1 /* Bundle.swift */; };
@@ -413,6 +414,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F9D2DE26F1D4DAF4A9856812 /* PiperAppUtils.framework in Frameworks */,
+				E75D82A830C39332001409B5 /* SwiftUIBackports in Frameworks */,
 				8C215F858EAB6AC9E226DBA8 /* ZIPFoundation in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -954,6 +956,7 @@
 			name = InkMoreVoices;
 			packageProductDependencies = (
 				9F41097DA5338740E155FC81 /* ZIPFoundation */,
+				E75D82A730C39332001409B5 /* SwiftUIBackports */,
 			);
 			productName = InkMoreVoices;
 			productReference = D76FDB66185AD23BC58B48FD /* InkMoreVoices.app */;
@@ -985,6 +988,7 @@
 				D3FD6BD70953D419DAAB40D2 /* XCRemoteSwiftPackageReference "espeak-ng-spm" */,
 				E3B21DC4D0790883485CC139 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
 				DF93870D4904A9CD2AFEB756 /* XCLocalSwiftPackageReference "Packages/piper-objc" */,
+				E75D82A630C39332001409B5 /* XCRemoteSwiftPackageReference "iOS-Backports" */,
 			);
 			productRefGroup = 6DE4FA68DF65521BD552DBAC /* Products */;
 			projectDirPath = "";
@@ -1804,6 +1808,14 @@
 				minimumVersion = 0.9.20;
 			};
 		};
+		E75D82A630C39332001409B5 /* XCRemoteSwiftPackageReference "iOS-Backports" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/superwall/iOS-Backports";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.5;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1822,6 +1834,11 @@
 		E410F2FDAB785457067ABD0F /* ZIPFoundation */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ZIPFoundation;
+		};
+		E75D82A730C39332001409B5 /* SwiftUIBackports */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E75D82A630C39332001409B5 /* XCRemoteSwiftPackageReference "iOS-Backports" */;
+			productName = SwiftUIBackports;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

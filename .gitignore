@@ -109,3 +109,6 @@ vendor
 fastlane/apikey.json
 **/apikey*.json
 secrets.json
+
+# Editor lock files
+*~lock~

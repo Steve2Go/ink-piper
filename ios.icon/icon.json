@@ -7,16 +7,14 @@
     {
       "layers" : [
         {
-          "blend-mode" : "multiply",
-          "fill" : "none",
           "glass" : false,
-          "image-name" : "SVG image.svg",
-          "name" : "SVG image",
+          "image-name" : "SVG image 2.svg",
+          "name" : "SVG image 2",
           "position" : {
-            "scale" : 2.2,
+            "scale" : 2,
             "translation-in-points" : [
-              -113,
-              -246.96063750000002
+              -93.04049999999995,
+              -250
             ]
           }
         },

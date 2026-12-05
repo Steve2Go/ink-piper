@@ -49,6 +49,37 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
         return "\(family)_\(components[1].uppercased())"
     }
 
+    /// The language list a link's `L` value points at, or nil when the
+    /// catalog has none for it. Accepts a language tag ("en-GB",
+    /// "en_gb"), "UK", a bare region of English ("AU" -> en_AU) or a
+    /// bare language ("de" -> its first variant).
+    func languageGroup(forLinkValue value: String) -> String? {
+        Self.languageGroup(forLinkValue: value, groups: Set(languages.keys))
+    }
+
+    static func languageGroup(forLinkValue value: String, groups: Set<String>) -> String? {
+        let trimmed = value.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else {
+            return nil
+        }
+        var family = trimmed.lowercased()
+        if trimmed.uppercased() == "UK" {
+            family = "en"
+            if groups.contains("en_GB") {
+                return "en_GB"
+            }
+        } else if trimmed.contains("-") || trimmed.contains("_") {
+            let canonical = canonicalLanguageCode(trimmed)
+            if groups.contains(canonical) {
+                return canonical
+            }
+            family = canonical.split(separator: "_").first.map(String.init) ?? family
+        } else if groups.contains("en_\(trimmed.uppercased())") {
+            return "en_\(trimmed.uppercased())"
+        }
+        return groups.filter { $0 == family || $0.hasPrefix("\(family)_") }.sorted().first
+    }
+
     /// The group an installed voice is listed under: the catalog's
     /// named group when it has one (stored with the install), else
     /// its language. Nil when the config has no parseable language.
@@ -170,6 +201,10 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
             model.info?.installedVoice(paths: model)
         }
         return (catalogVoices + installed).sorted(by: { voice1, voice2 in
+            // Recommended voices are pinned to the top of their language.
+            if voice1.isRecommended != voice2.isRecommended {
+                return voice1.isRecommended
+            }
             if voice1.name != voice2.name {
                 return voice1.name < voice2.name
             }

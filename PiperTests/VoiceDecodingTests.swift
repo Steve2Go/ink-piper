@@ -204,12 +204,11 @@ final class VoiceDecodingTests: XCTestCase {
         XCTAssertEqual(voice.voiceSize, 15000000 + 16956298 + 4875)
     }
 
-    func testSplitEntryVoiceSizeIsClassicTotalByDefault() throws {
-        // The new default OFF: a split entry with no stored
-        // preference sizes as the classic files total, not the
-        // split pair. This is the size CI actually saw (31956348).
+    func testSplitEntryVoiceSizeIsClassicTotalWhenStreamingIsOff() throws {
+        // With streaming turned off, a split entry sizes as the
+        // classic files total, not the split pair (31956348).
         let savedValue = UserDefaults.standard.object(forKey: StreamingVoices.userDefaultsKey)
-        UserDefaults.standard.removeObject(forKey: StreamingVoices.userDefaultsKey)
+        UserDefaults.standard.set(false, forKey: StreamingVoices.userDefaultsKey)
         defer {
             if let savedValue {
                 UserDefaults.standard.set(savedValue, forKey: StreamingVoices.userDefaultsKey)

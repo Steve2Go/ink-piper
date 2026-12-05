@@ -10,6 +10,15 @@
       }
     },
     {
+      "identity" : "ios-backports",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/superwall/iOS-Backports",
+      "state" : {
+        "revision" : "1549293848bd2467dce4be298e0ad6f90af748dc",
+        "version" : "1.0.5"
+      }
+    },
+    {
       "identity" : "piper1-gpl-spm",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/piper-tts-apps/piper1-gpl-spm.git",

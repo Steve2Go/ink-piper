@@ -895,7 +895,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "de_DE-mls-medium": {
   "key": "de_DE-mls-medium",
@@ -1923,7 +1924,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "en_GB-northern_english_male-medium": {
   "key": "en_GB-northern_english_male-medium",
@@ -2040,6 +2042,7 @@
   },
   "license": "CC-BY-NC-SA-4.0",
   "display_name": "Semaine British English Voice Pack",
+  "recommended": true,
   "pack_name": "Semaine"
  },
  "en_GB-southern_english_female-low": {
@@ -2320,6 +2323,7 @@
   },
   "license": "CC-BY-4.0",
   "display_name": "English International Voice Pack (VCTK Project)",
+  "recommended": true,
   "language_group": "English, various",
   "speaker_names": {
    "p225": "Alice (p225)",
@@ -6536,7 +6540,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "en_US-norman-medium": {
   "key": "en_US-norman-medium",
@@ -6916,7 +6921,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "es_ES-mls_10246-low": {
   "key": "es_ES-mls_10246-low",
@@ -7896,7 +7902,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "fr_FR-mls-medium": {
   "key": "fr_FR-mls-medium",
@@ -8751,7 +8758,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "it_IT-paola-medium": {
   "key": "it_IT-paola-medium",
@@ -9858,7 +9866,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "nl_NL-mls-medium": {
   "key": "nl_NL-mls-medium",
@@ -11046,7 +11055,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "pt_PT-miro-high": {
   "key": "pt_PT-miro-high",
@@ -11094,7 +11104,8 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "display_name": "Miro"
+  "display_name": "Miro",
+  "recommended": true
  },
  "pt_PT-tugão-medium": {
   "key": "pt_PT-tugão-medium",

@@ -3,11 +3,36 @@
 
 import SwiftUI
 import PiperAppUtils
+import SwiftUIBackports
 
 struct MainView: View {
 
     @StateObject var hostModel: MainHostModel
     @State private var searchText = ""
+    /// The `L` value of the link the app was opened with (from
+    /// InkReader), kept until the catalog has loaded and it can be
+    /// turned into a language list to show.
+    @State private var pendingLinkLanguage: String?
+    @State private var linkedLanguageCode: String?
+
+    /// `inkvoices://open?L=en-GB` (or `L=UK`): show that language's voices.
+    private func handleLink(_ url: URL) {
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+        guard let value = items?.first(where: { $0.name.uppercased() == "L" })?.value else {
+            return
+        }
+        pendingLinkLanguage = value
+        showLinkedLanguageIfReady()
+    }
+
+    private func showLinkedLanguageIfReady() {
+        guard let value = pendingLinkLanguage,
+              hostModel.viewModel.catalogState == .loaded else {
+            return
+        }
+        pendingLinkLanguage = nil
+        linkedLanguageCode = hostModel.languageGroup(forLinkValue: value)
+    }
 
     @ViewBuilder
     func toolBarButtonView(imageName: String,
@@ -162,7 +187,39 @@ struct MainView: View {
                     catalogContent
                 }
             }
-            .navigationTitle("piper_app_name")
+            .toolbar {
+                ToolbarItem( placement: .navigation) {
+                    HStack {
+                        Image(systemName: "bookmark.fill")
+                            .renderingMode(.template)
+                            .foregroundStyle(.primary)
+                            .font(.headline)
+                        Text("piper_app_name")
+                            .font(.headline)
+                            .padding(.leading, -5)
+                    }
+#if os(iOS)
+.frame(width: 190)
+#endif
+                }
+                
+                .backport.sharedToolBarBackgroundVisibility(.hidden)
+
+            }
+            //.navigationTitle("piper_app_name")
+            .navigationDestination(isPresented: Binding(get: { linkedLanguageCode != nil },
+                                                        set: { if !$0 { linkedLanguageCode = nil } })) {
+                if let code = linkedLanguageCode {
+                    LanguageVoicesView(hostModel: hostModel, languageCode: code)
+                }
+            }
+            .onOpenURL { url in
+                handleLink(url)
+            }
+            // A link that arrives before the catalog has loaded waits for it.
+            .task(id: hostModel.viewModel.catalogState) {
+                showLinkedLanguageIfReady()
+            }
             .searchable(text: $searchText, prompt: Text("search_voices"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -203,15 +260,13 @@ struct InkReaderButton: View {
                 openURL(url)
             }
         } label: {
-            Label {
-                Text(verbatim: "InkReader")
-            } icon: {
-                Image("ink.icon")
-                    .renderingMode(.template)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 22, height: 22)
-            }
+            // Icon only, like the other toolbar buttons: a label with a
+            // title makes the toolbar draw a wide text button.
+            Image("ink.icon")
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 22, height: 22)
         }
         .accessibilityLabel(Text(verbatim: "InkReader"))
     }
