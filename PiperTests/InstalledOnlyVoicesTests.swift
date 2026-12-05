@@ -190,3 +190,21 @@ final class LinkLanguageTests: XCTestCase {
         XCTAssertNil(group("xx"))
     }
 }
+
+/// The voice list this repository publishes must decode in the app: one
+/// entry the app cannot read makes it fall back to its last saved list.
+final class PublishedCatalogTests: XCTestCase {
+    func testPublishedVoiceListDecodes() throws {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("voices.json")
+        let data = try Data(contentsOf: url)
+        let voices = try JSONDecoder().decode([String: Voice].self, from: data)
+        XCTAssertFalse(voices.isEmpty)
+        for (key, voice) in voices {
+            XCTAssertEqual(key, voice.key)
+            XCTAssertNotNil(voice.modelPath, "\(key) has no model file")
+            XCTAssertNotNil(voice.jsonPath, "\(key) has no config file")
+        }
+    }
+}

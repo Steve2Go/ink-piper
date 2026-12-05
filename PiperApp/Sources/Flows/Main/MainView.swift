@@ -259,6 +259,9 @@ struct MainView: View {
                 showLinkedLanguageIfReady()
             }
             .task(id: scenePhase) {
+                if scenePhase == .active {
+                    hostModel.refreshCatalogIfStale()
+                }
                 takeRequestFromInkReader()
             }
             .searchable(text: $searchText, prompt: Text("search_voices"))
@@ -291,7 +294,7 @@ struct InkReaderButton: View {
 
     var body: some View {
         if Self.isInkReaderInstalled {
-            button
+               // button
         }
     }
 

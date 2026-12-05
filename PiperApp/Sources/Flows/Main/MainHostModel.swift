@@ -266,7 +266,21 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
                              ungroupedInstalled: ungrouped)
     }
 
+    /// When the voice list was last asked for.
+    private var catalogRequestedAt = Date.distantPast
+
+    /// Re-reads the voice list when the app comes back to the front,
+    /// so a list that changed while the app sat in the background
+    /// shows without quitting it. At most once a minute.
+    func refreshCatalogIfStale() {
+        guard Date().timeIntervalSince(catalogRequestedAt) > 60 else {
+            return
+        }
+        loadVoices()
+    }
+
     func loadVoices() {
+        catalogRequestedAt = Date()
         Task {
             do {
                 let voices = try await self.loader.loadVoices()

@@ -172,7 +172,10 @@ class VoiceLoader: NSObject {
             throw Error.nilURL
         }
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            // Always ask the server: a saved response would hide a voice
+            // added to the list since it was last fetched.
+            let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+            let (data, _) = try await URLSession.shared.data(for: request)
             let allVoices = try JSONDecoder().decode([String: Voice].self, from: data)
             if let cacheURL {
                 try? data.write(to: cacheURL, options: .atomic)
