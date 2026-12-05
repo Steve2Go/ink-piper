@@ -114,7 +114,7 @@ extension VoiceLoader {
         guard let modelPath = voice.modelPath else {
             throw Error.loadingFailed
         }
-        guard let modelURL = URL(string: "\(Constants.baseURL)/\(modelPath)") else {
+        guard let modelURL = remoteURL(forPath: modelPath, of: voice) else {
             throw Error.nilURL
         }
         // Model is large: the band is 95% of the download (65% after

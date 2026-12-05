@@ -59,15 +59,98 @@ INCLUDED_NAMES = {
 #                  list, e.g. "Prudence (Semaine)"
 #   speaker_details    extra description per speaker key, shown in the app only
 #   recommended        true: "(Recommended)" after the name, and listed first
+#   system_language    system language (BCP 47) of a one-voice model whose
+#                      speaker's accent isn't the language it is filed under
+#   file_urls          full address per file, for a voice hosted elsewhere
+#   sample_url         a sample to play, when there is no sample.mp3 beside it
 #   language_group     list the voice under this name instead of its language
 #   speaker_languages  system language (BCP 47) per speaker key of a pack
 # display_name of a one-voice model, and speaker_names/pack_name of a pack,
 # also become the names of the installed system voices.
 EXTRAS: dict[str, dict] = {
+    # Jenny is Irish (her dataset says so); upstream files her under en_GB.
+    "en_GB-jenny_dioco-medium": {
+        "language_group": "en_IE",
+        "system_language": "en-IE",
+    },
+    # The ARU corpus's twelve talkers are numbered 01-12. Its read-me gives
+    # each one's sex and home county; the first names are invented to suit.
+    "en_GB-aru-medium": {
+        "display_name": "ARU British English Voice Pack",
+        "speaker_names": {
+            "01": "Rupert (01)", "02": "Rhys (02)", "03": "Isabel (03)", "04": "Penelope (04)",
+            "05": "Gareth (05)", "06": "Hugo (06)", "07": "Daisy (07)", "08": "Molly (08)",
+            "09": "Hazel (09)", "10": "Adam (10)", "11": "Clara (11)", "12": "Simon (12)",
+        },
+        "speaker_details": {
+            "01": "Avon", "02": "Ceredigion, Wales", "03": "Berkshire", "04": "Surrey",
+            "05": "Denbighshire, Wales", "06": "Kent", "07": "Norfolk", "08": "Merseyside",
+            "09": "Wirral", "10": "Cheshire", "11": "East Sussex", "12": "Leicestershire",
+        },
+    },
+    # Eight male speakers from southern England, numbered 0-7. Names invented.
+    "en_GB-southern_english_male-medium": {
+        "display_name": "Southern English Male Voice Pack",
+        "speaker_names": {
+            "0": "Barnaby (0)", "1": "Giles (1)", "2": "Jasper (2)", "3": "Julian (3)",
+            "4": "Miles (4)", "5": "Piers (5)", "6": "Roland (6)", "7": "Tristan (7)",
+        },
+    },
     "en_GB-semaine-medium": {
         "display_name": "Semaine British English Voice Pack",
         "recommended": True,
         "pack_name": "Semaine",
+    },
+}
+
+# Voices that are not in the upstream catalogue at all.
+#
+# en_AU-librivox-medium: ten Australian LibriVox readers, trained and published
+# by Data Craftsman Australia (CC BY 4.0, built on Jenny (Dioco)). The model is
+# downloaded from their repository, pinned to one revision. Its config lacks
+# the dataset, language and quality this app needs, so a completed copy is kept
+# here in voices/. The friendly names are the author's (with two changed where
+# they matched other voices); the readers' own LibriVox names are kept beside
+# them, as the author asks.
+_AU = "en_AU-librivox-medium"
+_AU_HOST = ("https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium"
+            "/resolve/7f35faf19fe1789ece4b14233448f7c04e35a84f")
+_AU_READERS = [
+    ("son_of_the_exiles", "Clancy"), ("jenno", "Bindi"), ("lucy_burgoyne_1950_2014", "Marlo"),
+    ("magdalena", "Kirra"), ("algy_pug", "Jarrah"), ("timothy_ferguson", "Banjo"),
+    ("howard_skyman", "Flynn"), ("ophelia_darcy", "Adelaide"), ("kirsty_leishman", "Tully"),
+    ("jane_bennett", "Willow"),
+]
+ADDITIONS = {
+    _AU: {
+        "key": _AU,
+        "name": "librivox",
+        "language": {
+            "code": "en_AU", "family": "en", "region": "AU",
+            "name_native": "English", "name_english": "English", "country_english": "Australia",
+        },
+        "quality": "medium",
+        "num_speakers": len(_AU_READERS),
+        "speaker_id_map": {reader: index for index, (reader, _) in enumerate(_AU_READERS)},
+        "files": {
+            f"{_AU}.onnx": {"size_bytes": 77072486, "md5_digest": "4a2b7e9c28de44374a739cba816efe34"},
+            f"{_AU}.onnx.json": {"size_bytes": 5514, "md5_digest": "a9b504d440ff833a13bbefb41402afcb"},
+        },
+        "file_urls": {
+            f"{_AU}.onnx": f"{_AU_HOST}/{_AU}.onnx",
+            f"{_AU}.onnx.json": f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{_AU}.onnx.json",
+        },
+        "sample_url": f"{_AU_HOST}/samples/banjo.wav",
+        "aliases": [],
+        "display_name": "Australian English Voice Pack",
+        "speaker_names": {reader: name for reader, name in _AU_READERS},
+        "speaker_details": {reader: f"LibriVox reader {reader}" for reader, _ in _AU_READERS},
+        "license": "CC-BY-4.0 (Data Craftsman Australia; LibriVox readers; built on Jenny (Dioco))",
+        "model_license": "CC-BY-4.0",
+        "training_data": {
+            "url": "https://huggingface.co/datasets/ablmontazer/australian-english-speech",
+            "license": "CC0-1.0",
+        },
     },
 }
 
@@ -186,6 +269,18 @@ def vctk_speaker_details(speaker_ids, info) -> dict[str, str]:
     return details
 
 
+def check_invented_names() -> None:
+    """Invented names (EXTRAS and VCTK) must be unique among themselves and
+    must not match one of Apple's English voices."""
+    names = [name for pool in VCTK_NAMES.values() for name in pool.split()]
+    for extra in list(EXTRAS.values()) + list(ADDITIONS.values()):
+        names += [label.split(" (")[0] for label in extra.get("speaker_names", {}).values()]
+    repeats = sorted({name for name in names if names.count(name) > 1})
+    assert not repeats, f"invented names used twice: {repeats}"
+    clashes = sorted(set(names) & APPLE_ENGLISH_VOICE_NAMES)
+    assert not clashes, f"invented names match Apple's English voices: {clashes}"
+
+
 def main() -> None:
     if len(sys.argv) > 1:
         catalog = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -203,9 +298,12 @@ def main() -> None:
         )
         and key not in HIDDEN
     }
+    kept.update(ADDITIONS)
+    kept = dict(sorted(kept.items()))
     for key, extra in EXTRAS.items():
         if key in kept:
             kept[key] = {**kept[key], **extra}
+    check_invented_names()
     for key, voice in kept.items():
         if voice.get("name") in INCLUDED_NAMES and "display_name" not in voice:
             # These models' own config files name themselves "working", which
@@ -220,7 +318,7 @@ def main() -> None:
     )
 
     dropped = sorted(set(catalog) - set(kept))
-    print(f"kept {len(kept)} of {len(catalog)} voices -> {OUTPUT}")
+    print(f"{len(kept)} voices ({len(ADDITIONS)} added to the upstream {len(catalog)}) -> {OUTPUT}")
     for key in dropped:
         print(f"  left out: {key} ({catalog[key].get('license')})")
 

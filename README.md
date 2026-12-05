@@ -68,6 +68,19 @@ use, and adds the readable names, packs and recommendations. Each voice keeps it
 in the app and in the file's `license` field. A few voices are included under non-commercial terms;
 they are named in the script.
 
+### Voice credits
+
+- **Australian English Voice Pack** (`en_AU-librivox-medium`): trained and published by
+  [Data Craftsman Australia](https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium)
+  under CC BY 4.0, from public-domain LibriVox recordings by the readers `son_of_the_exiles`, `jenno`,
+  `lucy_burgoyne_1950_2014`, `magdalena`, `algy_pug`, `timothy_ferguson`, `howard_skyman`,
+  `ophelia_darcy`, `kirsty_leishman` and `jane_bennett`. It was built on the Jenny TTS dataset: the
+  base voice is **Jenny (Dioco)**. The copy of its config in `voices/` adds the dataset name,
+  language and quality this app needs; nothing else is changed.
+- **Jenny Dioco**: Jenny (Dioco), <https://github.com/dioco-group/jenny-tts-dataset>.
+
+Every other voice's source and licence is in its catalogue entry and shown in the app.
+
 ## Project structure
 
 - `PiperApp` – the app for iPhone, iPad and Mac
@@ -77,6 +90,7 @@ they are named in the script.
 - `Packages/piper-objc` – Swift wrapper around the Piper engine, kept in this repository
 - `PiperTests` – unit tests
 - `Scripts` – the voice list builder
+- `voices` – config files for voices hosted outside the upstream catalogue
 
 ## Licence
 

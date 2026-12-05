@@ -1589,6 +1589,79 @@
   },
   "license": "MIT"
  },
+ "en_AU-librivox-medium": {
+  "key": "en_AU-librivox-medium",
+  "name": "librivox",
+  "language": {
+   "code": "en_AU",
+   "family": "en",
+   "region": "AU",
+   "name_native": "English",
+   "name_english": "English",
+   "country_english": "Australia"
+  },
+  "quality": "medium",
+  "num_speakers": 10,
+  "speaker_id_map": {
+   "son_of_the_exiles": 0,
+   "jenno": 1,
+   "lucy_burgoyne_1950_2014": 2,
+   "magdalena": 3,
+   "algy_pug": 4,
+   "timothy_ferguson": 5,
+   "howard_skyman": 6,
+   "ophelia_darcy": 7,
+   "kirsty_leishman": 8,
+   "jane_bennett": 9
+  },
+  "files": {
+   "en_AU-librivox-medium.onnx": {
+    "size_bytes": 77072486,
+    "md5_digest": "4a2b7e9c28de44374a739cba816efe34"
+   },
+   "en_AU-librivox-medium.onnx.json": {
+    "size_bytes": 5514,
+    "md5_digest": "a9b504d440ff833a13bbefb41402afcb"
+   }
+  },
+  "file_urls": {
+   "en_AU-librivox-medium.onnx": "https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium/resolve/7f35faf19fe1789ece4b14233448f7c04e35a84f/en_AU-librivox-medium.onnx",
+   "en_AU-librivox-medium.onnx.json": "https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/en_AU-librivox-medium.onnx.json"
+  },
+  "sample_url": "https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium/resolve/7f35faf19fe1789ece4b14233448f7c04e35a84f/samples/banjo.wav",
+  "aliases": [],
+  "display_name": "Australian English Voice Pack",
+  "speaker_names": {
+   "son_of_the_exiles": "Clancy",
+   "jenno": "Bindi",
+   "lucy_burgoyne_1950_2014": "Marlo",
+   "magdalena": "Kirra",
+   "algy_pug": "Jarrah",
+   "timothy_ferguson": "Banjo",
+   "howard_skyman": "Flynn",
+   "ophelia_darcy": "Adelaide",
+   "kirsty_leishman": "Tully",
+   "jane_bennett": "Willow"
+  },
+  "speaker_details": {
+   "son_of_the_exiles": "LibriVox reader son_of_the_exiles",
+   "jenno": "LibriVox reader jenno",
+   "lucy_burgoyne_1950_2014": "LibriVox reader lucy_burgoyne_1950_2014",
+   "magdalena": "LibriVox reader magdalena",
+   "algy_pug": "LibriVox reader algy_pug",
+   "timothy_ferguson": "LibriVox reader timothy_ferguson",
+   "howard_skyman": "LibriVox reader howard_skyman",
+   "ophelia_darcy": "LibriVox reader ophelia_darcy",
+   "kirsty_leishman": "LibriVox reader kirsty_leishman",
+   "jane_bennett": "LibriVox reader jane_bennett"
+  },
+  "license": "CC-BY-4.0 (Data Craftsman Australia; LibriVox readers; built on Jenny (Dioco))",
+  "model_license": "CC-BY-4.0",
+  "training_data": {
+   "url": "https://huggingface.co/datasets/ablmontazer/australian-english-speech",
+   "license": "CC0-1.0"
+  }
+ },
  "en_GB-alba-medium": {
   "key": "en_GB-alba-medium",
   "name": "alba",
@@ -1710,7 +1783,36 @@
    "license": "CC-BY-4.0",
    "license_raw": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "license": "CC-BY-4.0"
+  "license": "CC-BY-4.0",
+  "display_name": "ARU British English Voice Pack",
+  "speaker_names": {
+   "01": "Rupert (01)",
+   "02": "Rhys (02)",
+   "03": "Isabel (03)",
+   "04": "Penelope (04)",
+   "05": "Gareth (05)",
+   "06": "Hugo (06)",
+   "07": "Daisy (07)",
+   "08": "Molly (08)",
+   "09": "Hazel (09)",
+   "10": "Adam (10)",
+   "11": "Clara (11)",
+   "12": "Simon (12)"
+  },
+  "speaker_details": {
+   "01": "Avon",
+   "02": "Ceredigion, Wales",
+   "03": "Berkshire",
+   "04": "Surrey",
+   "05": "Denbighshire, Wales",
+   "06": "Kent",
+   "07": "Norfolk",
+   "08": "Merseyside",
+   "09": "Wirral",
+   "10": "Cheshire",
+   "11": "East Sussex",
+   "12": "Leicestershire"
+  }
  },
  "en_GB-cori-high": {
   "key": "en_GB-cori-high",
@@ -1876,7 +1978,9 @@
    "license_raw": "See URL",
    "license_evidence": "https://github.com/dioco-group/jenny-tts-dataset/blob/HEAD/README.md"
   },
-  "license": "Custom (attribution required; commercial use permitted)"
+  "license": "Custom (attribution required; commercial use permitted)",
+  "language_group": "en_IE",
+  "system_language": "en-IE"
  },
  "en_GB-miro-high": {
   "key": "en_GB-miro-high",
@@ -2156,7 +2260,18 @@
    }
   },
   "model_license": "Apache-2.0",
-  "training_data": null
+  "training_data": null,
+  "display_name": "Southern English Male Voice Pack",
+  "speaker_names": {
+   "0": "Barnaby (0)",
+   "1": "Giles (1)",
+   "2": "Jasper (2)",
+   "3": "Julian (3)",
+   "4": "Miles (4)",
+   "5": "Piers (5)",
+   "6": "Roland (6)",
+   "7": "Tristan (7)"
+  }
  },
  "en_GB-vctk-medium": {
   "key": "en_GB-vctk-medium",

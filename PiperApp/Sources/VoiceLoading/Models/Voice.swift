@@ -55,6 +55,17 @@ class Voice: Decodable {
     /// Extra description per speaker key, shown after its name in the
     /// app's lists only (catalog field `speaker_details`).
     let speakerDetails: [String: String]?
+    /// System language of a one-voice model (catalog field
+    /// `system_language`, BCP 47), when the speaker's accent is not the
+    /// language the model is filed under.
+    let systemLanguage: String?
+    /// Where to download a file from when it is not on the catalog's
+    /// usual host: catalog path -> full address (catalog field
+    /// `file_urls`). Used for voices published elsewhere.
+    let fileURLs: [String: String]?
+    /// A sample to play before download, when the voice has no
+    /// `sample.mp3` beside its model (catalog field `sample_url`).
+    let sampleURL: String?
     /// Marks a voice the catalog recommends (field `recommended`): its
     /// title says so and it is listed first in its language. Shown in
     /// the app only - system voice names are unaffected.
@@ -81,6 +92,9 @@ class Voice: Decodable {
          languageGroup: String? = nil,
          speakerLanguages: [String: String]? = nil,
          speakerDetails: [String: String]? = nil,
+         systemLanguage: String? = nil,
+         fileURLs: [String: String]? = nil,
+         sampleURL: String? = nil,
          recommended: Bool? = nil) {
         self.key = key
         self.name = name
@@ -99,6 +113,9 @@ class Voice: Decodable {
         self.languageGroup = languageGroup
         self.speakerLanguages = speakerLanguages
         self.speakerDetails = speakerDetails
+        self.systemLanguage = systemLanguage
+        self.fileURLs = fileURLs
+        self.sampleURL = sampleURL
         self.recommended = recommended
     }
 
@@ -130,6 +147,9 @@ class Voice: Decodable {
         case languageGroup = "language_group"
         case speakerLanguages = "speaker_languages"
         case speakerDetails = "speaker_details"
+        case systemLanguage = "system_language"
+        case fileURLs = "file_urls"
+        case sampleURL = "sample_url"
         case recommended
     }
 
@@ -147,7 +167,8 @@ class Voice: Decodable {
                                  pack: isPack ? packName : nil,
                                  speakers: isPack ? speakerNames : nil,
                                  speakerLanguages: isPack ? speakerLanguages : nil,
-                                 group: languageGroup)
+                                 group: languageGroup,
+                                 language: isPack ? nil : systemLanguage)
         return labels.isEmpty ? nil : labels
     }
 

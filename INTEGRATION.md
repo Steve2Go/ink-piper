@@ -112,6 +112,7 @@ It is an object keyed by voice key. The fields that matter for listing:
 | `speaker_names` | Optional. Readable name per speaker in a pack. |
 | `pack_name` | Optional. Added to each speaker's system name: "Prudence (Semaine)". |
 | `speaker_languages` | Optional. System language per speaker, for packs with mixed accents. |
+| `system_language` | Optional. System language of a single voice when it differs from `language.code` (an Irish speaker filed under `en_GB` is registered as `en-IE`). |
 | `speaker_details` | Optional. Extra description per speaker ("Scottish, West Lothian"). |
 | `language_group` | Optional. A named group the app lists the voice under ("English, various"). |
 | `license`, `model_license`, `training_data` | The voice's licence terms. |
@@ -123,7 +124,8 @@ Other fields describe the downloadable files and are only needed by the app itse
 A system voice's identifier is not known until its files are downloaded, so match on name and language:
 
 - **Single voice:** the system name is `display_name` if present, otherwise `name` with underscores as
-  spaces and each word capitalised (`jenny_dioco` becomes "Jenny Dioco"). Its language is `language.code`.
+  spaces and each word capitalised (`jenny_dioco` becomes "Jenny Dioco"). Its language is
+  `system_language` if present, otherwise `language.code`.
 - **Pack:** one system voice per speaker. The name is the speaker's `speaker_names` entry (or its key,
   tidied the same way), followed by ` (pack_name)` when the pack has one. Its language is the speaker's
   `speaker_languages` entry, or `language.code`.

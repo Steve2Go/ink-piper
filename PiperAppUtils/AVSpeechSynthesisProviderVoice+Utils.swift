@@ -19,6 +19,7 @@ extension AVSpeechSynthesisProviderVoice {
             let languageCode = "\(installedModel.language.family)-\(installedModel.language.region)"
 
             if installedModel.numberOfSpeakers <= 1 || installedModel.speakers.isEmpty {
+                let languageCode = labels?.language ?? languageCode
                 return [
                     AVSpeechSynthesisProviderVoice(name: VoiceLabels.voiceName(for: installedModel, labels: labels),
                                                    identifier: installedModel.voiceId,

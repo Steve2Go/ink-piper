@@ -189,7 +189,19 @@ class VoiceLoader: NSObject {
         }
     }
 
+    /// Where a voice's file is downloaded from: the catalog's usual
+    /// host, unless the voice names another address for that file.
+    func remoteURL(forPath path: String, of voice: Voice) -> URL? {
+        if let address = voice.fileURLs?[path] {
+            return URL(string: address)
+        }
+        return URL(string: "\(Constants.baseURL)/\(path)")
+    }
+
     func sampleURL(for voice: Voice) -> URL? {
+        if let address = voice.sampleURL {
+            return URL(string: address)
+        }
         guard let modelPath = voice.modelPath else { return nil }
         let directory = (modelPath as NSString).deletingLastPathComponent
         return URL(string: "\(Constants.baseURL)/\(directory)/sample.mp3")
@@ -295,7 +307,7 @@ class VoiceLoader: NSObject {
         guard let jsonPath = voice.jsonPath else {
             throw Error.loadingFailed
         }
-        guard let jsonURL = URL(string: "\(Constants.baseURL)/\(jsonPath)") else {
+        guard let jsonURL = remoteURL(forPath: jsonPath, of: voice) else {
             throw Error.nilURL
         }
 

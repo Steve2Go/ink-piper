@@ -21,21 +21,26 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
     /// Name of the group the app lists this voice under, in place of
     /// the model's language (e.g. "English, various").
     public var group: String?
+    /// System language of a one-voice model (BCP 47, e.g. "en-IE"),
+    /// when it differs from the language its model config states.
+    public var language: String?
 
     public init(name: String? = nil,
                 pack: String? = nil,
                 speakers: [String: String]? = nil,
                 speakerLanguages: [String: String]? = nil,
-                group: String? = nil) {
+                group: String? = nil,
+                language: String? = nil) {
         self.name = name
         self.pack = pack
         self.speakers = speakers
         self.speakerLanguages = speakerLanguages
         self.group = group
+        self.language = language
     }
 
     public var isEmpty: Bool {
-        name == nil && pack == nil && group == nil
+        name == nil && pack == nil && group == nil && language == nil
             && (speakers?.isEmpty ?? true) && (speakerLanguages?.isEmpty ?? true)
     }
 
