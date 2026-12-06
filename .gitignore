@@ -112,3 +112,6 @@ secrets.json
 
 # Editor lock files
 *~lock~
+
+# Downloaded by Scripts/measure_levels.py when it tries a Chinese voice
+/g2pW/

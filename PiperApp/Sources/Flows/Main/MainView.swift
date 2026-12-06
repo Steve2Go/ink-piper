@@ -221,6 +221,10 @@ struct MainView: View {
                 if isSearching {
                     searchContent
                 } else {
+                    SystemVoicesSection(importDestination: {
+                        ImportVoiceHostModelView(hostModel: ImportVoiceHostModel(piper: hostModel.piper,
+                                                                                 delegate: hostModel))
+                    })
                     installedContent
                     catalogContent
                 }
@@ -331,5 +335,66 @@ private struct AppTitleToolbar: ViewModifier {
 #if os(iOS)
         .frame(width: 190)
 #endif
+    }
+}
+
+/// Voices from outside this app's list: a way into the system's own voice
+/// settings for the voices Apple supplies, and into the import screen for
+/// Piper voices from elsewhere (the same screen Settings opens).
+private struct SystemVoicesSection<ImportDestination: View>: View {
+    @Environment(\.openURL) private var openURL
+    @ViewBuilder let importDestination: () -> ImportDestination
+
+    // On a Mac, System Settings opens straight at Spoken Content. That
+    // includes the iPad build running on a Mac, which is how the app is
+    // offered there. iPhone and iPad have no public link to that page, so
+    // the link goes through Shortcuts, which opens it for us.
+    private static var isOnMac: Bool {
+#if os(macOS)
+        true
+#else
+        ProcessInfo.processInfo.isiOSAppOnMac
+#endif
+    }
+
+    private static var settingsLink: String {
+        isOnMac
+            ? "x-apple.systempreferences:com.apple.Accessibility-Settings.extension?AX_SPOKEN_VOICE"
+            : "shortcuts://x-callback-url/run-shortcut?name=DummyNoName"
+                + "&x-error=prefs%3Aroot%3DACCESSIBILITY%26path%3DSPEECH_TITLE%2F"
+    }
+
+    private static var explanation: LocalizedStringKey {
+        isOnMac ? "system_voices_explanation_mac" : "system_voices_explanation"
+    }
+
+    var body: some View {
+        Section("system_voices") {
+            Button {
+                if let url = URL(string: Self.settingsLink) { openURL(url) }
+            } label: {
+                HStack {
+                    Text("open_system_voices")
+                        .font(.body)
+                    Spacer()
+                    Image(systemName: "arrow.up.forward.app")
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+            }
+            Text(Self.explanation)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            // The list's own row separator is the divider between the two.
+            Text("third_party_voices_explanation")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            NavigationLink {
+                importDestination()
+            } label: {
+                Text("import_voice_files")
+                    .font(.body)
+            }
+        }
     }
 }

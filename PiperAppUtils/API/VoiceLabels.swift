@@ -24,24 +24,36 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
     /// System language of a one-voice model (BCP 47, e.g. "en-IE"),
     /// when it differs from the language its model config states.
     public var language: String?
+    /// Level correction in decibels, so voices play at a similar
+    /// loudness (catalog field `gain_db`). For a pack this is the
+    /// correction of a speaker that has none of its own.
+    public var gainDb: Double?
+    /// Level correction per speaker key of a multi-voice model
+    /// (catalog field `speaker_gains`).
+    public var speakerGains: [String: Double]?
 
     public init(name: String? = nil,
                 pack: String? = nil,
                 speakers: [String: String]? = nil,
                 speakerLanguages: [String: String]? = nil,
                 group: String? = nil,
-                language: String? = nil) {
+                language: String? = nil,
+                gainDb: Double? = nil,
+                speakerGains: [String: Double]? = nil) {
         self.name = name
         self.pack = pack
         self.speakers = speakers
         self.speakerLanguages = speakerLanguages
         self.group = group
         self.language = language
+        self.gainDb = gainDb
+        self.speakerGains = speakerGains
     }
 
     public var isEmpty: Bool {
-        name == nil && pack == nil && group == nil && language == nil
+        name == nil && pack == nil && group == nil && language == nil && gainDb == nil
             && (speakers?.isEmpty ?? true) && (speakerLanguages?.isEmpty ?? true)
+            && (speakerGains?.isEmpty ?? true)
     }
 
     /// The system language of one speaker of a multi-voice model.
@@ -49,6 +61,23 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
                                        labels: VoiceLabels?,
                                        modelLanguage: String) -> String {
         labels?.speakerLanguages?[key] ?? modelLanguage
+    }
+
+    /// The factor to multiply a speaker's samples by. `speakers` is the
+    /// model's speaker key -> id map. 1 when the catalog gave no level.
+    /// Kept within +/-20 dB whatever the stored value says.
+    public static func gain(forSpeakerId speakerId: Int,
+                            speakers: [String: Int],
+                            labels: VoiceLabels?) -> Float {
+        guard let labels else { return 1 }
+        var decibels = labels.gainDb ?? 0
+        if let gains = labels.speakerGains,
+           let key = speakers.first(where: { $0.value == speakerId })?.key,
+           let own = gains[key] {
+            decibels = own
+        }
+        let limited = min(max(decibels, -20), 20)
+        return Float(pow(10, limited / 20))
     }
 
     /// The system voice name of a one-voice model.

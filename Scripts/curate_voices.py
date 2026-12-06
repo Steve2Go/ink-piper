@@ -70,6 +70,40 @@ INCLUDED_NAMES = {
 #   file_urls          full address per file, for a voice hosted elsewhere
 #   sample_url         a sample to play, when there is no sample.mp3 beside it
 #   language_group     list the voice under this name instead of its language
+#   gain_db            level correction in decibels, so voices play at a
+#                      similar loudness; applied by the apps' speech engines
+#   speaker_gains      the same per speaker key, for a pack
+
+# Loudness the voices are brought to (LUFS, as measured by
+# Scripts/measure_levels.py into voice_levels.json). Raw voices sit well below
+# this and several decibels apart.
+TARGET_LUFS = -21.0
+# A voice is not raised so far that its loudest measured moment comes within
+# this many decibels of full scale, and never moved more than MAX_GAIN_DB.
+PEAK_HEADROOM_DB = 1.5
+MAX_GAIN_DB = 18.0
+LEVELS = Path(__file__).with_name("voice_levels.json")
+
+
+def gain_for(reading: dict) -> float:
+    gain = min(TARGET_LUFS - reading["lufs"], -PEAK_HEADROOM_DB - reading["peak"])
+    return round(max(-MAX_GAIN_DB, min(MAX_GAIN_DB, gain)), 1)
+
+
+def level_fields(key: str, voice: dict, levels: dict) -> dict:
+    """gain_db / speaker_gains for a voice, or nothing if it was not measured."""
+    speakers = (levels.get(key) or {}).get("speakers") or {}
+    if not speakers:
+        return {}
+    gains = {name: gain_for(reading) for name, reading in speakers.items()}
+    if len(gains) == 1:
+        return {"gain_db": next(iter(gains.values()))}
+    known = voice.get("speaker_id_map") or {}
+    ordered = sorted(gains.values())
+    return {
+        "gain_db": ordered[len(ordered) // 2],
+        "speaker_gains": {name: gain for name, gain in gains.items() if name in known},
+    }
 #   speaker_languages  system language (BCP 47) per speaker key of a pack
 # display_name of a one-voice model, and speaker_names/pack_name of a pack,
 # also become the names of the installed system voices.
@@ -321,6 +355,14 @@ def main() -> None:
             kept[key] = voice = {**voice, "recommended": True}
         if voice.get("name") == "vctk":
             kept[key] = {**voice, **vctk_extras(voice["speaker_id_map"])}
+    levels = json.loads(LEVELS.read_text(encoding="utf-8")) if LEVELS.exists() else {}
+    unmeasured = []
+    for key, voice in kept.items():
+        fields = level_fields(key, voice, levels)
+        if fields:
+            kept[key] = {**voice, **fields}
+        else:
+            unmeasured.append(key)
     OUTPUT.write_text(
         json.dumps(kept, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
@@ -329,6 +371,8 @@ def main() -> None:
     print(f"{len(kept)} voices ({len(ADDITIONS)} added to the upstream {len(catalog)}) -> {OUTPUT}")
     for key in dropped:
         print(f"  left out: {key} ({catalog[key].get('license')})")
+    if unmeasured:
+        print(f"  no level measured (run Scripts/measure_levels.py): {', '.join(unmeasured)}")
 
 
 if __name__ == "__main__":

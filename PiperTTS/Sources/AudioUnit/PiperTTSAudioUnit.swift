@@ -17,6 +17,9 @@ public class PiperTTSAudioUnit: AVSpeechSynthesisProviderAudioUnit {
 
     var piper: Piper?
     var model: ModelInfo?
+    /// Factor applied to the engine's samples so voices play at a similar
+    /// loudness; set per request from the voice's catalog level.
+    private var outputGain: Float = 1
 
     private var outputDataLock = os_unfair_lock_s()
     internal var outputData = FloatRingBuffer()
@@ -219,6 +222,9 @@ public class PiperTTSAudioUnit: AVSpeechSynthesisProviderAudioUnit {
         self.primeThresholdFrames = RenderPriming.thresholdFrames(sampleRate: format.sampleRate)
         os_unfair_lock_unlock(&outputDataLock)
         createPiperIfNeeded(voiceIdentifier: speechRequest.voice.identifier)
+        outputGain = VoiceLabels.gain(forSpeakerId: Int(speakerId),
+                                      speakers: model?.speakers ?? [:],
+                                      labels: model?.installedPath?.labels)
         piper?.synthesizeSSML(speechRequest.ssmlRepresentation, speakerId: speakerId)
     }
 
@@ -335,7 +341,21 @@ extension PiperTTSAudioUnit: PiperDelegate {
             return
         }
 
-        let buf = UnsafeBufferPointer(start: samples, count: size)
+        // Level the voice. Samples pushed past full scale are clipped, as
+        // they would be on output anyway.
+        var levelled = [Float](UnsafeBufferPointer(start: samples, count: size))
+        let gain = outputGain
+        if gain != 1 {
+            var factor = gain, low: Float = -1, high: Float = 1
+            vDSP_vsmul(levelled, 1, &factor, &levelled, 1, vDSP_Length(size))
+            vDSP_vclip(levelled, 1, &low, &high, &levelled, 1, vDSP_Length(size))
+        }
+        levelled.withUnsafeBufferPointer { buf in
+            appendSamples(buf, producingGeneration: producingGeneration)
+        }
+    }
+
+    private func appendSamples(_ buf: UnsafeBufferPointer<Float>, producingGeneration: UInt64) {
         if let modelFormat = model?.audioFormat,
            modelFormat.sampleRate != format.sampleRate {
             let resampled = AudioResampler.resampleBuffer(buf, inputRate: modelFormat.sampleRate, outputRate: format.sampleRate)

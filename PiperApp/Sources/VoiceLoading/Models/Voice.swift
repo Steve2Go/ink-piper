@@ -70,6 +70,12 @@ class Voice: Decodable {
     /// title says so and it is listed first in its language. Shown in
     /// the app only - system voice names are unaffected.
     let recommended: Bool?
+    /// Level correction in decibels so voices play at a similar
+    /// loudness (catalog field `gain_db`), applied by the speech
+    /// extension. Measured by Scripts/measure_levels.py.
+    let gainDb: Double?
+    /// Level correction per speaker key (catalog field `speaker_gains`).
+    let speakerGains: [String: Double]?
 
     /// Builds a voice without decoding a catalog entry. Used for
     /// installed-only voices, which have a model config but no
@@ -95,7 +101,9 @@ class Voice: Decodable {
          systemLanguage: String? = nil,
          fileURLs: [String: String]? = nil,
          sampleURL: String? = nil,
-         recommended: Bool? = nil) {
+         recommended: Bool? = nil,
+         gainDb: Double? = nil,
+         speakerGains: [String: Double]? = nil) {
         self.key = key
         self.name = name
         self.quality = quality
@@ -117,6 +125,8 @@ class Voice: Decodable {
         self.fileURLs = fileURLs
         self.sampleURL = sampleURL
         self.recommended = recommended
+        self.gainDb = gainDb
+        self.speakerGains = speakerGains
     }
 
     struct VoiceVariant: Decodable {
@@ -151,6 +161,8 @@ class Voice: Decodable {
         case fileURLs = "file_urls"
         case sampleURL = "sample_url"
         case recommended
+        case gainDb = "gain_db"
+        case speakerGains = "speaker_gains"
     }
 
     var isRecommended: Bool {
@@ -168,7 +180,9 @@ class Voice: Decodable {
                                  speakers: isPack ? speakerNames : nil,
                                  speakerLanguages: isPack ? speakerLanguages : nil,
                                  group: languageGroup,
-                                 language: isPack ? nil : systemLanguage)
+                                 language: isPack ? nil : systemLanguage,
+                                 gainDb: gainDb,
+                                 speakerGains: isPack ? speakerGains : nil)
         return labels.isEmpty ? nil : labels
     }
 

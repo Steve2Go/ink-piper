@@ -65,7 +65,12 @@ python3 Scripts/curate_voices.py
 
 The script takes the upstream catalogue, leaves out voices whose terms don't clearly allow general
 use, and adds the readable names, packs and recommendations. Each voice keeps its own licence, shown
-in the app and in the file's `license` field. A few voices are included under non-commercial terms;
+in the app and in the file's `license` field.
+
+Voices come at quite different volumes, so the list also carries a level correction for each one,
+which the app applies as it speaks. `Scripts/measure_levels.py` measures the voices (it needs
+`pip install piper-tts` and `ffmpeg`) into `Scripts/voice_levels.json`; run it when voices are added,
+then run the list script again. A few voices are included under non-commercial terms;
 they are named in the script.
 
 ### Voice credits

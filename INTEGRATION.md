@@ -115,6 +115,7 @@ It is an object keyed by voice key. The fields that matter for listing:
 | `system_language` | Optional. System language of a single voice when it differs from `language.code` (an Irish speaker filed under `en_GB` is registered as `en-IE`). |
 | `speaker_details` | Optional. Extra description per speaker ("Scottish, West Lothian"). |
 | `language_group` | Optional. A named group the app lists the voice under ("English, various"). |
+| `gain_db`, `speaker_gains` | Optional. Level correction in decibels (per speaker key for a pack) that the app's speech engine applies so voices play at a similar loudness. Already applied to what you hear from the system voice; nothing for your app to do. |
 | `license`, `model_license`, `training_data` | The voice's licence terms. |
 
 Other fields describe the downloadable files and are only needed by the app itself.
