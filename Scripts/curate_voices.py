@@ -42,6 +42,30 @@ HIDDEN: set[str] = {
     "en_US-arctic-medium",
     "en_US-libritts-high",
     "en_US-libritts_r-medium",
+    # Cut to keep the English list short.
+    "en_GB-southern_english_male-medium",
+    "en_GB-northern_english_male-medium",
+    "en_GB-cori-high",
+    # Other languages: the smallest ("x_low") builds where the language has
+    # anything better, and "low" builds of a voice that also comes in a
+    # better one. Chosen by the stated quality, not by listening.
+    "ca_ES-upc_ona-x_low",
+    "ca_ES-upc_pau-x_low",
+    "cs_CZ-jirka-low",
+    "de_DE-eva_k-x_low",
+    "de_DE-thorsten-low",
+    "el_GR-rapunzelina-low",
+    "es_ES-carlfm-x_low",
+    "es_MX-ald-x_low",
+    "fi_FI-harri-low",
+    "fr_FR-siwis-low",
+    "it_IT-riccardo-x_low",
+    "kk_KZ-iseke-x_low",
+    "kk_KZ-raya-x_low",
+    "ne_NP-google-x_low",
+    "nl_BE-nathalie-x_low",
+    "nl_BE-rdh-x_low",
+    "uk_UA-lada-x_low",
 }
 
 # Voices kept although their licence is not in ALLOWED. Each one is a
@@ -73,6 +97,11 @@ INCLUDED_NAMES = {
 #   gain_db            level correction in decibels, so voices play at a
 #                      similar loudness; applied by the apps' speech engines
 #   speaker_gains      the same per speaker key, for a pack
+#   speed              pace correction: 1.1 speaks 10% faster than asked,
+#                      for a voice that is naturally slow; applied by the
+#                      apps' speech engines
+#   also_languages     further languages (BCP 47) to list a one-voice model
+#                      under, beside its own
 
 # Loudness the voices are brought to (LUFS, as measured by
 # Scripts/measure_levels.py into voice_levels.json). Raw voices sit well below
@@ -117,10 +146,11 @@ EXTRAS: dict[str, dict] = {
     # each one's sex and home county; the first names are invented to suit.
     "en_GB-aru-medium": {
         "display_name": "ARU British English Voice Pack",
+        "pack_name": "ARU",
         "speaker_names": {
-            "01": "Rupert (01)", "02": "Rhys (02)", "03": "Isabel (03)", "04": "Penelope (04)",
-            "05": "Gareth (05)", "06": "Hugo (06)", "07": "Daisy (07)", "08": "Molly (08)",
-            "09": "Hazel (09)", "10": "Adam (10)", "11": "Clara (11)", "12": "Simon (12)",
+            "01": "Rupert", "02": "Rhys", "03": "Isabel", "04": "Penelope",
+            "05": "Gareth", "06": "Hugo", "07": "Daisy", "08": "Molly",
+            "09": "Hazel", "10": "Adam", "11": "Clara", "12": "Simon",
         },
         "speaker_details": {
             "01": "Avon", "02": "Ceredigion, Wales", "03": "Berkshire", "04": "Surrey",
@@ -128,13 +158,10 @@ EXTRAS: dict[str, dict] = {
             "09": "Wirral", "10": "Cheshire", "11": "East Sussex", "12": "Leicestershire",
         },
     },
-    # Eight male speakers from southern England, numbered 0-7. Names invented.
-    "en_GB-southern_english_male-medium": {
-        "display_name": "Southern English Male Voice Pack",
-        "speaker_names": {
-            "0": "Barnaby (0)", "1": "Giles (1)", "2": "Jasper (2)", "3": "Julian (3)",
-            "4": "Miles (4)", "5": "Piers (5)", "6": "Roland (6)", "7": "Tristan (7)",
-        },
+    # The British Miro is the nearest of its accents for Australian and New
+    # Zealand readers, so it is offered in those lists too.
+    "en_GB-miro-high": {
+        "also_languages": ["en-AU", "en-NZ"],
     },
     "en_GB-semaine-medium": {
         "display_name": "Semaine British English Voice Pack",
@@ -221,25 +248,63 @@ ACCENTS = {
 }
 
 
-def vctk_extras(speaker_ids) -> dict:
+# Only the pack's speakers from outside the United Kingdom are offered: its 59
+# English, Scottish, Welsh and Northern Irish ones (and two the corpus says
+# nothing about) are left out. As with the Australian pack, they are left out
+# here and out of a config copy kept in voices/, which is what the apps list
+# voices from; the model file is unchanged.
+VCTK_KEY = "en_GB-vctk-medium"
+VCTK_CONFIG = Path(__file__).resolve().parent.parent / "voices" / f"{VCTK_KEY}.onnx.json"
+VCTK_CONFIG_URL = f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{VCTK_KEY}.onnx.json"
+UPSTREAM_FILES = UPSTREAM.rsplit("/", 1)[0]
+
+
+def vctk_extras(voice: dict) -> dict:
     info = json.loads(VCTK_SPEAKERS.read_text(encoding="utf-8"))
+    every_id = voice["speaker_id_map"]
     languages = {
         key: ACCENT_LANGUAGES[info[key]["accent"]]
-        for key in speaker_ids
+        for key in every_id
         if key in info
     }
+    kept = {key: index for key, index in every_id.items() if languages.get(key, "en-GB") != "en-GB"}
+    # Names are handed out over the whole pack, so a speaker keeps the name
+    # it had before the others were left out.
+    names = vctk_speaker_names(every_id, info)
+    details = vctk_speaker_details(every_id, info)
+    config_path = next(path for path in voice["files"] if path.endswith(".onnx.json"))
+    files = {path: entry for path, entry in voice["files"].items() if path != config_path}
+    files[config_path] = vctk_config(config_path, kept)
     return {
         "display_name": "English International Voice Pack (VCTK Project)",
+        "pack_name": "VCTK",
         "recommended": True,
         "language_group": "English, various",
-        "speaker_names": vctk_speaker_names(speaker_ids, info),
-        "speaker_details": vctk_speaker_details(speaker_ids, info),
-        "speaker_languages": languages,
+        "num_speakers": len(kept),
+        "speaker_id_map": kept,
+        "files": files,
+        "file_urls": {config_path: VCTK_CONFIG_URL},
+        "speaker_names": {key: names[key] for key in kept},
+        "speaker_details": {key: details[key] for key in kept if key in details},
+        "speaker_languages": {key: languages[key] for key in kept},
     }
+
+
+def vctk_config(config_path: str, kept: dict) -> dict:
+    """Writes the config copy in voices/ (the upstream config with only the
+    kept speakers) and returns its size and digest for the catalog."""
+    import hashlib
+    with urllib.request.urlopen(f"{UPSTREAM_FILES}/{config_path}") as response:
+        config = json.load(response)
+    config["speaker_id_map"] = kept
+    data = (json.dumps(config, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    if not VCTK_CONFIG.exists() or VCTK_CONFIG.read_bytes() != data:
+        VCTK_CONFIG.write_bytes(data)
+    return {"size_bytes": len(data), "md5_digest": hashlib.md5(data).hexdigest()}
 
 
 # VCTK's speakers are anonymous, so each gets an invented first name that
-# suits their gender and accent, followed by the corpus id: "Isla (p264)".
+# suits their gender and accent; the apps add the pack: "Emma (VCTK)".
 # Names are handed out in speaker-id order within each accent and gender, so
 # they stay the same from one build of the list to the next. Never reorder or
 # remove a name: replace one in place, or add new ones at the end.
@@ -295,7 +360,7 @@ def vctk_speaker_names(speaker_ids, info) -> dict[str, str]:
         index = used.get(group, 0)
         used[group] = index + 1
         # Fails loudly if a pool is too short, rather than reusing a name.
-        names[key] = f"{pools[group][index]} ({key})"
+        names[key] = pools[group][index]
     return names
 
 
@@ -352,9 +417,10 @@ def main() -> None:
             # is what the system voice list would show: name them properly.
             kept[key] = voice = {**voice, "display_name": voice["name"].replace("_", " ").title()}
         if voice.get("name") == "miro":
-            kept[key] = voice = {**voice, "recommended": True}
+            # Miro speaks slowly for a book: every build runs 10% faster.
+            kept[key] = voice = {**voice, "recommended": True, "speed": 1.1}
         if voice.get("name") == "vctk":
-            kept[key] = {**voice, **vctk_extras(voice["speaker_id_map"])}
+            kept[key] = {**voice, **vctk_extras(voice)}
     levels = json.loads(LEVELS.read_text(encoding="utf-8")) if LEVELS.exists() else {}
     unmeasured = []
     for key, voice in kept.items():

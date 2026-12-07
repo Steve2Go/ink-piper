@@ -300,178 +300,6 @@
   "license": "CC-BY-SA-3.0",
   "gain_db": 11.3
  },
- "ca_ES-upc_ona-x_low": {
-  "key": "ca_ES-upc_ona-x_low",
-  "name": "upc_ona",
-  "language": {
-   "code": "ca_ES",
-   "family": "ca",
-   "region": "ES",
-   "name_native": "Català",
-   "name_english": "Catalan",
-   "country_english": "Spain"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "ca/ca_ES/upc_ona/x_low/ca_ES-upc_ona-x_low.onnx": {
-    "size_bytes": 10664382,
-    "md5_digest": "e4da050e46e96ccdd6b193ada2cb2a93"
-   },
-   "ca/ca_ES/upc_ona/x_low/ca_ES-upc_ona-x_low.onnx.json": {
-    "size_bytes": 4159,
-    "md5_digest": "82ccdadad1c203feaff8f77aef9087a3"
-   },
-   "ca/ca_ES/upc_ona/x_low/MODEL_CARD": {
-    "size_bytes": 258,
-    "md5_digest": "1f555643ff6f7d9133679d730f3f6016"
-   }
-  },
-  "aliases": [
-   "ca-upc_ona-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "ca/ca_ES/upc_ona/x_low/ca_ES-upc_ona-x_low.int8.onnx",
-    "size_bytes": 7957655
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "ca/ca_ES/upc_ona/x_low/ca_ES-upc_ona-x_low.encoder.onnx",
-    "size_bytes": 7664330,
-    "md5_digest": "891579bf8c165aae7b04fce959067f56"
-   },
-   "decoder": {
-    "model": "ca/ca_ES/upc_ona/x_low/ca_ES-upc_ona-x_low.decoder.onnx",
-    "size_bytes": 3000305,
-    "md5_digest": "2a95824a4c25a49f99fe2b7a04fa1ea5"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://collectivat.cat/asr#upc-festcat-tts-corpora",
-   "license": "CC-BY-SA-3.0",
-   "license_raw": "CC BY-SA 3.0 ES"
-  },
-  "license": "CC-BY-SA-3.0",
-  "gain_db": 10.0
- },
- "ca_ES-upc_pau-x_low": {
-  "key": "ca_ES-upc_pau-x_low",
-  "name": "upc_pau",
-  "language": {
-   "code": "ca_ES",
-   "family": "ca",
-   "region": "ES",
-   "name_native": "Català",
-   "name_english": "Catalan",
-   "country_english": "Spain"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "ca/ca_ES/upc_pau/x_low/ca_ES-upc_pau-x_low.onnx": {
-    "size_bytes": 18166307,
-    "md5_digest": "1886ca996d4256d1f3ce82ad3fcc6d79"
-   },
-   "ca/ca_ES/upc_pau/x_low/ca_ES-upc_pau-x_low.onnx.json": {
-    "size_bytes": 4159,
-    "md5_digest": "0f6d8f5c3113d9443b9be1690c7a7d4c"
-   },
-   "ca/ca_ES/upc_pau/x_low/MODEL_CARD": {
-    "size_bytes": 258,
-    "md5_digest": "4ff8699c4439c9f49180457f0becc49e"
-   }
-  },
-  "aliases": [
-   "ca-upc_pau-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "ca/ca_ES/upc_pau/x_low/ca_ES-upc_pau-x_low.int8.onnx",
-    "size_bytes": 15079137
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "ca/ca_ES/upc_pau/x_low/ca_ES-upc_pau-x_low.encoder.onnx",
-    "size_bytes": 15005225,
-    "md5_digest": "f323a1dd6c6509fb16d7329f2f3195e2"
-   },
-   "decoder": {
-    "model": "ca/ca_ES/upc_pau/x_low/ca_ES-upc_pau-x_low.decoder.onnx",
-    "size_bytes": 3161334,
-    "md5_digest": "212b42aca4ae4675a1dc36ec9f505692"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://collectivat.cat/asr#upc-festcat-tts-corpora",
-   "license": "CC-BY-SA-3.0",
-   "license_raw": "CC BY-SA 3.0 ES"
-  },
-  "license": "CC-BY-SA-3.0",
-  "gain_db": 8.2
- },
- "cs_CZ-jirka-low": {
-  "key": "cs_CZ-jirka-low",
-  "name": "jirka",
-  "language": {
-   "code": "cs_CZ",
-   "family": "cs",
-   "region": "CZ",
-   "name_native": "Čeština",
-   "name_english": "Czech",
-   "country_english": "Czech Republic"
-  },
-  "quality": "low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "cs/cs_CZ/jirka/low/cs_CZ-jirka-low.onnx": {
-    "size_bytes": 31951473,
-    "md5_digest": "d07b900c0ccc933ed9ee99b96dfc8a4b"
-   },
-   "cs/cs_CZ/jirka/low/cs_CZ-jirka-low.onnx.json": {
-    "size_bytes": 5022,
-    "md5_digest": "a28c860a87620da2a44ccae38a915aee"
-   },
-   "cs/cs_CZ/jirka/low/MODEL_CARD": {
-    "size_bytes": 273,
-    "md5_digest": "d81fe066eef6bc151728249a2a3109c9"
-   }
-  },
-  "aliases": [],
-  "variants": {
-   "int8": {
-    "model": "cs/cs_CZ/jirka/low/cs_CZ-jirka-low.int8.onnx",
-    "size_bytes": 18681631
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "cs/cs_CZ/jirka/low/cs_CZ-jirka-low.encoder.onnx",
-    "size_bytes": 28607357,
-    "md5_digest": "011bd70cdcea05b189f98bb8fae59c49"
-   },
-   "decoder": {
-    "model": "cs/cs_CZ/jirka/low/cs_CZ-jirka-low.decoder.onnx",
-    "size_bytes": 3344372,
-    "md5_digest": "51a4e7f42bd93d7edec30c0e2c5fc91a"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/OHF-Voice/voice-datasets",
-   "license": "CC0-1.0",
-   "license_raw": "CC0"
-  },
-  "license": "MIT",
-  "gain_db": -3.4
- },
  "cs_CZ-jirka-medium": {
   "key": "cs_CZ-jirka-medium",
   "name": "jirka",
@@ -715,65 +543,6 @@
   "license": "MIT",
   "gain_db": -0.8
  },
- "de_DE-eva_k-x_low": {
-  "key": "de_DE-eva_k-x_low",
-  "name": "eva_k",
-  "language": {
-   "code": "de_DE",
-   "family": "de",
-   "region": "DE",
-   "name_native": "Deutsch",
-   "name_english": "German",
-   "country_english": "Germany"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.onnx": {
-    "size_bytes": 10664382,
-    "md5_digest": "4f2be4b76fab698e7530ba13a36b2cab"
-   },
-   "de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.onnx.json": {
-    "size_bytes": 4158,
-    "md5_digest": "2034ba7a991ac47d911c98ee4844fc90"
-   },
-   "de/de_DE/eva_k/x_low/MODEL_CARD": {
-    "size_bytes": 246,
-    "md5_digest": "02b01f3d47b2798ece347b2c7e94c9e9"
-   }
-  },
-  "aliases": [
-   "de-eva_k-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.int8.onnx",
-    "size_bytes": 7957652
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.encoder.onnx",
-    "size_bytes": 7664330,
-    "md5_digest": "ad9bc0b051f5b4d9f675ef58082f8f8e"
-   },
-   "decoder": {
-    "model": "de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.decoder.onnx",
-    "size_bytes": 3000305,
-    "md5_digest": "2a47d87351a14944759a0f7706cd03dc"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/",
-   "license": "Custom (BSD-style, M-AILABS)",
-   "license_raw": "See URL",
-   "license_evidence": "https://github.com/imdatceleste/m-ailabs-dataset/blob/HEAD/README.md"
-  },
-  "license": "Custom (BSD-style, M-AILABS)",
-  "gain_db": 0.8
- },
  "de_DE-karlsson-low": {
   "key": "de_DE-karlsson-low",
   "name": "karlsson",
@@ -939,6 +708,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 14.8
  },
  "de_DE-mls-medium": {
@@ -1587,64 +1357,6 @@
   "license": "MIT",
   "gain_db": 4.3
  },
- "de_DE-thorsten-low": {
-  "key": "de_DE-thorsten-low",
-  "name": "thorsten",
-  "language": {
-   "code": "de_DE",
-   "family": "de",
-   "region": "DE",
-   "name_native": "Deutsch",
-   "name_english": "German",
-   "country_english": "Germany"
-  },
-  "quality": "low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "de/de_DE/thorsten/low/de_DE-thorsten-low.onnx": {
-    "size_bytes": 31903089,
-    "md5_digest": "6064c5105308b5039540151b4e088aaa"
-   },
-   "de/de_DE/thorsten/low/de_DE-thorsten-low.onnx.json": {
-    "size_bytes": 4159,
-    "md5_digest": "c4a38327b98f25524128def8190e8ca0"
-   },
-   "de/de_DE/thorsten/low/MODEL_CARD": {
-    "size_bytes": 274,
-    "md5_digest": "203f58b93f0372564e745f1e05ea47bb"
-   }
-  },
-  "aliases": [
-   "de-thorsten-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "de/de_DE/thorsten/low/de_DE-thorsten-low.int8.onnx",
-    "size_bytes": 18657439
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "de/de_DE/thorsten/low/de_DE-thorsten-low.encoder.onnx",
-    "size_bytes": 28558973,
-    "md5_digest": "6c91a6a690b3b1f53ec30915e6f52d13"
-   },
-   "decoder": {
-    "model": "de/de_DE/thorsten/low/de_DE-thorsten-low.decoder.onnx",
-    "size_bytes": 3344372,
-    "md5_digest": "f7adf291d908565b3e8c7891a9f12475"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/thorstenMueller/Thorsten-Voice",
-   "license": "CC0-1.0",
-   "license_raw": "CC0"
-  },
-  "license": "MIT",
-  "gain_db": 3.5
- },
  "de_DE-thorsten-medium": {
   "key": "de_DE-thorsten-medium",
   "name": "thorsten",
@@ -1775,62 +1487,6 @@
    "surprised": -0.4,
    "whisper": -1.4
   }
- },
- "el_GR-rapunzelina-low": {
-  "key": "el_GR-rapunzelina-low",
-  "name": "rapunzelina",
-  "language": {
-   "code": "el_GR",
-   "family": "el",
-   "region": "GR",
-   "name_native": "Ελληνικά",
-   "name_english": "Greek",
-   "country_english": "Greece"
-  },
-  "quality": "low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "el/el_GR/rapunzelina/low/el_GR-rapunzelina-low.onnx": {
-    "size_bytes": 31903089,
-    "md5_digest": "cce5afa9a7b9a1448a7f6297e9f1cb44"
-   },
-   "el/el_GR/rapunzelina/low/el_GR-rapunzelina-low.onnx.json": {
-    "size_bytes": 4198,
-    "md5_digest": "8d6cd8a576008116be5281b13e1c7b45"
-   },
-   "el/el_GR/rapunzelina/low/MODEL_CARD": {
-    "size_bytes": 303,
-    "md5_digest": "c75270b41e7bf60dacd351753a483574"
-   }
-  },
-  "aliases": [],
-  "variants": {
-   "int8": {
-    "model": "el/el_GR/rapunzelina/low/el_GR-rapunzelina-low.int8.onnx",
-    "size_bytes": 18657436
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "el/el_GR/rapunzelina/low/el_GR-rapunzelina-low.encoder.onnx",
-    "size_bytes": 28558973,
-    "md5_digest": "3e92b2311db81a1ad893e589140c4d0c"
-   },
-   "decoder": {
-    "model": "el/el_GR/rapunzelina/low/el_GR-rapunzelina-low.decoder.onnx",
-    "size_bytes": 3344372,
-    "md5_digest": "9ef88d3b5d02aecd44625c726706a90f"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://www.kaggle.com/datasets/bryanpark/greek-single-speaker-speech-dataset",
-   "license": "CC0-1.0",
-   "license_raw": "CC0"
-  },
-  "license": "MIT",
-  "gain_db": 7.2
  },
  "el_GR-rapunzelina-medium": {
   "key": "el_GR-rapunzelina-medium",
@@ -2082,19 +1738,20 @@
   },
   "license": "CC-BY-4.0",
   "display_name": "ARU British English Voice Pack",
+  "pack_name": "ARU",
   "speaker_names": {
-   "01": "Rupert (01)",
-   "02": "Rhys (02)",
-   "03": "Isabel (03)",
-   "04": "Penelope (04)",
-   "05": "Gareth (05)",
-   "06": "Hugo (06)",
-   "07": "Daisy (07)",
-   "08": "Molly (08)",
-   "09": "Hazel (09)",
-   "10": "Adam (10)",
-   "11": "Clara (11)",
-   "12": "Simon (12)"
+   "01": "Rupert",
+   "02": "Rhys",
+   "03": "Isabel",
+   "04": "Penelope",
+   "05": "Gareth",
+   "06": "Hugo",
+   "07": "Daisy",
+   "08": "Molly",
+   "09": "Hazel",
+   "10": "Adam",
+   "11": "Clara",
+   "12": "Simon"
   },
   "speaker_details": {
    "01": "Avon",
@@ -2125,62 +1782,6 @@
    "07": 15.2,
    "04": 14.6
   }
- },
- "en_GB-cori-high": {
-  "key": "en_GB-cori-high",
-  "name": "cori",
-  "language": {
-   "code": "en_GB",
-   "family": "en",
-   "region": "GB",
-   "name_native": "English",
-   "name_english": "English",
-   "country_english": "Great Britain"
-  },
-  "quality": "high",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "en/en_GB/cori/high/en_GB-cori-high.onnx": {
-    "size_bytes": 57988407,
-    "md5_digest": "07bbd5e2978bf5a3ad2ca4df3d1f11db"
-   },
-   "en/en_GB/cori/high/en_GB-cori-high.onnx.json": {
-    "size_bytes": 4963,
-    "md5_digest": "0f7d42e77a99193006aa34a34442f5e0"
-   },
-   "en/en_GB/cori/high/MODEL_CARD": {
-    "size_bytes": 468,
-    "md5_digest": "12db31ecedf1d6458a215d3012339a20"
-   }
-  },
-  "aliases": [],
-  "variants": {
-   "int8": {
-    "model": "en/en_GB/cori/high/en_GB-cori-high.int8.onnx",
-    "size_bytes": 38136320
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "en/en_GB/cori/high/en_GB-cori-high.encoder.onnx",
-    "size_bytes": 29274598,
-    "md5_digest": "97bd89204cb3a5028927600e27f00c8c"
-   },
-   "decoder": {
-    "model": "en/en_GB/cori/high/en_GB-cori-high.decoder.onnx",
-    "size_bytes": 28714020,
-    "md5_digest": "6903740e6c850dd2c9fe21fb16eb41a5"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://librivox.org",
-   "license": "Public domain",
-   "license_raw": "public domain"
-  },
-  "license": "MIT",
-  "gain_db": 3.2
  },
  "en_GB-cori-medium": {
   "key": "en_GB-cori-medium",
@@ -2343,65 +1944,14 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
+  "also_languages": [
+   "en-AU",
+   "en-NZ"
+  ],
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 10.9
- },
- "en_GB-northern_english_male-medium": {
-  "key": "en_GB-northern_english_male-medium",
-  "name": "northern_english_male",
-  "language": {
-   "code": "en_GB",
-   "family": "en",
-   "region": "GB",
-   "name_native": "English",
-   "name_english": "English",
-   "country_english": "Great Britain"
-  },
-  "quality": "medium",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx": {
-    "size_bytes": 31951473,
-    "md5_digest": "1a15c73cb44331bbc56f876d4d77996b"
-   },
-   "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx.json": {
-    "size_bytes": 4847,
-    "md5_digest": "0ce3f61a9604616ed475c921fdeedb1a"
-   },
-   "en/en_GB/northern_english_male/medium/MODEL_CARD": {
-    "size_bytes": 305,
-    "md5_digest": "8d1b725154c658ead4f068389c319c82"
-   }
-  },
-  "aliases": [],
-  "variants": {
-   "int8": {
-    "model": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.int8.onnx",
-    "size_bytes": 18681616
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.encoder.onnx",
-    "size_bytes": 28607357,
-    "md5_digest": "3a0dce8e549c8cc5d48a56ee9b4db3b6"
-   },
-   "decoder": {
-    "model": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.decoder.onnx",
-    "size_bytes": 3344372,
-    "md5_digest": "070f45e8cef4fc7b4136dd1388993c3b"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "http://www.openslr.org/83/",
-   "license": "CC-BY-SA-4.0",
-   "license_raw": "CC-BY-SA 4.0 International"
-  },
-  "license": "CC-BY-SA-4.0",
-  "gain_db": -0.9
  },
  "en_GB-semaine-medium": {
   "key": "en_GB-semaine-medium",
@@ -2531,84 +2081,6 @@
   "license": "CC-BY-SA-4.0",
   "gain_db": 5.4
  },
- "en_GB-southern_english_male-medium": {
-  "key": "en_GB-southern_english_male-medium",
-  "name": "southern_english_male",
-  "language": {
-   "code": "en_GB",
-   "family": "en",
-   "region": "GB",
-   "name_native": "English",
-   "name_english": "English",
-   "country_english": "Great Britain"
-  },
-  "quality": "medium",
-  "num_speakers": 8,
-  "speaker_id_map": {
-   "4": 0,
-   "0": 1,
-   "1": 2,
-   "2": 3,
-   "3": 4,
-   "5": 5,
-   "6": 6,
-   "7": 7
-  },
-  "files": {
-   "en/en_GB/southern_english_male/medium/en_GB-southern_english_male-medium.onnx": {
-    "size_bytes": 39373386,
-    "md5_digest": "aedd7c63aac4448628caeb4dc4587367"
-   },
-   "en/en_GB/southern_english_male/medium/en_GB-southern_english_male-medium.onnx.json": {
-    "size_bytes": 7246,
-    "md5_digest": "082fd05c0bde12da535932a4bfd3abe4"
-   }
-  },
-  "aliases": [],
-  "license": "Apache-2.0",
-  "variants": {
-   "int8": {
-    "model": "en/en_GB/southern_english_male/medium/en_GB-southern_english_male-medium.int8.onnx",
-    "size_bytes": 22745443
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "en/en_GB/southern_english_male/medium/en_GB-southern_english_male-medium.encoder.onnx",
-    "size_bytes": 35765625,
-    "md5_digest": "64cb802945d642d18ef0562c15242323"
-   },
-   "decoder": {
-    "model": "en/en_GB/southern_english_male/medium/en_GB-southern_english_male-medium.decoder.onnx",
-    "size_bytes": 3616430,
-    "md5_digest": "5b778dd566fdca7639a4689906124f07"
-   }
-  },
-  "model_license": "Apache-2.0",
-  "training_data": null,
-  "display_name": "Southern English Male Voice Pack",
-  "speaker_names": {
-   "0": "Barnaby (0)",
-   "1": "Giles (1)",
-   "2": "Jasper (2)",
-   "3": "Julian (3)",
-   "4": "Miles (4)",
-   "5": "Piers (5)",
-   "6": "Roland (6)",
-   "7": "Tristan (7)"
-  },
-  "gain_db": 3.9,
-  "speaker_gains": {
-   "4": 3.4,
-   "0": 3.2,
-   "1": 3.1,
-   "2": 3.9,
-   "3": 5.4,
-   "5": 3.5,
-   "6": 3.9,
-   "7": 4.3
-  }
- },
  "en_GB-vctk-medium": {
   "key": "en_GB-vctk-medium",
   "name": "vctk",
@@ -2621,37 +2093,15 @@
    "country_english": "Great Britain"
   },
   "quality": "medium",
-  "num_speakers": 109,
+  "num_speakers": 48,
   "speaker_id_map": {
-   "p239": 0,
-   "p236": 1,
-   "p264": 2,
-   "p250": 3,
-   "p259": 4,
-   "p247": 5,
-   "p261": 6,
-   "p263": 7,
    "p283": 8,
-   "p286": 9,
-   "p274": 10,
-   "p276": 11,
-   "p270": 12,
-   "p281": 13,
-   "p277": 14,
-   "p231": 15,
-   "p271": 16,
-   "p238": 17,
-   "p257": 18,
-   "p273": 19,
-   "p284": 20,
    "p329": 21,
    "p361": 22,
-   "p287": 23,
    "p360": 24,
    "p374": 25,
    "p376": 26,
    "p310": 27,
-   "p304": 28,
    "p334": 29,
    "p340": 30,
    "p323": 31,
@@ -2667,70 +2117,31 @@
    "p266": 41,
    "p335": 42,
    "p318": 43,
-   "p351": 44,
    "p333": 45,
    "p313": 46,
    "p316": 47,
-   "p244": 48,
    "p307": 49,
    "p363": 50,
    "p336": 51,
    "p297": 52,
    "p312": 53,
-   "p267": 54,
-   "p275": 55,
    "p295": 56,
-   "p258": 57,
    "p288": 58,
    "p301": 59,
-   "p232": 60,
-   "p292": 61,
-   "p272": 62,
-   "p280": 63,
-   "p278": 64,
    "p341": 65,
-   "p268": 66,
    "p298": 67,
    "p299": 68,
-   "p279": 69,
-   "p285": 70,
    "p326": 71,
    "p300": 72,
-   "s5": 73,
-   "p230": 74,
    "p345": 75,
-   "p254": 76,
-   "p269": 77,
-   "p293": 78,
-   "p252": 79,
-   "p262": 80,
-   "p243": 81,
-   "p227": 82,
    "p343": 83,
-   "p255": 84,
-   "p229": 85,
-   "p240": 86,
    "p248": 87,
-   "p253": 88,
-   "p233": 89,
-   "p228": 90,
-   "p282": 91,
    "p251": 92,
-   "p246": 93,
-   "p234": 94,
-   "p226": 95,
-   "p260": 96,
    "p245": 97,
-   "p241": 98,
    "p303": 99,
-   "p265": 100,
    "p306": 101,
-   "p237": 102,
-   "p249": 103,
-   "p256": 104,
    "p302": 105,
    "p364": 106,
-   "p225": 107,
    "p362": 108
   },
   "files": {
@@ -2738,13 +2149,13 @@
     "size_bytes": 38827462,
     "md5_digest": "13c866f0c65d39806240ed24c5f21630"
    },
-   "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json": {
-    "size_bytes": 6637,
-    "md5_digest": "68e82dee4c9a723e804f9fc0b14f1802"
-   },
    "en/en_GB/vctk/medium/MODEL_CARD": {
     "size_bytes": 326,
     "md5_digest": "b88a963e3bee27bc4fff84563f1be388"
+   },
+   "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json": {
+    "size_bytes": 4452,
+    "md5_digest": "df66bf7cac49505f5096ceed051bf13c"
    }
   },
   "aliases": [],
@@ -2774,147 +2185,70 @@
   },
   "license": "CC-BY-4.0",
   "display_name": "English International Voice Pack (VCTK Project)",
+  "pack_name": "VCTK",
   "recommended": true,
   "language_group": "English, various",
+  "file_urls": {
+   "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json": "https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/en_GB-vctk-medium.onnx.json"
+  },
   "speaker_names": {
-   "p225": "Alice (p225)",
-   "p226": "Alfie (p226)",
-   "p227": "Archie (p227)",
-   "p228": "Beatrice (p228)",
-   "p229": "Charlotte (p229)",
-   "p230": "Eleanor (p230)",
-   "p231": "Evie (p231)",
-   "p232": "Benjamin (p232)",
-   "p233": "Florence (p233)",
-   "p234": "Ailsa (p234)",
-   "p236": "Georgia (p236)",
-   "p237": "Alasdair (p237)",
-   "p238": "Aisling (p238)",
-   "p239": "Harriet (p239)",
-   "p240": "Imogen (p240)",
-   "p241": "Angus (p241)",
-   "p243": "Charles (p243)",
-   "p244": "Jessica (p244)",
-   "p245": "Cian (p245)",
-   "p246": "Callum (p246)",
-   "p247": "Craig (p247)",
-   "p248": "Priya (p248)",
-   "p249": "Eilidh (p249)",
-   "p250": "Lucy (p250)",
-   "p251": "Arjun (p251)",
-   "p252": "Duncan (p252)",
-   "p253": "Cerys (p253)",
-   "p254": "Edward (p254)",
-   "p255": "Euan (p255)",
-   "p256": "Freddie (p256)",
-   "p257": "Millie (p257)",
-   "p258": "George (p258)",
-   "p259": "Harry (p259)",
-   "p260": "Fergus (p260)",
-   "p261": "Catriona (p261)",
-   "p262": "Isla (p262)",
-   "p263": "Finlay (p263)",
-   "p264": "Kirsty (p264)",
-   "p265": "Morag (p265)",
-   "p266": "Aoife (p266)",
-   "p267": "Olivia (p267)",
-   "p268": "Phoebe (p268)",
-   "p269": "Rosie (p269)",
-   "p270": "Henry (p270)",
-   "p271": "Fraser (p271)",
-   "p272": "Gregor (p272)",
-   "p273": "Jack (p273)",
-   "p274": "James (p274)",
-   "p275": "Hamish (p275)",
-   "p276": "Sophie (p276)",
-   "p277": "Verity (p277)",
-   "p278": "Lewis (p278)",
-   "p279": "Oscar (p279)",
-   "p281": "Lachlan (p281)",
-   "p282": "Zara (p282)",
-   "p283": "Ciara (p283)",
-   "p284": "Murray (p284)",
-   "p285": "Rory (p285)",
-   "p286": "Thomas (p286)",
-   "p287": "William (p287)",
-   "p288": "Niamh (p288)",
-   "p292": "Eoin (p292)",
-   "p293": "Erin (p293)",
-   "p294": "Abigail (p294)",
-   "p295": "Orla (p295)",
-   "p297": "Addison (p297)",
-   "p298": "Conor (p298)",
-   "p299": "Ashley (p299)",
-   "p300": "Avery (p300)",
-   "p301": "Brianna (p301)",
-   "p302": "Ethan (p302)",
-   "p303": "Claire (p303)",
-   "p304": "Ronan (p304)",
-   "p305": "Brooke (p305)",
-   "p306": "Chloe (p306)",
-   "p307": "Danielle (p307)",
-   "p308": "Emma (p308)",
-   "p310": "Grace (p310)",
-   "p311": "Austin (p311)",
-   "p312": "Jenna (p312)",
-   "p313": "Roisin (p313)",
-   "p314": "Anika (p314)",
-   "p316": "Liam (p316)",
-   "p317": "Mackenzie (p317)",
-   "p318": "Hailey (p318)",
-   "p323": "Lerato (p323)",
-   "p326": "Cooper (p326)",
-   "p329": "Hannah (p329)",
-   "p330": "Kayla (p330)",
-   "p333": "Madison (p333)",
-   "p334": "Brandon (p334)",
-   "p335": "Aroha (p335)",
-   "p336": "Thandi (p336)",
-   "p339": "Megan (p339)",
-   "p340": "Sinead (p340)",
-   "p341": "Natalie (p341)",
-   "p343": "Paige (p343)",
-   "p345": "Logan (p345)",
-   "p347": "Pieter (p347)",
-   "p351": "Maeve (p351)",
-   "p360": "Tyler (p360)",
-   "p361": "Savannah (p361)",
-   "p362": "Taylor (p362)",
-   "p363": "Noah (p363)",
-   "p364": "Declan (p364)",
-   "p374": "Mitchell (p374)",
-   "p376": "Rohan (p376)"
+   "p283": "Ciara",
+   "p329": "Hannah",
+   "p361": "Savannah",
+   "p360": "Tyler",
+   "p374": "Mitchell",
+   "p376": "Rohan",
+   "p310": "Grace",
+   "p334": "Brandon",
+   "p340": "Sinead",
+   "p323": "Lerato",
+   "p347": "Pieter",
+   "p330": "Kayla",
+   "p308": "Emma",
+   "p314": "Anika",
+   "p317": "Mackenzie",
+   "p339": "Megan",
+   "p311": "Austin",
+   "p294": "Abigail",
+   "p305": "Brooke",
+   "p266": "Aoife",
+   "p335": "Aroha",
+   "p318": "Hailey",
+   "p333": "Madison",
+   "p313": "Roisin",
+   "p316": "Liam",
+   "p307": "Danielle",
+   "p363": "Noah",
+   "p336": "Thandi",
+   "p297": "Addison",
+   "p312": "Jenna",
+   "p295": "Orla",
+   "p288": "Niamh",
+   "p301": "Brianna",
+   "p341": "Natalie",
+   "p298": "Conor",
+   "p299": "Ashley",
+   "p326": "Cooper",
+   "p300": "Avery",
+   "p345": "Logan",
+   "p343": "Paige",
+   "p248": "Priya",
+   "p251": "Arjun",
+   "p245": "Cian",
+   "p303": "Claire",
+   "p306": "Chloe",
+   "p302": "Ethan",
+   "p364": "Declan",
+   "p362": "Taylor"
   },
   "speaker_details": {
-   "p239": "English, SW England",
-   "p236": "English, Manchester",
-   "p264": "Scottish, West Lothian",
-   "p250": "English, SE England",
-   "p259": "English, Nottingham",
-   "p247": "Scottish, Argyll",
-   "p261": "Northern Irish, Belfast",
-   "p263": "Scottish, Aberdeen",
    "p283": "Irish, Cork",
-   "p286": "English, Newcastle",
-   "p274": "English, Essex",
-   "p276": "English, Oxford",
-   "p270": "English, Yorkshire",
-   "p281": "Scottish, Edinburgh",
-   "p277": "English, NE England",
-   "p231": "English, Southern England",
-   "p271": "Scottish, Fife",
-   "p238": "Northern Irish, Belfast",
-   "p257": "English, Southern England",
-   "p273": "English, Suffolk",
-   "p284": "Scottish, Fife",
    "p329": "American",
    "p361": "American, New Jersey",
-   "p287": "English, York",
    "p360": "American, New Jersey",
    "p374": "Australian",
    "p376": "Indian",
    "p310": "American, Tennessee",
-   "p304": "Northern Irish, Belfast",
    "p334": "American, Chicago",
    "p340": "Irish, Dublin",
    "p323": "South African, Pretoria",
@@ -2930,100 +2264,41 @@
    "p266": "Irish, Athlone",
    "p335": "New Zealand",
    "p318": "American, Napa",
-   "p351": "Northern Irish, Derry",
    "p333": "American, Indiana",
    "p313": "Irish, County Down",
    "p316": "Canadian, Alberta",
-   "p244": "English, Manchester",
    "p307": "Canadian, Ontario",
    "p363": "Canadian, Toronto",
    "p336": "South African, Johannesburg",
    "p297": "American, New York",
    "p312": "Canadian, Hamilton",
-   "p267": "English, Yorkshire",
-   "p275": "Scottish, Midlothian",
    "p295": "Irish, Dublin",
-   "p258": "English, Southern England",
    "p288": "Irish, Dublin",
    "p301": "American, North Carolina",
-   "p232": "English, Southern England",
-   "p292": "Northern Irish, Belfast",
-   "p272": "Scottish, Edinburgh",
-   "p278": "English, Cheshire",
    "p341": "American, Ohio",
-   "p268": "English, Southern England",
    "p298": "Irish, Tipperary",
    "p299": "American, California",
-   "p279": "English, Leicester",
-   "p285": "Scottish, Edinburgh",
    "p326": "Australian, Sydney",
    "p300": "American, California",
-   "p230": "English, Stockton-on-tees",
    "p345": "American, Florida",
-   "p254": "English, Surrey",
-   "p269": "English, Newcastle",
-   "p293": "Northern Irish, Belfast",
-   "p252": "Scottish, Edinburgh",
-   "p262": "Scottish, Edinburgh",
-   "p243": "English, London",
-   "p227": "English, Cumbria",
    "p343": "Canadian, Alberta",
-   "p255": "Scottish, Galloway",
-   "p229": "English, Southern England",
-   "p240": "English, Southern England",
    "p248": "Indian",
-   "p253": "Welsh, Cardiff",
-   "p233": "English, Staffordshire",
-   "p228": "English, Southern England",
-   "p282": "English, Newcastle",
    "p251": "Indian",
-   "p246": "Scottish, Selkirk",
-   "p234": "Scottish, West Dumfries",
-   "p226": "English, Surrey",
-   "p260": "Scottish, Orkney",
    "p245": "Irish, Dublin",
-   "p241": "Scottish, Perth",
    "p303": "Canadian, Toronto",
-   "p265": "Scottish, Ross",
    "p306": "American, New York",
-   "p237": "Scottish, Fife",
-   "p249": "Scottish, Aberdeen",
-   "p256": "English, Birmingham",
    "p302": "Canadian, Montreal",
    "p364": "Irish, Donegal",
-   "p225": "English, Southern England",
    "p362": "American"
   },
   "speaker_languages": {
-   "p239": "en-GB",
-   "p236": "en-GB",
-   "p264": "en-GB",
-   "p250": "en-GB",
-   "p259": "en-GB",
-   "p247": "en-GB",
-   "p261": "en-GB",
-   "p263": "en-GB",
    "p283": "en-IE",
-   "p286": "en-GB",
-   "p274": "en-GB",
-   "p276": "en-GB",
-   "p270": "en-GB",
-   "p281": "en-GB",
-   "p277": "en-GB",
-   "p231": "en-GB",
-   "p271": "en-GB",
-   "p238": "en-GB",
-   "p257": "en-GB",
-   "p273": "en-GB",
-   "p284": "en-GB",
    "p329": "en-US",
    "p361": "en-US",
-   "p287": "en-GB",
    "p360": "en-US",
    "p374": "en-AU",
    "p376": "en-IN",
    "p310": "en-US",
-   "p304": "en-GB",
    "p334": "en-US",
    "p340": "en-IE",
    "p323": "en-ZA",
@@ -3039,101 +2314,42 @@
    "p266": "en-IE",
    "p335": "en-NZ",
    "p318": "en-US",
-   "p351": "en-GB",
    "p333": "en-US",
    "p313": "en-IE",
    "p316": "en-CA",
-   "p244": "en-GB",
    "p307": "en-CA",
    "p363": "en-CA",
    "p336": "en-ZA",
    "p297": "en-US",
    "p312": "en-CA",
-   "p267": "en-GB",
-   "p275": "en-GB",
    "p295": "en-IE",
-   "p258": "en-GB",
    "p288": "en-IE",
    "p301": "en-US",
-   "p232": "en-GB",
-   "p292": "en-GB",
-   "p272": "en-GB",
-   "p278": "en-GB",
    "p341": "en-US",
-   "p268": "en-GB",
    "p298": "en-IE",
    "p299": "en-US",
-   "p279": "en-GB",
-   "p285": "en-GB",
    "p326": "en-AU",
    "p300": "en-US",
-   "p230": "en-GB",
    "p345": "en-US",
-   "p254": "en-GB",
-   "p269": "en-GB",
-   "p293": "en-GB",
-   "p252": "en-GB",
-   "p262": "en-GB",
-   "p243": "en-GB",
-   "p227": "en-GB",
    "p343": "en-CA",
-   "p255": "en-GB",
-   "p229": "en-GB",
-   "p240": "en-GB",
    "p248": "en-IN",
-   "p253": "en-GB",
-   "p233": "en-GB",
-   "p228": "en-GB",
-   "p282": "en-GB",
    "p251": "en-IN",
-   "p246": "en-GB",
-   "p234": "en-GB",
-   "p226": "en-GB",
-   "p260": "en-GB",
    "p245": "en-IE",
-   "p241": "en-GB",
    "p303": "en-CA",
-   "p265": "en-GB",
    "p306": "en-US",
-   "p237": "en-GB",
-   "p249": "en-GB",
-   "p256": "en-GB",
    "p302": "en-CA",
    "p364": "en-IE",
-   "p225": "en-GB",
    "p362": "en-US"
   },
   "gain_db": 3.4,
   "speaker_gains": {
-   "p239": 3.8,
-   "p236": 4.0,
-   "p264": 4.4,
-   "p250": 3.6,
-   "p259": 1.8,
-   "p247": 1.1,
-   "p261": 2.9,
-   "p263": 0.5,
    "p283": 2.6,
-   "p286": 0.6,
-   "p274": 1.3,
-   "p276": 4.9,
-   "p270": 1.5,
-   "p281": 4.1,
-   "p277": 3.7,
-   "p231": 4.4,
-   "p271": 1.8,
-   "p238": 2.9,
-   "p257": 4.3,
-   "p273": 3.4,
-   "p284": 5.6,
    "p329": 6.8,
    "p361": 2.7,
-   "p287": 2.7,
    "p360": 5.3,
    "p374": 10.9,
    "p376": 12.8,
    "p310": 6.1,
-   "p304": 3.4,
    "p334": 8.6,
    "p340": 5.1,
    "p323": -0.7,
@@ -3149,70 +2365,31 @@
    "p266": 4.0,
    "p335": 4.0,
    "p318": 2.1,
-   "p351": 5.8,
    "p333": 1.6,
    "p313": 7.7,
    "p316": 9.7,
-   "p244": 1.9,
    "p307": 4.2,
    "p363": 7.7,
    "p336": 8.4,
    "p297": 4.5,
    "p312": 0.6,
-   "p267": 4.5,
-   "p275": 3.3,
    "p295": 3.9,
-   "p258": 2.6,
    "p288": 3.2,
    "p301": 1.8,
-   "p232": 0.4,
-   "p292": 6.3,
-   "p272": 2.4,
-   "p280": 4.0,
-   "p278": 1.2,
    "p341": 5.5,
-   "p268": 1.9,
    "p298": 6.6,
    "p299": 1.5,
-   "p279": 4.3,
-   "p285": 2.5,
    "p326": 7.9,
    "p300": 2.8,
-   "s5": 3.7,
-   "p230": 5.7,
    "p345": 4.5,
-   "p254": 2.8,
-   "p269": 1.8,
-   "p293": 6.6,
-   "p252": 2.0,
-   "p262": 2.3,
-   "p243": 2.1,
-   "p227": 4.7,
    "p343": 7.4,
-   "p255": 2.0,
-   "p229": 3.2,
-   "p240": 4.0,
    "p248": 2.9,
-   "p253": 1.8,
-   "p233": 1.2,
-   "p228": 2.0,
-   "p282": 2.7,
    "p251": 1.5,
-   "p246": 3.2,
-   "p234": 5.4,
-   "p226": 1.3,
-   "p260": 2.1,
    "p245": 2.1,
-   "p241": 2.2,
    "p303": 7.2,
-   "p265": 2.4,
    "p306": 7.1,
-   "p237": 2.8,
-   "p249": 4.1,
-   "p256": 1.4,
    "p302": 4.3,
    "p364": 9.4,
-   "p225": 2.7,
    "p362": 10.9
   }
  },
@@ -3714,6 +2891,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 15.6
  },
  "en_US-norman-medium": {
@@ -3940,64 +3118,6 @@
   "license": "CC-BY-SA-4.0",
   "gain_db": 3.7
  },
- "es_ES-carlfm-x_low": {
-  "key": "es_ES-carlfm-x_low",
-  "name": "carlfm",
-  "language": {
-   "code": "es_ES",
-   "family": "es",
-   "region": "ES",
-   "name_native": "Español",
-   "name_english": "Spanish",
-   "country_english": "Spain"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx": {
-    "size_bytes": 18166307,
-    "md5_digest": "37792df253dcff54b42e720ec61ac9ac"
-   },
-   "es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.onnx.json": {
-    "size_bytes": 4159,
-    "md5_digest": "f4ab058cc8b5d024f1b123d06049df22"
-   },
-   "es/es_ES/carlfm/x_low/MODEL_CARD": {
-    "size_bytes": 250,
-    "md5_digest": "19cb47bbe9e07e8d7937cfd39027d3a9"
-   }
-  },
-  "aliases": [
-   "es-carlfm-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.int8.onnx",
-    "size_bytes": 15079137
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.encoder.onnx",
-    "size_bytes": 15005225,
-    "md5_digest": "c31ffcf8d4359ca50fa9dea6f8def760"
-   },
-   "decoder": {
-    "model": "es/es_ES/carlfm/x_low/es_ES-carlfm-x_low.decoder.onnx",
-    "size_bytes": 3161334,
-    "md5_digest": "b463760b31f39cf41252204f670acfc2"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/carlfm01/my-speech-datasets",
-   "license": "Public domain",
-   "license_raw": "Public domain"
-  },
-  "license": "MIT",
-  "gain_db": 1.6
- },
  "es_ES-davefx-medium": {
   "key": "es_ES-davefx-medium",
   "name": "davefx",
@@ -4102,6 +3222,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 14.7
  },
  "es_ES-mls_10246-low": {
@@ -4338,63 +3459,6 @@
   },
   "license": "MIT",
   "gain_db": -3.4
- },
- "es_MX-ald-x_low": {
-  "key": "es_MX-ald-x_low",
-  "name": "ald",
-  "language": {
-   "code": "es_MX",
-   "family": "es",
-   "region": "MX",
-   "name_native": "Español",
-   "name_english": "Spanish",
-   "country_english": "Mexico"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "es/es_MX/ald/x_low/es_MX-ald-x_low.onnx": {
-    "size_bytes": 11326891,
-    "md5_digest": "0122fa7d5e459a277317846c1befe322"
-   },
-   "es/es_MX/ald/x_low/es_MX-ald-x_low.onnx.json": {
-    "size_bytes": 4877,
-    "md5_digest": "0e53a2c435987374e7ad3cee27e6f4f2"
-   },
-   "es/es_MX/ald/x_low/MODEL_CARD": {
-    "size_bytes": 589,
-    "md5_digest": "35f4d2959d779232c948c1049ae30c08"
-   }
-  },
-  "aliases": [],
-  "variants": {
-   "int8": {
-    "model": "es/es_MX/ald/x_low/es_MX-ald-x_low.int8.onnx",
-    "size_bytes": 8608485
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "es/es_MX/ald/x_low/es_MX-ald-x_low.encoder.onnx",
-    "size_bytes": 8326430,
-    "md5_digest": "096ad14310452b44b0bb5c45e88a8c92"
-   },
-   "decoder": {
-    "model": "es/es_MX/ald/x_low/es_MX-ald-x_low.decoder.onnx",
-    "size_bytes": 3000667,
-    "md5_digest": "0d16ae7488763007dc4731e1cee1d98d"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset",
-   "license_raw": "NO_LICENSE_LINE",
-   "license": "Unlicense",
-   "license_evidence": "https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset"
-  },
-  "license": "MIT",
-  "gain_db": -4.9
  },
  "es_MX-claude-high": {
   "key": "es_MX-claude-high",
@@ -4890,64 +3954,6 @@
   "license": "MIT",
   "gain_db": -1.5
  },
- "fi_FI-harri-low": {
-  "key": "fi_FI-harri-low",
-  "name": "harri",
-  "language": {
-   "code": "fi_FI",
-   "family": "fi",
-   "region": "FI",
-   "name_native": "Suomi",
-   "name_english": "Finnish",
-   "country_english": "Finland"
-  },
-  "quality": "low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "fi/fi_FI/harri/low/fi_FI-harri-low.onnx": {
-    "size_bytes": 38593755,
-    "md5_digest": "d0565ddbff59dc4bcc76931a5d566243"
-   },
-   "fi/fi_FI/harri/low/fi_FI-harri-low.onnx.json": {
-    "size_bytes": 4155,
-    "md5_digest": "76822a028ed11d02d9d7c25a49223a10"
-   },
-   "fi/fi_FI/harri/low/MODEL_CARD": {
-    "size_bytes": 284,
-    "md5_digest": "93ccf398abae82b7d7a3d420658e26f1"
-   }
-  },
-  "aliases": [
-   "fi-harri-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "fi/fi_FI/harri/low/fi_FI-harri-low.int8.onnx",
-    "size_bytes": 24968519
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "fi/fi_FI/harri/low/fi_FI-harri-low.encoder.onnx",
-    "size_bytes": 35088996,
-    "md5_digest": "9e35cf26e01f78ddd610330e1ee09801"
-   },
-   "decoder": {
-    "model": "fi/fi_FI/harri/low/fi_FI-harri-low.decoder.onnx",
-    "size_bytes": 3505015,
-    "md5_digest": "3d24c3a5ca1b7ed39d54288e49c0c9ad"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset",
-   "license": "CC0-1.0",
-   "license_raw": "CC0"
-  },
-  "license": "MIT",
-  "gain_db": 4.2
- },
  "fi_FI-harri-medium": {
   "key": "fi_FI-harri-medium",
   "name": "harri",
@@ -5110,6 +4116,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 15.1
  },
  "fr_FR-mls-medium": {
@@ -5478,64 +4485,6 @@
   },
   "license": "CC-BY-4.0",
   "gain_db": -0.1
- },
- "fr_FR-siwis-low": {
-  "key": "fr_FR-siwis-low",
-  "name": "siwis",
-  "language": {
-   "code": "fr_FR",
-   "family": "fr",
-   "region": "FR",
-   "name_native": "Français",
-   "name_english": "French",
-   "country_english": "France"
-  },
-  "quality": "low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "fr/fr_FR/siwis/low/fr_FR-siwis-low.onnx": {
-    "size_bytes": 18166307,
-    "md5_digest": "1623b02089bde376681cbe5e597a3b38"
-   },
-   "fr/fr_FR/siwis/low/fr_FR-siwis-low.onnx.json": {
-    "size_bytes": 4157,
-    "md5_digest": "5222111c6eaa632c7ea01a5a8938e5e1"
-   },
-   "fr/fr_FR/siwis/low/MODEL_CARD": {
-    "size_bytes": 274,
-    "md5_digest": "5d4a6b6e8d4a476e9b415ec0c1f030da"
-   }
-  },
-  "aliases": [
-   "fr-siwis-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "fr/fr_FR/siwis/low/fr_FR-siwis-low.int8.onnx",
-    "size_bytes": 15079135
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "fr/fr_FR/siwis/low/fr_FR-siwis-low.encoder.onnx",
-    "size_bytes": 15005225,
-    "md5_digest": "7bf60dfa79f08d26681c551494ae5977"
-   },
-   "decoder": {
-    "model": "fr/fr_FR/siwis/low/fr_FR-siwis-low.decoder.onnx",
-    "size_bytes": 3161334,
-    "md5_digest": "9401430405721399865536c2a041a348"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://datashare.is.ed.ac.uk/handle/10283/2353",
-   "license": "CC-BY-4.0",
-   "license_raw": "CC-BY 4.0"
-  },
-  "license": "CC-BY-4.0",
-  "gain_db": 0.1
  },
  "fr_FR-siwis-medium": {
   "key": "fr_FR-siwis-medium",
@@ -6110,6 +5059,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 11.8
  },
  "it_IT-paola-medium": {
@@ -6168,65 +5118,6 @@
   },
   "license": "MIT",
   "gain_db": -0.1
- },
- "it_IT-riccardo-x_low": {
-  "key": "it_IT-riccardo-x_low",
-  "name": "riccardo",
-  "language": {
-   "code": "it_IT",
-   "family": "it",
-   "region": "IT",
-   "name_native": "Italiano",
-   "name_english": "Italian",
-   "country_english": "Italy"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.onnx": {
-    "size_bytes": 18166307,
-    "md5_digest": "6339d166a1e741f2c6fd8e7f5221fefa"
-   },
-   "it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.onnx.json": {
-    "size_bytes": 4161,
-    "md5_digest": "ed24cd550b79acbdc337e519849e9636"
-   },
-   "it/it_IT/riccardo/x_low/MODEL_CARD": {
-    "size_bytes": 260,
-    "md5_digest": "3e70f29ab998ac0380edc0cec7395e80"
-   }
-  },
-  "aliases": [
-   "it-riccardo_fasol-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.int8.onnx",
-    "size_bytes": 15079142
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.encoder.onnx",
-    "size_bytes": 15005225,
-    "md5_digest": "fcf8c2d68d2d415aae7cdf712e9b2982"
-   },
-   "decoder": {
-    "model": "it/it_IT/riccardo/x_low/it_IT-riccardo-x_low.decoder.onnx",
-    "size_bytes": 3161334,
-    "md5_digest": "5d1e9ec58bbd5e994bc358c4e16657c1"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/",
-   "license": "Custom (BSD-style, M-AILABS)",
-   "license_raw": "See URL",
-   "license_evidence": "https://github.com/imdatceleste/m-ailabs-dataset/blob/HEAD/README.md"
-  },
-  "license": "Custom (BSD-style, M-AILABS)",
-  "gain_db": -0.7
  },
  "it_IT-serena-high": {
   "key": "it_IT-serena-high",
@@ -6340,64 +5231,6 @@
   "license": "CC-BY-4.0",
   "gain_db": -3.1
  },
- "kk_KZ-iseke-x_low": {
-  "key": "kk_KZ-iseke-x_low",
-  "name": "iseke",
-  "language": {
-   "code": "kk_KZ",
-   "family": "kk",
-   "region": "KZ",
-   "name_native": "қазақша",
-   "name_english": "Kazakh",
-   "country_english": "Kazakhstan"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.onnx": {
-    "size_bytes": 18166307,
-    "md5_digest": "1da20b42648e61e0a6009c41147e060a"
-   },
-   "kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.onnx.json": {
-    "size_bytes": 4168,
-    "md5_digest": "bc9832bc17f9d64367ee3bfb64f7f944"
-   },
-   "kk/kk_KZ/iseke/x_low/MODEL_CARD": {
-    "size_bytes": 239,
-    "md5_digest": "fce637093c4437a1f929280913a86aa5"
-   }
-  },
-  "aliases": [
-   "kk-iseke-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.int8.onnx",
-    "size_bytes": 15079135
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.encoder.onnx",
-    "size_bytes": 15005225,
-    "md5_digest": "e32a8b490755c7c157f00ff478ff8320"
-   },
-   "decoder": {
-    "model": "kk/kk_KZ/iseke/x_low/kk_KZ-iseke-x_low.decoder.onnx",
-    "size_bytes": 3161334,
-    "md5_digest": "5fb0c86851095629501b5982065b8310"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/IS2AI/Kazakh_TTS",
-   "license": "CC-BY-4.0",
-   "license_raw": "CC-BY-4.0"
-  },
-  "license": "CC-BY-4.0",
-  "gain_db": 7.2
- },
  "kk_KZ-issai-high": {
   "key": "kk_KZ-issai-high",
   "name": "issai",
@@ -6470,64 +5303,6 @@
    "ISSAI_KazakhTTS2_F1": 10.4,
    "ISSAI_KazakhTTS2_F2": -1.4
   }
- },
- "kk_KZ-raya-x_low": {
-  "key": "kk_KZ-raya-x_low",
-  "name": "raya",
-  "language": {
-   "code": "kk_KZ",
-   "family": "kk",
-   "region": "KZ",
-   "name_native": "қазақша",
-   "name_english": "Kazakh",
-   "country_english": "Kazakhstan"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx": {
-    "size_bytes": 18166307,
-    "md5_digest": "c112adbb950fc62b189020160fca6996"
-   },
-   "kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.onnx.json": {
-    "size_bytes": 4167,
-    "md5_digest": "cc696dbf95d53a280b6805d81b4eac64"
-   },
-   "kk/kk_KZ/raya/x_low/MODEL_CARD": {
-    "size_bytes": 238,
-    "md5_digest": "fb34d2e65fac42f4d6e003d3d30c897e"
-   }
-  },
-  "aliases": [
-   "kk-raya-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.int8.onnx",
-    "size_bytes": 15079135
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.encoder.onnx",
-    "size_bytes": 15005225,
-    "md5_digest": "1f4008f8575eb4dd86f6379aafcb896f"
-   },
-   "decoder": {
-    "model": "kk/kk_KZ/raya/x_low/kk_KZ-raya-x_low.decoder.onnx",
-    "size_bytes": 3161334,
-    "md5_digest": "7ade5c189e9253c1ff0ec959aa3dee5c"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/IS2AI/Kazakh_TTS",
-   "license": "CC-BY-4.0",
-   "license_raw": "CC-BY-4.0"
-  },
-  "license": "CC-BY-4.0",
-  "gain_db": 11.5
  },
  "lt_LT-reginute1-medium": {
   "key": "lt_LT-reginute1-medium",
@@ -6865,103 +5640,6 @@
    "0649": 0.9
   }
  },
- "ne_NP-google-x_low": {
-  "key": "ne_NP-google-x_low",
-  "name": "google",
-  "language": {
-   "code": "ne_NP",
-   "family": "ne",
-   "region": "NP",
-   "name_native": "नेपाली",
-   "name_english": "Nepali",
-   "country_english": "Nepal"
-  },
-  "quality": "x_low",
-  "num_speakers": 18,
-  "speaker_id_map": {
-   "0546": 0,
-   "3614": 1,
-   "2099": 2,
-   "3960": 3,
-   "6834": 4,
-   "7957": 5,
-   "6329": 6,
-   "9407": 7,
-   "6587": 8,
-   "0258": 9,
-   "2139": 10,
-   "5687": 11,
-   "0283": 12,
-   "3997": 13,
-   "3154": 14,
-   "0883": 15,
-   "2027": 16,
-   "0649": 17
-  },
-  "files": {
-   "ne/ne_NP/google/x_low/ne_NP-google-x_low.onnx": {
-    "size_bytes": 14196815,
-    "md5_digest": "7f116bc3c19700f6590a78e4e65c1dc3"
-   },
-   "ne/ne_NP/google/x_low/ne_NP-google-x_low.onnx.json": {
-    "size_bytes": 4449,
-    "md5_digest": "c6856d6ad593dc459bd50204e9b29b1c"
-   },
-   "ne/ne_NP/google/x_low/MODEL_CARD": {
-    "size_bytes": 244,
-    "md5_digest": "70914e596d5de29edda9e714603887d6"
-   }
-  },
-  "aliases": [
-   "ne-google-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "ne/ne_NP/google/x_low/ne_NP-google-x_low.int8.onnx",
-    "size_bytes": 9742149
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "ne/ne_NP/google/x_low/ne_NP-google-x_low.encoder.onnx",
-    "size_bytes": 10933663,
-    "md5_digest": "349e3138ee0e263243eee07de9c14561"
-   },
-   "decoder": {
-    "model": "ne/ne_NP/google/x_low/ne_NP-google-x_low.decoder.onnx",
-    "size_bytes": 3282198,
-    "md5_digest": "2f187d9e844ad474a4148b897d4decbb"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "http://www.openslr.org/43/",
-   "license": "CC-BY-SA-4.0",
-   "license_raw": "CC-BY-SA-4.0 International"
-  },
-  "license": "CC-BY-SA-4.0",
-  "gain_db": 0.6,
-  "speaker_gains": {
-   "0546": 2.1,
-   "3614": 1.6,
-   "2099": -0.9,
-   "3960": 0.6,
-   "6834": 0.6,
-   "7957": -0.7,
-   "6329": -0.7,
-   "9407": 4.6,
-   "6587": 1.3,
-   "0258": -3.2,
-   "2139": 0.5,
-   "5687": -2.3,
-   "0283": 1.8,
-   "3997": -0.4,
-   "3154": -0.2,
-   "0883": 1.3,
-   "2027": 0.6,
-   "0649": 1.1
-  }
- },
  "nl_BE-nathalie-medium": {
   "key": "nl_BE-nathalie-medium",
   "name": "nathalie",
@@ -7017,64 +5695,6 @@
   },
   "license": "MIT",
   "gain_db": 7.7
- },
- "nl_BE-nathalie-x_low": {
-  "key": "nl_BE-nathalie-x_low",
-  "name": "nathalie",
-  "language": {
-   "code": "nl_BE",
-   "family": "nl",
-   "region": "BE",
-   "name_native": "Nederlands",
-   "name_english": "Dutch",
-   "country_english": "Belgium"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "nl/nl_BE/nathalie/x_low/nl_BE-nathalie-x_low.onnx": {
-    "size_bytes": 10664382,
-    "md5_digest": "14fd27a891c1a11f60e6ff0b7891aa4f"
-   },
-   "nl/nl_BE/nathalie/x_low/nl_BE-nathalie-x_low.onnx.json": {
-    "size_bytes": 4163,
-    "md5_digest": "5307e9c8398ab02060611bb9c2e0f137"
-   },
-   "nl/nl_BE/nathalie/x_low/MODEL_CARD": {
-    "size_bytes": 246,
-    "md5_digest": "5df62094bde427374223f91f44476392"
-   }
-  },
-  "aliases": [
-   "nl-nathalie-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "nl/nl_BE/nathalie/x_low/nl_BE-nathalie-x_low.int8.onnx",
-    "size_bytes": 7957658
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "nl/nl_BE/nathalie/x_low/nl_BE-nathalie-x_low.encoder.onnx",
-    "size_bytes": 7664330,
-    "md5_digest": "253315ad66ef69e38d4885c2e2dce67a"
-   },
-   "decoder": {
-    "model": "nl/nl_BE/nathalie/x_low/nl_BE-nathalie-x_low.decoder.onnx",
-    "size_bytes": 3000305,
-    "md5_digest": "562d6b70f3cff2f317dbecf2a388388b"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/rhasspy/dataset-voice-nathalie",
-   "license": "CC0-1.0",
-   "license_raw": "CC0"
-  },
-  "license": "MIT",
-  "gain_db": 8.1
  },
  "nl_BE-rdh-medium": {
   "key": "nl_BE-rdh-medium",
@@ -7133,64 +5753,6 @@
   },
   "license": "MIT",
   "gain_db": 2.9
- },
- "nl_BE-rdh-x_low": {
-  "key": "nl_BE-rdh-x_low",
-  "name": "rdh",
-  "language": {
-   "code": "nl_BE",
-   "family": "nl",
-   "region": "BE",
-   "name_native": "Nederlands",
-   "name_english": "Dutch",
-   "country_english": "Belgium"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.onnx": {
-    "size_bytes": 10664382,
-    "md5_digest": "2b5232a1d3d38a76784d2c8ad7cee94b"
-   },
-   "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.onnx.json": {
-    "size_bytes": 4158,
-    "md5_digest": "d222d7fa8654d49e3b35c640cc28891f"
-   },
-   "nl/nl_BE/rdh/x_low/MODEL_CARD": {
-    "size_bytes": 242,
-    "md5_digest": "6d0157bcd5ff281717e663d56dab980e"
-   }
-  },
-  "aliases": [
-   "nl-rdh-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.int8.onnx",
-    "size_bytes": 7957658
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.encoder.onnx",
-    "size_bytes": 7664330,
-    "md5_digest": "4d0273ba88ed3a9cf9d22b39c5c47ebb"
-   },
-   "decoder": {
-    "model": "nl/nl_BE/rdh/x_low/nl_BE-rdh-x_low.decoder.onnx",
-    "size_bytes": 3000305,
-    "md5_digest": "ba940bae25e70b1e7f2253a1a5be02ea"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/r-dh/dutch-vl-tts",
-   "license": "CC0-1.0",
-   "license_raw": "CC0 1.0 Universal"
-  },
-  "license": "MIT",
-  "gain_db": 4.3
  },
  "nl_NL-alex-medium": {
   "key": "nl_NL-alex-medium",
@@ -7296,6 +5858,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 14.5
  },
  "nl_NL-mls-medium": {
@@ -8572,6 +7135,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 14.4
  },
  "pt_PT-miro-high": {
@@ -8622,6 +7186,7 @@
   "training_data": null,
   "display_name": "Miro",
   "recommended": true,
+  "speed": 1.1,
   "gain_db": 15.9
  },
  "pt_PT-tugão-medium": {
@@ -9352,64 +7917,6 @@
    "license_raw": "CC0"
   },
   "gain_db": 2.9
- },
- "uk_UA-lada-x_low": {
-  "key": "uk_UA-lada-x_low",
-  "name": "lada",
-  "language": {
-   "code": "uk_UA",
-   "family": "uk",
-   "region": "UA",
-   "name_native": "украї́нська мо́ва",
-   "name_english": "Ukrainian",
-   "country_english": "Ukraine"
-  },
-  "quality": "x_low",
-  "num_speakers": 1,
-  "speaker_id_map": {},
-  "files": {
-   "uk/uk_UA/lada/x_low/uk_UA-lada-x_low.onnx": {
-    "size_bytes": 10664382,
-    "md5_digest": "a42a34cf07927d318eb6deb605bb0d57"
-   },
-   "uk/uk_UA/lada/x_low/uk_UA-lada-x_low.onnx.json": {
-    "size_bytes": 4186,
-    "md5_digest": "c447c945fa6abcde575333fa479e005d"
-   },
-   "uk/uk_UA/lada/x_low/MODEL_CARD": {
-    "size_bytes": 267,
-    "md5_digest": "8de03ca7a0aee2a1c088638ec18fdb87"
-   }
-  },
-  "aliases": [
-   "uk-lada-x-low"
-  ],
-  "variants": {
-   "int8": {
-    "model": "uk/uk_UA/lada/x_low/uk_UA-lada-x_low.int8.onnx",
-    "size_bytes": 7957646
-   }
-  },
-  "split": {
-   "encoder": {
-    "model": "uk/uk_UA/lada/x_low/uk_UA-lada-x_low.encoder.onnx",
-    "size_bytes": 7664330,
-    "md5_digest": "6565385935680dda07a42371601ac0f6"
-   },
-   "decoder": {
-    "model": "uk/uk_UA/lada/x_low/uk_UA-lada-x_low.decoder.onnx",
-    "size_bytes": 3000305,
-    "md5_digest": "cabca6bf01d1187044dade2e0156ef0f"
-   }
-  },
-  "model_license": "MIT",
-  "training_data": {
-   "url": "https://github.com/egorsmkv/ukrainian-tts-datasets/tree/main/lada",
-   "license": "Apache-2.0",
-   "license_raw": "Apache 2.0"
-  },
-  "license": "MIT",
-  "gain_db": 0.5
  },
  "uk_UA-mykyta-high": {
   "key": "uk_UA-mykyta-high",
