@@ -100,6 +100,9 @@ INCLUDED_NAMES = {
 #   speed              pace correction: 1.1 speaks 10% faster than asked,
 #                      for a voice that is naturally slow; applied by the
 #                      apps' speech engines
+#   intonation         how lively the pitch is, against the model's own
+#                      setting: 1.15 a little livelier, 0.85 a little steadier
+#   rhythm             how uneven the timing of sounds is, in the same way
 #   also_languages     further languages (BCP 47) to list a one-voice model
 #                      under, beside its own
 
@@ -212,6 +215,9 @@ ADDITIONS = {
         "sample_url": f"{_AU_HOST}/samples/banjo.wav",
         "aliases": [],
         "display_name": "Australian English Voice Pack",
+        # A little steadier than the pack's own setting.
+        "intonation": 0.85,
+        "rhythm": 0.85,
         "speaker_names": {reader: name for _, reader, name in _AU_READERS},
         "speaker_details": {reader: f"LibriVox reader {reader}" for _, reader, _ in _AU_READERS},
         "license": "CC-BY-4.0 (Data Craftsman Australia; LibriVox readers; built on Jenny (Dioco))",
@@ -279,6 +285,9 @@ def vctk_extras(voice: dict) -> dict:
         "display_name": "English International Voice Pack (VCTK Project)",
         "pack_name": "VCTK",
         "recommended": True,
+        # A little livelier than the pack's own, rather flat, setting.
+        "intonation": 1.15,
+        "rhythm": 1.15,
         "language_group": "English, various",
         "num_speakers": len(kept),
         "speaker_id_map": kept,

@@ -1582,6 +1582,8 @@
   "sample_url": "https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium/resolve/7f35faf19fe1789ece4b14233448f7c04e35a84f/samples/banjo.wav",
   "aliases": [],
   "display_name": "Australian English Voice Pack",
+  "intonation": 0.85,
+  "rhythm": 0.85,
   "speaker_names": {
    "son_of_the_exiles": "Clancy",
    "magdalena": "Kirra",
@@ -2187,6 +2189,8 @@
   "display_name": "English International Voice Pack (VCTK Project)",
   "pack_name": "VCTK",
   "recommended": true,
+  "intonation": 1.15,
+  "rhythm": 1.15,
   "language_group": "English, various",
   "file_urls": {
    "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json": "https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/en_GB-vctk-medium.onnx.json"
