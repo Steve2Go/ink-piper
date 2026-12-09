@@ -76,6 +76,17 @@ class Voice: Decodable {
     let gainDb: Double?
     /// Level correction per speaker key (catalog field `speaker_gains`).
     let speakerGains: [String: Double]?
+    /// Pace correction (catalog field `speed`): 1.1 speaks 10% faster
+    /// than asked. Applied by the speech extension.
+    let speed: Double?
+    /// Livelier or steadier pitch and timing than the model's own
+    /// setting (catalog fields `intonation`, `rhythm`): 1.15 a little
+    /// more, 0.85 a little less. Applied by the speech extension.
+    let intonation: Double?
+    let rhythm: Double?
+    /// Further languages (BCP 47) a one-voice model is listed under,
+    /// beside its own (catalog field `also_languages`).
+    let alsoLanguages: [String]?
 
     /// Builds a voice without decoding a catalog entry. Used for
     /// installed-only voices, which have a model config but no
@@ -103,7 +114,11 @@ class Voice: Decodable {
          sampleURL: String? = nil,
          recommended: Bool? = nil,
          gainDb: Double? = nil,
-         speakerGains: [String: Double]? = nil) {
+         speakerGains: [String: Double]? = nil,
+         speed: Double? = nil,
+         intonation: Double? = nil,
+         rhythm: Double? = nil,
+         alsoLanguages: [String]? = nil) {
         self.key = key
         self.name = name
         self.quality = quality
@@ -127,6 +142,10 @@ class Voice: Decodable {
         self.recommended = recommended
         self.gainDb = gainDb
         self.speakerGains = speakerGains
+        self.speed = speed
+        self.intonation = intonation
+        self.rhythm = rhythm
+        self.alsoLanguages = alsoLanguages
     }
 
     struct VoiceVariant: Decodable {
@@ -163,6 +182,10 @@ class Voice: Decodable {
         case recommended
         case gainDb = "gain_db"
         case speakerGains = "speaker_gains"
+        case speed
+        case intonation
+        case rhythm
+        case alsoLanguages = "also_languages"
     }
 
     var isRecommended: Bool {
@@ -182,7 +205,10 @@ class Voice: Decodable {
                                  group: languageGroup,
                                  language: isPack ? nil : systemLanguage,
                                  gainDb: gainDb,
-                                 speakerGains: isPack ? speakerGains : nil)
+                                 speakerGains: isPack ? speakerGains : nil,
+                                 speed: speed,
+                                 intonation: intonation,
+                                 rhythm: rhythm)
         return labels.isEmpty ? nil : labels
     }
 
@@ -234,9 +260,10 @@ class Voice: Decodable {
 
     /// The language groups this voice is also listed under, besides
     /// its own: one per language variant its speakers are registered
-    /// under, so a pack of mixed accents can be found from each.
+    /// under, so a pack of mixed accents can be found from each, and
+    /// any the catalog names for it (`also_languages`).
     var additionalLanguageGroups: Set<String> {
-        Set((speakerLanguages ?? [:]).values.map(Self.groupCode))
+        Set(((speakerLanguages ?? [:]).values + (alsoLanguages ?? [])).map(Self.groupCode))
     }
 
     /// "en-AU" -> "en_AU": the form the catalog's language groups use.

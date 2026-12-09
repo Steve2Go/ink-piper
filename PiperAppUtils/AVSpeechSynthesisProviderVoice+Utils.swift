@@ -29,7 +29,11 @@ extension AVSpeechSynthesisProviderVoice {
                 ]
             }
 
-            return installedModel.speakers.map { (name, id) in
+            // A pack whose speakers the catalog names offers only those:
+            // one it leaves out is not installed as a system voice, even
+            // when the model on the device still holds it.
+            let named = labels?.speakers ?? [:]
+            return installedModel.speakers.filter { named.isEmpty || named[$0.key] != nil }.map { (name, id) in
                 let speakerLanguage = VoiceLabels.speakerLanguage(forKey: name,
                                                                   labels: labels,
                                                                   modelLanguage: languageCode)

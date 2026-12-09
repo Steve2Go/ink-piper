@@ -31,6 +31,16 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
     /// Level correction per speaker key of a multi-voice model
     /// (catalog field `speaker_gains`).
     public var speakerGains: [String: Double]?
+    /// Pace correction (catalog field `speed`): 1.1 speaks 10% faster
+    /// than asked, for a voice that is naturally slow.
+    public var speed: Double?
+    /// How lively the pitch is, against the model's own setting
+    /// (catalog field `intonation`): 1.15 is a little livelier, 0.85 a
+    /// little steadier.
+    public var intonation: Double?
+    /// How uneven the timing of sounds is, against the model's own
+    /// setting (catalog field `rhythm`), in the same way.
+    public var rhythm: Double?
 
     public init(name: String? = nil,
                 pack: String? = nil,
@@ -39,7 +49,10 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
                 group: String? = nil,
                 language: String? = nil,
                 gainDb: Double? = nil,
-                speakerGains: [String: Double]? = nil) {
+                speakerGains: [String: Double]? = nil,
+                speed: Double? = nil,
+                intonation: Double? = nil,
+                rhythm: Double? = nil) {
         self.name = name
         self.pack = pack
         self.speakers = speakers
@@ -48,10 +61,14 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
         self.language = language
         self.gainDb = gainDb
         self.speakerGains = speakerGains
+        self.speed = speed
+        self.intonation = intonation
+        self.rhythm = rhythm
     }
 
     public var isEmpty: Bool {
-        name == nil && pack == nil && group == nil && language == nil && gainDb == nil
+        name == nil && pack == nil && group == nil && language == nil && gainDb == nil && speed == nil
+            && intonation == nil && rhythm == nil
             && (speakers?.isEmpty ?? true) && (speakerLanguages?.isEmpty ?? true)
             && (speakerGains?.isEmpty ?? true)
     }
@@ -78,6 +95,21 @@ public struct VoiceLabels: Codable, Equatable, Sendable {
         }
         let limited = min(max(decibels, -20), 20)
         return Float(pow(10, limited / 20))
+    }
+
+    /// How much faster than asked the voice speaks. 1 when the catalog
+    /// gave no correction; kept within 0.5...2 whatever is stored.
+    public static func pace(labels: VoiceLabels?) -> Float {
+        guard let speed = labels?.speed, speed > 0 else { return 1 }
+        return Float(min(max(speed, 0.5), 2))
+    }
+
+    /// A variability correction (`intonation`, `rhythm`) as a factor. 1
+    /// when the catalog gave none; kept within 0.5...1.5, beyond which a
+    /// voice turns flat or unstable.
+    public static func variability(_ value: Double?) -> Float {
+        guard let value, value > 0 else { return 1 }
+        return Float(min(max(value, 0.5), 1.5))
     }
 
     /// The system voice name of a one-voice model.

@@ -41,7 +41,7 @@ public final class SSMLParser: NSObject {
         ssmlCurrentLocation = ssmlSource.startIndex
         
         stack = [
-            SSMLContext(text: "", rate: 0.5)
+            SSMLContext(text: "", rate: 1.0)
         ]
         
         let parser = XMLParser(data: data)
@@ -71,7 +71,7 @@ extension SSMLParser: XMLParserDelegate {
         
         flushCurrentText()
 
-        let parent = stack.last ?? SSMLContext(text: "", rate: 0.5)
+        let parent = stack.last ?? SSMLContext(text: "", rate: 1.0)
         
         var newContext = SSMLContext(
             text: "",
@@ -149,8 +149,7 @@ private extension SSMLParser {
             if let rate = Float(trimmed) {
                 return rate
             }
-            // Handle keywords – map to multiplier approximating Apple normal 0.5
-            // For fast follow-up, unknown -> 0.5 (AV normal) which maps to length 1.0
+            // Keywords, as multipliers. Anything unknown is normal speed.
             let lower = trimmed.lowercased()
             switch lower {
             case "x-slow": return 0.5  // slow multiplier
@@ -161,6 +160,6 @@ private extension SSMLParser {
             default: break
             }
         }
-        return 0.5
+        return 1.0
     }
 }

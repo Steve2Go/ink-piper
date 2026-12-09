@@ -225,6 +225,10 @@ public class PiperTTSAudioUnit: AVSpeechSynthesisProviderAudioUnit {
         outputGain = VoiceLabels.gain(forSpeakerId: Int(speakerId),
                                       speakers: model?.speakers ?? [:],
                                       labels: model?.installedPath?.labels)
+        let labels = model?.installedPath?.labels
+        piper?.paceFactor = VoiceLabels.pace(labels: labels)
+        piper?.intonationFactor = VoiceLabels.variability(labels?.intonation)
+        piper?.rhythmFactor = VoiceLabels.variability(labels?.rhythm)
         piper?.synthesizeSSML(speechRequest.ssmlRepresentation, speakerId: speakerId)
     }
 

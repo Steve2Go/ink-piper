@@ -86,76 +86,14 @@ struct PiperLongUtteranceAndBufferTests {
         #expect(s3 == 0, "Third synthesis must also start at 0 – 1.0.8/1.0.12 regression guard for 3+ pages")
     }
 
-    // MARK: - 1.0.10 / 1.0.11 speed clamp – explicit edge cases
+    // MARK: - Speed: every rate is a multiplier
 
-    @Test("SpeedRatio clamp for 0.0, 0.1, 1.1, 2.0 all return clamped edges not extrapolation")
-    func testSpeedClampEdges() {
-        // 0.0 and 0.1 below minimum -> first speed
-        let speed00 = Piper.speedRatio(for: 0.0)
-        #expect(speed00 == 0.5001928457, "0.0 should clamp to first")
-
-        let speed01 = Piper.speedRatio(for: 0.1)
-        #expect(speed01 == 0.5001928457, "0.1 should clamp to first")
-
-        // 1.1 and 2.0 above maximum -> last speed 2.2, no extrapolation
-        let speed11 = Piper.speedRatio(for: 1.1)
-        #expect(speed11 == 2.2, "1.1 must clamp to max 2.2, not extrapolate – was 1.0.10 bug")
-
-        let speed20 = Piper.speedRatio(for: 2.0)
-        #expect(speed20 == 2.2, "2.0 must clamp to max 2.2, multiplier path handles double speed")
-
-        // Verify extrapolation would have been 7.88 – document bug
-        let buggyExtrapolated = 3.9443088883 * 2.0
-        #expect(buggyExtrapolated > 7.0, "Document buggy extrapolation would be 7.88")
-        #expect(speed20 != Float(buggyExtrapolated), "Clamped must NOT equal buggy extrapolation")
-    }
-
-    @Test("200% multiplier path does NOT use speedRatio – uses 1/rate")
-    func test200PercentMultiplierPath() {
-        // Piper.getOptions: rate >=1.0 or ==1.0 uses multiplier path lengthScale = 1.0/rate
-        // 200% = 2.0 multiplier => length 0.5 double speed
-        let rate: Float = 2.0
-        let lengthScaleMultiplier = max(0.1, min(1.0 / rate, 10.0))
-        #expect(abs(lengthScaleMultiplier - 0.5) < 0.001, "200% multiplier must be length 0.5")
-
-        // speedRatio path now gives 1/2.2 = 0.454, still not 0.5 but closer
-        let speedRatioFor1 = Piper.speedRatio(for: 1.0) // 2.2
-        let lengthFromSpeedRatio = 1.0 / speedRatioFor1
-        #expect(abs(lengthFromSpeedRatio - 0.4545) < 0.01, "AV 1.0 fastest length ~0.454, must NOT be used for 200% UI")
-
-        // Ensure our two paths differ at least a bit
-        #expect(abs(lengthScaleMultiplier - lengthFromSpeedRatio) > 0.04, "Multiplier vs AV path must differ for 200%")
-
-        // 150% via multiplier
-        let rate15: Float = 1.5
-        let length15 = 1.0 / rate15
-        #expect(abs(length15 - 0.6666) < 0.01)
-
-        // 100% multiplier normal 1.0 must NOT be 0.253 – was 1.0.10 bug where 1.0x was treated as AV fastest
-        let rate10: Float = 1.0
-        let length10Multiplier = 1.0 / rate10
-        #expect(length10Multiplier == 1.0, "UI 1.0x normal must be length 1.0, not 0.253")
-        #expect(length10Multiplier != lengthFromSpeedRatio, "Confirm bug: 1.0x normal != AV fastest")
-    }
-
-    @Test("50% multiplier slow path maps to length 2.0 but AV normal path maps to 1.0")
-    func test50PercentVsAVNormalDistinction() {
-        // SSML 50% -> 0.5 AV normal -> speedRatio 1.0 -> length 1.0
-        let avNormal = Piper.speedRatio(for: 0.5)
-        #expect(avNormal == 1.0)
-        let lengthAV = 1.0 / avNormal
-        #expect(abs(lengthAV - 1.0) < 0.001)
-
-        // Multiplier 0.5 slow -> length 2.0 (half speed)
-        let multiplier05: Float = 0.5
-        let lengthMultiplier = 1.0 / multiplier05
-        #expect(abs(lengthMultiplier - 2.0) < 0.001, "Multiplier 0.5 slow should be length 2.0")
-
-        // getOptions logic: 0.2 <= rate <1.0 uses AV path, so 0.5 goes AV path not multiplier
-        // This distinction is intentional – test documents it
-        let rate: Float = 0.5
-        let usesAVPath = rate >= 0.2 && rate < 1.0
-        #expect(usesAVPath == true, "0.5 uses AV path, not multiplier")
+    @Test("50%, 100% and 200% are half, normal and double speed")
+    func testRatesAreMultipliers() {
+        #expect(abs(Piper.lengthScale(forRate: 0.5) - 2.0) < 0.001, "50% must be half speed")
+        #expect(Piper.lengthScale(forRate: 1.0) == 1.0, "100% must be normal")
+        #expect(abs(Piper.lengthScale(forRate: 1.5) - 0.6666) < 0.01)
+        #expect(abs(Piper.lengthScale(forRate: 2.0) - 0.5) < 0.001, "200% must be double speed")
     }
 
     // MARK: - Rate parsing from String (SSML prosody rate)
@@ -210,15 +148,15 @@ struct PiperLongUtteranceAndBufferTests {
         let rXFast = parseRateViaSSML("x-fast")
         #expect(abs(rXFast - 2.0) < 0.001)
 
-        // Invalid fallback -> 0.5 AV normal which maps to length 1.0
+        // Anything invalid is normal speed (1.0)
         let rInvalid = parseRateViaSSML("invalid")
-        #expect(abs(rInvalid - 0.5) < 0.001, "Invalid rate should fallback to 0.5 normal – not crash")
+        #expect(abs(rInvalid - 1.0) < 0.001, "Invalid rate should fall back to normal speed, not crash")
 
         let rEmpty = parseRateViaSSML("")
-        #expect(abs(rEmpty - 0.5) < 0.001, "Empty rate should fallback to 0.5")
+        #expect(abs(rEmpty - 1.0) < 0.001, "Empty rate should fall back to normal speed")
 
         let rGibberish = parseRateViaSSML("blargh%")
-        #expect(abs(rGibberish - 0.5) < 0.001, "Gibberish percent should fallback to 0.5")
+        #expect(abs(rGibberish - 1.0) < 0.001, "Gibberish percent should fall back to normal speed")
     }
 
     @Test("Rate parsing trims whitespace and handles percent with spaces")

@@ -52,6 +52,14 @@ public class Piper: NSObject {
 
     public weak var delegate: PiperDelegate?
 
+    /// How much faster than asked this voice speaks: 1.1 is 10% faster
+    /// at every requested rate. For a voice that is naturally slow.
+    public var paceFactor: Float = 1
+    /// How lively the pitch and how uneven the timing are, against the
+    /// model's own settings: 1.15 a little more, 0.85 a little less.
+    public var intonationFactor: Float = 1
+    public var rhythmFactor: Float = 1
+
     public var status: PiperStatus {
         get {
             statusLock.lock()
@@ -425,88 +433,29 @@ public class Piper: NSObject {
         memoryPressureSource?.resume()
     }
 
-    private static let speedCurve: [(rate: Float, speed: Float)] = [
-        (0.20, 0.5001928457),
-        (0.25, 0.5550218062),
-        (0.30, 0.6285364609),
-        (0.35, 0.7189278745),
-        (0.40, 0.8310849027),
-        (0.45, 0.9119920277),
-        (0.50, 1.0000000000),
-        (0.55, 1.2926956961),
-        (0.60, 1.5843505525),
-        (0.65, 1.8302883372),
-        (0.70, 2.0000000000),
-        (0.75, 2.1000000000),
-        (0.80, 2.1500000000),
-        (0.85, 2.1800000000),
-        (0.90, 2.2000000000),
-        (0.95, 2.2000000000),
-        (1.00, 2.2000000000)
-    ]
-
-    internal static func speedRatio(for rate: Float) -> Float {
-        if rate <= speedCurve[0].rate {
-            return speedCurve[0].speed
-        }
-
-        let lastIndex = speedCurve.count - 1
-
-        if rate >= speedCurve[lastIndex].rate {
-            // Clamp – do not extrapolate beyond 1.0. 1.0 = 3.944 is max.
-            // Extrapolation made 2.0 => 7.88x super fast (bug). Multiplier path handles >1.0.
-            return speedCurve[lastIndex].speed
-        }
-
-        var low = 0
-        var high = lastIndex
-
-        while low <= high {
-            let mid = (low + high) / 2
-            let point = speedCurve[mid]
-
-            if point.rate < rate {
-                low = mid + 1
-            } else if point.rate > rate {
-                high = mid - 1
-            } else {
-                return point.speed
-            }
-        }
-
-        let lower = speedCurve[high]
-        let upper = speedCurve[low]
-
-        let progress = (rate - lower.rate) / (upper.rate - lower.rate)
-        return lower.speed + progress * (upper.speed - lower.speed)
+    /// Piper's length scale (how long each sound lasts) for a speed
+    /// multiplier: the inverse, within what the engine accepts. Nothing
+    /// usable (zero, negative) is normal speed.
+    internal static func lengthScale(forRate rate: Float) -> Float {
+        rate > 0 ? max(0.1, min(1.0 / rate, 10.0)) : 1.0
     }
+
     private func getOptions(for fragment: SSMLNode, speakerId: Int32) -> piper_synthesize_options {
         var options = piper_default_synthesize_options(synthesizer)
 
-        let rate = fragment.lengthScale
-        let lengthScale: Float
+        // The rate is a speed multiplier: 1 is normal, 0.5 half speed, 2
+        // double. That is what a prosody rate of "50%" or "200%" means, and
+        // what the system sends for the speed asked of it.
+        //
+        // Values under 1 used to be read as an AVSpeechUtterance rate (0 to 1,
+        // with 0.5 as normal), so "90%" — a little slower — came out at
+        // more than twice the normal speed.
+        let lengthScale = Piper.lengthScale(forRate: fragment.lengthScale)
 
-        // Distinguish AV rate (0.2-1.0, 0.5 normal) vs multiplier (0.5-2.0, 1.0 normal)
-        // 1.0 is ambiguous: AV fastest (0.253) vs multiplier normal (1.0).
-        // Since Apple normal is 0.5, 1.0 as AV fastest is rare; treat 1.0 as multiplier normal for UI safety.
-        // AV path: 0.2 <= rate < 1.0  (0.5 -> 1.0 speed -> length 1.0)
-        // Multiplier path: rate ==1.0, rate <0.2, rate >1.0  (1/rate)
-        if rate >= 0.2 && rate < 1.0 {
-            let speedRatio = Piper.speedRatio(for: rate)
-            lengthScale = max(0.1, min(1.0 / speedRatio, 10.0))
-        } else if rate == 1.0 {
-            lengthScale = 1.0
-        } else {
-            // Multiplier path: 0.5 slow => 2.0, 1.5 fast => 0.666, 2.0 double => 0.5
-            // Also handles <0.2 and >1.0
-            if rate <= 0 {
-                lengthScale = 1.0
-            } else {
-                lengthScale = max(0.1, min(1.0 / rate, 10.0))
-            }
-        }
-
-        options.length_scale = lengthScale
+        options.length_scale = max(0.1, lengthScale / max(paceFactor, 0.1))
+        // The defaults are the model's own (from its config).
+        options.noise_scale *= min(max(intonationFactor, 0.5), 1.5)
+        options.noise_w_scale *= min(max(rhythmFactor, 0.5), 1.5)
         options.speaker_id = speakerId
 
         return options

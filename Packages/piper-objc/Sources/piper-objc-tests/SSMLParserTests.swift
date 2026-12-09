@@ -49,15 +49,15 @@ struct SSMLParserTests {
         var nodes: [SSMLNode] = []
         parser.parse(ssml: ssml) { nodes.append($0) }
         #expect(nodes.count == 3)
-        // Node 0: "L’élève", rate=1.0
+        // Node 0: "L’élève", no rate given = normal
         #expect(nodes[0].text.trimmingCharacters(in: .whitespacesAndNewlines) == "L’élève")
-        #expect(abs(nodes[0].lengthScale - 0.5) < 0.01)
-        // Node 1: "écoute", rate=0.5
+        #expect(abs(nodes[0].lengthScale - 1.0) < 0.01)
+        // Node 1: "écoute", rate=1.0
         #expect(nodes[1].text.trimmingCharacters(in: .whitespacesAndNewlines) == "écoute")
         #expect(abs(nodes[1].lengthScale - 1.0) < 0.01)
         // Node 2: " bien.", rate=1.0
         #expect(nodes[2].text.trimmingCharacters(in: .whitespacesAndNewlines) == "bien.")
-        #expect(abs(nodes[2].lengthScale - 0.5) < 0.01)
+        #expect(abs(nodes[2].lengthScale - 1.0) < 0.01)
     }
 
     @Test("returns empty for malformed or empty input")
@@ -74,7 +74,7 @@ struct SSMLParserTests {
         parser.parse(ssml: "<prosody rate=\"abc\">text</prosody>") { n2.append($0) }
         #expect(n2.count == 1)
         #expect(n2[0].text == "text")
-        #expect(n2[0].lengthScale == 0.5)
+        #expect(n2[0].lengthScale == 1.0)
     }
 
     @Test("handles XML entities correctly")
