@@ -1,0 +1,331 @@
+# Ink: More Voices — pronunciation fixes
+#
+# Applied to text just before a voice speaks it. The text on screen is never
+# changed. The apps read this file from the repository, so a change here
+# reaches every device without an app update.
+#
+# Additions are welcome as pull requests. Every rule needs at least one
+# example line (see "Examples" below); the examples are run as tests.
+#
+# ---------------------------------------------------------------------------
+# FORMAT
+#
+#   find = say
+#
+#   find  One or more whole words. Upper and lower case are treated the same.
+#         Put it in "quotes" to match the case exactly ("I", "Polish").
+#         End it with a full stop to match an abbreviation (Mrs. = Missus);
+#         the full stop is replaced along with the word.
+#   say   What the voice is given instead: a respelling it reads correctly.
+#         Put it in "quotes" to keep a space at its start or end.
+#
+# Conditions narrow a rule. Add them after the rule, each starting with "|".
+# Every condition on the line must hold.
+#
+#   | after had, have never     the words just before are one of these
+#   | before the, it            the words just after are one of these
+#   | near yesterday            one of these is somewhere in the same sentence
+#   | not after the, a          "not" turns any of them round
+#
+# "Just before" and "just after" mean with only a space or a hyphen between.
+# In a condition list these also work:
+#
+#   *ing  un*      any word with this ending or this beginning
+#   <start>        the start of a sentence          (after only)
+#   <end>          the end of a sentence            (before only)
+#   <pause>        a comma, dash or bracket lies between
+#   <number>       a number in digits
+#   <capital>      a word starting with a capital letter
+#   <lower>        a word starting with a small letter
+#   @name          a list defined earlier with:  @name = word, word, ...
+#
+# Roman numerals:  <roman> as the find matches a numeral in capitals (II, IV,
+# XIV; also V and X on their own, never I on its own). In the say, <number>
+# gives 4 and <ordinal> gives 4th.
+#
+# Patterns:  /regular expression/ = replacement   ($1 is the first group).
+# They take no conditions and run before the word rules. Keep to syntax that
+# Go, Swift and Kotlin all share.
+#
+# Sections:  rules under a heading apply only to matching voices.
+#
+#   [en]                     every English voice
+#   [en-GB, en-AU]           those countries only
+#   [en_AU-sienna-medium]    one voice, by its key in voices.json
+#
+# When several rules could apply at the same word, the one with the longest
+# find wins, then the most specific section, then the one written first.
+# A rule whose say equals its find protects a phrase from the other rules.
+# Text a rule has replaced is not looked at again.
+#
+# Examples:  a line starting with ">" is a test for the section it is in.
+#
+#   > He had read it. => He had red it.      must become exactly this
+#   > I will read it.                        must stay as it is
+#
+# Respellings are checked against the voices' pronunciation step (espeak-ng,
+# British and American), not guessed. A rule belongs here only when that step
+# gets the word wrong; a fault in one voice goes under that voice's heading.
+# ---------------------------------------------------------------------------
+
+[en]
+
+# ---- Titles and abbreviations ----------------------------------------------
+# The full stop makes the voice stop as if a sentence had ended ("Mrs. |
+# Jones"), and several are spelled out letter by letter ("Lt." as "el tee").
+
+Mr. = Mister | before <capital>
+Mrs. = Missus | before <capital>
+Ms. = Miz | before <capital>
+Dr. = Doctor | before <capital>
+Prof. = Professor | before <capital>
+Capt. = Captain | before <capital>
+Col. = Colonel | before <capital>
+Gen. = General | before <capital>
+Lt. = Lieutenant | before <capital>
+Sgt. = Sergeant | before <capital>
+Rev. = Reverend | before <capital>
+Mt. = Mount | before <capital>
+Ft. = Fort | before <capital>
+No. = number | before <number>
+vs. = versus
+> Mrs. Jones met Dr. Smith. => Missus Jones met Doctor Smith.
+> Lt. Dan and Capt. Lee. => Lieutenant Dan and Captain Lee.
+> No. 5 is here. => Number 5 is here.
+> He said no. Then he left.
+> Mt. Everest => Mount Everest
+
+# "St." is Saint before a name and Street after one. Between two capitals it
+# is Saint ("Lord St. Simon") unless the next word looks like a new sentence.
+@starters = He, She, It, They, We, I, You, The, A, An, But, And, Then, There, This, That, These, Those, In, On, At, When, As, His, Her, My, Our, Their, Nobody, No, Not, What, Who, Why, How, Where, If, So, For, After, Before, Now, Here
+St. = Street. | after <capital> | before @starters
+St. = Saint | before <capital>
+St. = Street | after <capital> | before <lower>, <pause>
+St. = Street. | after <capital> | before <end>
+Jr. = Junior | before <lower>, <pause>
+Jr. = Junior.
+> We passed St. Paul's. => We passed Saint Paul's.
+> They live on Baker St. near the park. => They liv on Baker Street near the park.
+> He walked down Baker St. Nobody saw him. => He walked down Baker Street. Nobody saw him.
+> Lord St. Simon met Mrs. St. Clair. => Lord Saint Simon met Missus Saint Clair.
+> "I went to Baker St." => "I went to Baker Street."
+
+# ---- Roman numerals ----------------------------------------------------------
+# Otherwise read as "Chapter roman four", "Henry roman eight", "World War eye".
+
+@headings = chapter, part, book, volume, act, scene, section, appendix, canto, stave, phase, stage, lesson, unit, episode, season, series, psalm, article, title, figure, table, plate, type, class, grade, mark, level, world war, apollo, super bowl
+@regnal = Henry, Elizabeth, Charles, George, James, William, Edward, Richard, Louis, Mary, Philip, Frederick, Catherine, Peter, Nicholas, Alexander, Napoleon, John, Paul, Pius, Benedict, Leo, Gregory, Innocent, Clement, Urban, Ivan, Ferdinand, Wilhelm, Francis, Leopold, Ramses, Ptolemy, Darius, Xerxes, Constantine, Harold, Stephen, Robert, Malcolm, David, Alfonso, Carlos, Felipe, Juan, Gustav, Christian, Olaf, Haakon, Otto, Rudolf, Franz, Friedrich, Albert, Victor, Umberto, Baldwin, Theodosius, Justinian, Mehmed, Suleiman, Selim, Murad
+
+# Older books put a full stop after the numeral: "Charles I. had collected". These come
+# first: of two rules that fit equally, the one written first is used.
+<roman>. = the <ordinal> | after @regnal | before <lower>
+"I". = the 1st | after @regnal | before <lower>
+<roman> = <number> | after @headings
+<roman> = the <ordinal> | after @regnal
+"I" = one | after world war
+"I" = one | after @headings | before <end>, <pause>
+"I" = the 1st | after @regnal | before <end>, <pause>, was, had, of, is
+> Chapter IV => Chapter 4
+> Chapter I => Chapter one
+> Act V, Scene II. => Act 5, Scene 2.
+> After World War II and World War I ended. => After World War 2 and World War one ended.
+> Henry VIII and Elizabeth II. => Henry the 8th and Elizabeth the 2nd.
+> Charles I was king. => Charles the 1st was king.
+> Louis XIV => Louis the 14th
+> Here Charles I. had collected his forces, and Louis XVI. was king. => Here Charles the 1st had collected his forces, and Louis the 16th was king.
+> I admire Richard III. He was bold. => I admire Richard the 3rd. He was bold.
+> In that chapter I describe the war.
+> Charles, I think you are wrong.
+> Take vitamin C and MIX it.
+
+# ---- Decades -----------------------------------------------------------------
+# Otherwise read as "nineteen hundred sixty zed".
+
+/\b(1[0-9]|20)00s\b/ = $1 hundreds
+/\b(1[0-9]|20)10s\b/ = $1 tens
+/\b(1[0-9]|20)20s\b/ = $1 twenties
+/\b(1[0-9]|20)30s\b/ = $1 thirties
+/\b(1[0-9]|20)40s\b/ = $1 forties
+/\b(1[0-9]|20)50s\b/ = $1 fifties
+/\b(1[0-9]|20)60s\b/ = $1 sixties
+/\b(1[0-9]|20)70s\b/ = $1 seventies
+/\b(1[0-9]|20)80s\b/ = $1 eighties
+/\b(1[0-9]|20)90s\b/ = $1 nineties
+/(^|[\s(“"])['’]?20s\b/ = $1twenties
+/(^|[\s(“"])['’]?30s\b/ = $1thirties
+/(^|[\s(“"])['’]?40s\b/ = $1forties
+/(^|[\s(“"])['’]?50s\b/ = $1fifties
+/(^|[\s(“"])['’]?60s\b/ = $1sixties
+/(^|[\s(“"])['’]?70s\b/ = $1seventies
+/(^|[\s(“"])['’]?80s\b/ = $1eighties
+/(^|[\s(“"])['’]?90s\b/ = $1nineties
+> In the 1960s and the 1800s. => In the 19 sixties and the 18 hundreds.
+> She was in her 20s in the ’60s. => She was in her twenties in the sixties.
+> In 1960 there were 60 of them.
+
+# ---- Words said two ways -----------------------------------------------------
+
+# read: "reed" now, "red" in the past. The voice gets "had read" and "was
+# read" right, and nothing else.
+@writing = note, sign, letter, message, inscription, headline, label, card, caption, telegram, plaque, banner, notice, text, email, line, page, it
+read = red | after he, she, @writing
+read = red | after had never, had already, had just, had not, had ever, had once, had always, have never, have already, have just, have not, have ever, has never, has already, has just, has not, has ever, hadn't, haven't, hasn't, having never
+read = red | after I, we, they, you | near yesterday, last night, last week, last month, last year, ago
+> He read the letter twice. => He red the letter twice.
+> The note read: come home. => The note red: come home.
+> She had never read it. => She had never red it.
+> I read it last week. => I red it last week.
+> I read every night.
+> I will read it to her.
+> They read to the children.
+
+# lives, live: short "i" as a verb, long as a noun or "live music". The voice
+# gets it right after he, she, they and who, and wrong after names and nouns.
+@where = here, there, in, with, alone, together, nearby, near, next, upstairs, downstairs, abroad, forever, among, apart, happily, quietly, comfortably, by, across, under, above, opposite, around
+@nounsign = the, their, our, your, my, his, her, its, whose, many, of, human, innocent, private, daily, past, future, former, own, new, long, short, whole, entire, nine, two, three, four, both, these, those, other, more, most, all, some, several, countless, few, save, saved, saves, saving, lose, lost, losing, cost, costs, costing, risk, risked, risking, change, changed, changing, lead, led, leading, live, lived, living, take, took, taking, taken, claim, claimed, claiming, ruin, ruined, destroy, destroyed, put, puts, putting, spare, spared, give, gave, giving, spend, spent, touch, touched, young, old, ordinary, separate, different, everyday, working, married, public, personal, inner, secret, double, joint, earlier, previous, real, such, no, *'s, <start>
+lives = livz | before @where, on, at | not after @nounsign
+> John lives here. => John livz here.
+> Mrs Smith lives next door. => Mrs Smith livz next door.
+> Nobody lives forever. => Nobody livz forever.
+> Their lives in London were happy.
+> It put lives at risk.
+> Lives at stake.
+> The children's lives in danger.
+
+@notverb = a, the, go, goes, going, went, gone, is, are, was, were, be, been, being, it's, we're, they're, you're, i'm, he's, she's, broadcast, broadcasting, perform, performs, performed, performing, recorded, shown, streamed, streaming, play, played, playing, seen, heard, aired, appear, appearing, appeared, sing, sang, singing, coming, reporting, reported, this, that
+live = liv | before @where | not after @notverb
+live = liv | before on, at | not after @notverb, <start> | not before on stage, on air, on the air, on tv, on television, on radio, on camera, on screen, on tape
+live = liv | after <start> | before your, my, our, a, it, life, and, well, long, free, like, for
+long live = long liv
+live in concert = live in concert
+> People live there. => People liv there.
+> The Smiths live in Leeds. => The Smiths liv in Leeds.
+> Mary and John live on a farm. => Mary and John liv on a farm.
+> Live your life. => Liv your life.
+> Long live the king! => Long liv the king!
+> The band played live in London.
+> They sang live on stage.
+> We saw a live band.
+
+# used to: "yoost to". The voice says "yoozed to".
+@be = be, is, are, was, were, been, being, am, i'm, he's, she's, it's, we're, they're, you're, get, got, gets, getting, become, became, grew, grown, growing, wasn't, isn't, weren't, aren't, not, quite, so, well, more, too
+used to = yoost to | not after @be
+used to = yoost to | after @be | before it, that, this, the, a, an, him, her, them, me, us, you, being, having, such, his, my, our, their, your, all, *ing
+> I used to go there. => I yoost to go there.
+> She was used to the cold. => She was yoost to the cold.
+> I'm not used to it. => I'm not yoost to it.
+> It was used to open cans.
+
+# use, close, excuse: "z" as a verb. The voice says "s" when the verb gives an
+# order or follows "please", "and", "always" or "let's".
+@order = <start>, please, and, let's, always, now
+use = yooz | after @order | before the, your, it, this, that, a, an, my, his, her, their, our, them, these, those, what, whatever, any, some, both, either, one, me, us, him, every, all
+close = cloze | after @order | before the, your, it, that, this, them, all, his, her, my, their, our, both, off, down, those, these
+excuse = excuze | before me, us, him, her, them, you, myself, yourself, himself, herself, ourselves, themselves | not after a, an, the, no, any, good, poor, lame, another, some, every, this, that, of, what, feeble, his, my, your, their, convenient, perfect, valid
+> Use the key. => Yooz the key.
+> Please use it. => Please yooz it.
+> The use of force.
+> It is no use.
+> Close the door and close your eyes. => Cloze the door and cloze your eyes.
+> He stood close to her.
+> Close by, a dog barked.
+> Excuse me. => Excuze me.
+> She made an excuse.
+
+# tear: "tare" (rip) or "teer" (crying). Wrong when it gives an order.
+tear = tare | after @order | before it, up, down, off, out, open, apart, them, this, that, into, away, the page, the paper, at
+> Tear it up. => Tare it up.
+> A tear rolled down her cheek.
+
+# wind, winds, wound: turning, not weather or injury.
+wind = wined | before the clock, the watch, the rope, the thread, the wool, the yarn, the string, the handle, the key, the mechanism, your watch, his watch, her watch, it up, it back, it around, it round, it tight, its way, his way, her way, their way, my way, our way, your way, itself
+winds = wineds | after road, path, river, trail, track, stream, lane, street, route, staircase, footpath, creek, highway
+winds = wineds | before its way, his way, her way, through the, around the, along the, up the, down the, between, past | not after the, strong, cold, high, north, south, east, west, of, trade, warm, hot, fierce, light, *ing, and, <start>
+wound = wownd | before around, round, down, through, its, his way, her way, their way, tightly, tight, itself, themselves, back, along, about, the clock, the watch, the rope, the scarf, the thread, the wool, the string, the bandage, a scarf, her arms, his arms, her fingers, his fingers | not after the, a, his, her, my, flesh, head, chest, bullet, knife, stab, gunshot, open, deep, old, that, this
+> Wind the clock. => Wined the clock.
+> Wind it up. => Wined it up.
+> The wind blew.
+> The river winds through the hills. => The river wineds through the hills.
+> The winds through the pass were strong.
+> She wound the scarf around her neck. => She wownd the scarf around her neck.
+> The wound around his eye was deep.
+
+# lead: the metal is "led".
+lead = led | before pipe, pipes, piping, paint, poisoning, weight, weights, shot, bullet, bullets, pencil, pencils, crystal, ore, sinker, balloon, lining, foil, sheeting, coffin, casket, roof, roofing, soldiers, lined, grey, gray, coloured, colored, free
+lead = led | after of, with, like, molten, solid | before <end>, <pause>, and, in, on, was, that, which, from
+heavy as lead = heavy as led
+> A lead pipe and lead paint. => A led pipe and led paint.
+> The pipe was made of lead. => The pipe was made of led.
+> Lead the way.
+> He was in the lead.
+> The lead singer.
+
+# bow: bending and the front of a ship rhyme with "cow".
+bow = bough | after low, deep, slight, stiff, polite, formal, courtly, graceful, mock, sweeping, elaborate, respectful, curt, quick, brief, half, final, port, starboard, took a, take a, takes a, taking a, made a, makes a, gave a, gives a, sketched a, offered a, executed a, swept a, with a | not before and arrow, and arrows, on, in her, in his, tie, of
+bow = bough | before to, your head, your heads, his head, her head, their heads, before, low, deeply, out | not after a, the, his, her, my, your, cross, long, hunting, violin
+bow = bough | before of the ship, of the boat, of the vessel, of the canoe, of the yacht, of the ferry, wave
+bow = bough | after the ship's, the boat's, in the, at the, off the, over the, across the, toward the, towards the
+tied with a bow = tied with a bow
+> He took a bow. => He took a bough.
+> With a low bow, he left. => With a low bough, he left.
+> Bow to me. => Bough to me.
+> The bow of the ship. => The bough of the ship.
+> She tied a bow.
+> A bow and arrow.
+> The gift was tied with a bow.
+
+# Less common ones.
+minute = my-newt | before detail, details, particle, particles, amount, amounts, quantity, quantities, fraction, fractions, trace, traces, scale, examination, inspection, scrutiny, difference, differences, variations, portion, portions, speck, specks, fragments, proportions, adjustments, attention, observation, creatures, organisms, crystals, grains, droplets | not after last, one, every, per, each
+bass = bas | after sea, largemouth, smallmouth, striped, caught a, catch a, fishing for, landed a
+bass = bas | before fishing, fish, fillet, fillets
+dove = dohv | before into, in, for, under, through, down, off, behind, headfirst, headlong, out, toward, towards, across, beneath, deep, overboard, at, onto, to, back, straight, right, after, from, between | not after the, a, white, turtle, mourning, of, grey, gray, peace, like, little, that, this, *'s
+sow = sau | after a, the, old, fat, big, great, huge, wild, mother, that, this | not before the, seeds, seed, discord, doubt, doubts, confusion, a, his, her, their, its, in, wheat, corn, barley, oats, crops, dissent, fear, chaos, division, panic, terror
+content = conntent | after am, is, are, was, were, be, been, seem, seemed, seems, look, looked, feel, felt, feels, quite, perfectly, well, more, so, not, remain, remained, entirely, reasonably, fairly, i'm, he's, she's, they're, we're, you're, wasn't, isn't, weren't | not before of, creator, creators, management, marketing, warning, provider
+content = conntent | before to, with, himself, herself, themselves, myself, yourself | not after the, its, of, this, that, web, table, any, some, no, all, more, new, their, his, her, our, your, video, digital, online, original, fat, moisture, alcohol, sugar, water
+heart's content = heart's conntent
+invalid = innvalid | after an, the, poor, old, chronic, helpless, permanent | before <end>, <pause>, who, and, in, for, was, had, since, or, she, he, wife, mother, father, sister, brother, husband, aunt, uncle, daughter, son, chair, carriage
+polish = pollish | after <start> | before the, your, it, up, off, them, his, her, my, those, these, that, this
+produce = prodduce | after fresh, local, organic, farm, garden, seasonal, the, their, our, his, her, its, of, agricultural, dairy, selling, sell, sold, buy, bought, grow, grew | not before a, an, the, it, them, this, that, any, more, enough, such, his, her, their, its, new, results, goods
+> In minute detail. => In my-newt detail.
+> Wait a minute.
+> A last-minute change of details.
+> He caught a bass. => He caught a bas.
+> The bass guitar.
+> He dove into the water. => He dohv into the water.
+> The dove flew away.
+> The old sow had piglets. => The old sau had piglets.
+> Sow the seeds.
+> I am content. => I am conntent.
+> She was content to wait. => She was conntent to wait.
+> The content of the book.
+> He was an invalid, and old. => He was an innvalid, and old.
+> The ticket is invalid.
+> Polish the table. => Pollish the table.
+> A Polish man.
+> Fresh produce. => Fresh prodduce.
+> They produce cars.
+
+# ---- Words the pronunciation step has wrong ----------------------------------
+# Found by checking every word starting si-, sy-, ci- or cy- in seven novels
+# (309 words): these are the ones with the wrong first vowel.
+
+Silas = Sighlus
+Simeon = Simmion
+civet = sivvit
+sinecure = sinnicure
+sinecures = sinnicures
+> Silas Marner kept a civet. => Sighlus Marner kept a sivvit.
+
+[en-US, en-CA]
+
+# American "PROH-dooss" for the noun.
+produce = proadooss | after fresh, local, organic, farm, garden, seasonal, the, their, our, his, her, its, of, agricultural, dairy, selling, sell, sold, buy, bought, grow, grew | not before a, an, the, it, them, this, that, any, more, enough, such, his, her, their, its, new, results, goods
+> Fresh produce. => Fresh proadooss.
+
+[en-GB, en-AU, en-NZ, en-IE, en-ZA]
+
+# row: an argument rhymes with "cow".
+row = rau | after a blazing, a terrible, a furious, a flaming, a huge, an almighty, a bit of a, a hell of a, having a, had a, have a, a family, a domestic, a political, a diplomatic, an awful, a frightful, a tremendous, a dreadful, kick up a, kicked up a | not before of
+> They had a row. => They had a rau.
+> They had a row of beans.
+> A row of trees.

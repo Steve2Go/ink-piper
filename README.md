@@ -75,16 +75,33 @@ they are named in the script.
 
 ### Voice credits
 
-- **Australian English Voice Pack** (`en_AU-librivox-medium`): trained and published by
-  [Data Craftsman Australia](https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium)
-  under CC BY 4.0, from public-domain LibriVox recordings by the readers `son_of_the_exiles`, `jenno`,
-  `lucy_burgoyne_1950_2014`, `magdalena`, `algy_pug`, `timothy_ferguson`, `howard_skyman`,
-  `ophelia_darcy`, `kirsty_leishman` and `jane_bennett`. It was built on the Jenny TTS dataset: the
-  base voice is **Jenny (Dioco)**. The copy of its config in `voices/` adds the dataset name,
-  language and quality this app needs; nothing else is changed.
+- **Sienna** (`en_AU-sienna-medium`): published by
+  [openensemble](https://huggingface.co/openensemble/piper-voices) as `en_AU-OE_custom-medium`. Its
+  repository states no licence; it is listed on the assumption of CC BY 4.0, which openensemble's
+  other releases use. "Sienna" is this app's name for it. The copy of its config in `voices/` adds
+  the dataset name, language and quality this app needs; nothing else is changed.
+- **ManyVoice American English Voice Pack** (`en_US-manyvoice-medium`): trained by
+  [Bryce Beattie](https://brycebeattie.com/files/tts/) from public-domain LibriVox recordings and
+  released into the public domain. Eight of its sixteen readers are offered: Kara Shallenberg,
+  Kristin Hughes, Mike Pelton, Michael Scherer, progressingamerica, Steve C, Owlivia and Emily Cripps.
+  The copy of its config in `voices/` lists those readers and adds the language and quality this app
+  needs; nothing else is changed.
 - **Jenny Dioco**: Jenny (Dioco), <https://github.com/dioco-group/jenny-tts-dataset>.
 
 Every other voice's source and licence is in its catalogue entry and shown in the app.
+
+## Pronunciation fixes
+
+[`word-fixes.txt`](word-fixes.txt) is a list of corrections applied to text just before a voice speaks
+it: titles ("Mrs." without a pause), Roman numerals ("Henry VIII"), decades ("the 1960s") and words
+said two ways depending on the sentence ("he read it", "John lives here", "wind the clock"). The file
+explains its own format at the top.
+
+Pull requests are welcome, for English and for other languages. Each rule needs an example line, and
+the examples are run as tests. A rule belongs in the list when the voices' pronunciation step gets the
+word wrong; a fault in a single voice goes under that voice's own heading.
+
+Status: InkReader for Windows applies the list today. The iOS, macOS and Android apps do not yet.
 
 ## Project structure
 
