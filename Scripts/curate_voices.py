@@ -46,6 +46,13 @@ HIDDEN: set[str] = {
     "en_GB-southern_english_male-medium",
     "en_GB-northern_english_male-medium",
     "en_GB-cori-high",
+    # Dropped for now: the English lists are kept short (see US_ONLY below
+    # for the American one).
+    "en_GB-vctk-medium",
+    # The British list is Alba, Miro and the Semaine pack only.
+    "en_GB-aru-medium",
+    "en_GB-cori-medium",
+    "en_GB-southern_english_female-low",
     # Other languages: the smallest ("x_low") builds where the language has
     # anything better, and "low" builds of a voice that also comes in a
     # better one. Chosen by the stated quality, not by listening.
@@ -67,6 +74,10 @@ HIDDEN: set[str] = {
     "nl_BE-rdh-x_low",
     "uk_UA-lada-x_low",
 }
+
+# The American list is the ManyVoice pack only (see ADDITIONS): every upstream
+# en_US voice is left out, whatever its licence.
+US_ONLY = "en_US-"
 
 # Voices kept although their licence is not in ALLOWED. Each one is a
 # deliberate choice: check its terms before the app is distributed.
@@ -161,10 +172,10 @@ EXTRAS: dict[str, dict] = {
             "09": "Wirral", "10": "Cheshire", "11": "East Sussex", "12": "Leicestershire",
         },
     },
-    # The British Miro is the nearest of its accents for Australian and New
-    # Zealand readers, so it is offered in those lists too.
+    # The British Miro is the nearest of its accents for New Zealand
+    # readers, so it is offered in that list too.
     "en_GB-miro-high": {
-        "also_languages": ["en-AU", "en-NZ"],
+        "also_languages": ["en-NZ"],
     },
     "en_GB-semaine-medium": {
         "display_name": "Semaine British English Voice Pack",
@@ -175,57 +186,86 @@ EXTRAS: dict[str, dict] = {
 
 # Voices that are not in the upstream catalogue at all.
 #
-# en_AU-librivox-medium: ten Australian LibriVox readers, trained and published
-# by Data Craftsman Australia (CC BY 4.0, built on Jenny (Dioco)). The model is
-# downloaded from their repository, pinned to one revision. Its config lacks
-# the dataset, language and quality this app needs, so a completed copy is kept
-# here in voices/. The friendly names are the author's (with two changed where
-# they matched other voices); the readers' own LibriVox names are kept beside
-# them, as the author asks.
-_AU = "en_AU-librivox-medium"
-_AU_HOST = ("https://huggingface.co/DataCraftsmanAustralia/piper-en_AU-librivox-medium"
-            "/resolve/7f35faf19fe1789ece4b14233448f7c04e35a84f")
-# (speaker id in the model, LibriVox reader, name). The model has ten speakers;
-# four are not offered (ids 1 jenno, 2 lucy_burgoyne_1950_2014, 4 algy_pug and
-# 6 howard_skyman). They are left out here and out of the config copy in
-# voices/, which is what the apps list voices from; the model file is unchanged.
-_AU_READERS = [
-    (0, "son_of_the_exiles", "Clancy"), (3, "magdalena", "Kirra"), (5, "timothy_ferguson", "Banjo"),
-    (7, "ophelia_darcy", "Adelaide"), (8, "kirsty_leishman", "Tully"), (9, "jane_bennett", "Willow"),
+# en_AU-sienna-medium: a single Australian woman's voice, published by
+# openensemble as "en_AU-OE_custom-medium" (trained on "aussie-female-v1").
+# Its repository states no licence; openensemble's other releases are
+# CC BY 4.0 and this one is listed on that assumption until they say. The
+# model is downloaded from their repository, pinned to one revision. Its
+# config names no dataset, language or quality this app can use, so a
+# completed copy is kept here in voices/. "Sienna" is our name for it.
+_AU = "en_AU-sienna-medium"
+_AU_FILE = ("https://huggingface.co/openensemble/piper-voices/resolve"
+            "/aa9aa2506e515ddaca3afc2b8b73e82e8ee63dcc/en/en_AU/OE_custom/medium/en_AU-OE_custom-medium.onnx")
+# en_US-manyvoice-medium: Bryce Beattie's "ManyVoice" (mv2), sixteen LibriVox
+# readers trained from scratch on public-domain recordings and released into
+# the public domain (https://brycebeattie.com/files/tts/). The model is
+# downloaded from his site. Its config names no language or quality this app
+# can use, so a completed copy is kept here in voices/.
+# (speaker id in the model, LibriVox reader, name). Eight of the sixteen are
+# offered: the best scored in Loudness.ai's "Open Piper TTS Voices Ranked"
+# (LA-RB-2026-003), leaving out Cori Samuel, who is British (the pack mixes
+# twelve American readers with four British ones). Names are the readers' own
+# first names, changed where the reader gives none or it matches another voice.
+_MV = "en_US-manyvoice-medium"
+_MV_READERS = [
+    (1, "Kara_Shallenberg", "Kara"), (2, "Kristin_Hughes", "Kristin"), (4, "Mike_Pelton", "Mike"),
+    (6, "Michael_Scherer", "Michael"), (9, "progressingamerica", "Parker"), (10, "Steve_C", "Steve"),
+    (11, "Owlivia", "Olive"), (14, "Emily_Cripps", "Emmeline"),
 ]
 ADDITIONS = {
     _AU: {
         "key": _AU,
-        "name": "librivox",
+        "name": "sienna",
         "language": {
             "code": "en_AU", "family": "en", "region": "AU",
             "name_native": "English", "name_english": "English", "country_english": "Australia",
         },
         "quality": "medium",
-        "num_speakers": len(_AU_READERS),
-        "speaker_id_map": {reader: index for index, reader, _ in _AU_READERS},
+        "num_speakers": 1,
+        "speaker_id_map": {},
         "files": {
-            f"{_AU}.onnx": {"size_bytes": 77072486, "md5_digest": "4a2b7e9c28de44374a739cba816efe34"},
-            f"{_AU}.onnx.json": {"size_bytes": 5421, "md5_digest": "fae578068416813315181a628c5b4adb"},
+            f"{_AU}.onnx": {"size_bytes": 63511038, "md5_digest": "a434fdb5defa988fd95e3a09de485eae"},
+            f"{_AU}.onnx.json": {"size_bytes": 3852, "md5_digest": "c564c5e52594a1e8d7abc8888a30f6c2"},
         },
         "file_urls": {
-            f"{_AU}.onnx": f"{_AU_HOST}/{_AU}.onnx",
+            f"{_AU}.onnx": _AU_FILE,
             f"{_AU}.onnx.json": f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{_AU}.onnx.json",
         },
-        "sample_url": f"{_AU_HOST}/samples/banjo.wav",
         "aliases": [],
-        "display_name": "Australian English Voice Pack",
-        # A little steadier than the pack's own setting.
-        "intonation": 0.85,
-        "rhythm": 0.85,
-        "speaker_names": {reader: name for _, reader, name in _AU_READERS},
-        "speaker_details": {reader: f"LibriVox reader {reader}" for _, reader, _ in _AU_READERS},
-        "license": "CC-BY-4.0 (Data Craftsman Australia; LibriVox readers; built on Jenny (Dioco))",
-        "model_license": "CC-BY-4.0",
-        "training_data": {
-            "url": "https://huggingface.co/datasets/ablmontazer/australian-english-speech",
-            "license": "CC0-1.0",
+        "display_name": "Sienna",
+        "recommended": True,
+        "license": "CC-BY-4.0 (presumed: openensemble states no licence for this voice)",
+        "model_license": "CC-BY-4.0 (presumed)",
+    },
+    _MV: {
+        "key": _MV,
+        "name": "manyvoice",
+        "language": {
+            "code": "en_US", "family": "en", "region": "US",
+            "name_native": "English", "name_english": "English", "country_english": "United States",
         },
+        "quality": "medium",
+        "num_speakers": len(_MV_READERS),
+        "speaker_id_map": {reader: index for index, reader, _ in _MV_READERS},
+        "files": {
+            f"{_MV}.onnx": {"size_bytes": 77100103, "md5_digest": "705b38474d2a57d694c1413e34b0bc21"},
+            f"{_MV}.onnx.json": {"size_bytes": 4054, "md5_digest": "ef91256329f29ed1d378e3a7281b4a42"},
+        },
+        "file_urls": {
+            f"{_MV}.onnx": "https://sfo3.digitaloceanspaces.com/bkmdls/mv2.onnx",
+            f"{_MV}.onnx.json": f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{_MV}.onnx.json",
+        },
+        "aliases": [],
+        "display_name": "ManyVoice American English Voice Pack",
+        "pack_name": "ManyVoice",
+        "recommended": True,
+        "speaker_names": {reader: name for _, reader, name in _MV_READERS},
+        "speaker_details": {
+            reader: f"LibriVox reader {reader.replace('_', ' ')}" for _, reader, _ in _MV_READERS
+        },
+        "license": "Public domain (Bryce Beattie; LibriVox readers)",
+        "model_license": "Public domain",
+        "training_data": {"url": "https://librivox.org", "license": "Public domain"},
     },
 }
 
@@ -254,11 +294,11 @@ ACCENTS = {
 }
 
 
-# Only the pack's speakers from outside the United Kingdom are offered: its 59
-# English, Scottish, Welsh and Northern Irish ones (and two the corpus says
-# nothing about) are left out. As with the Australian pack, they are left out
-# here and out of a config copy kept in voices/, which is what the apps list
-# voices from; the model file is unchanged.
+# Only the pack's speakers from outside the United Kingdom and Australia are
+# offered: its 59 English, Scottish, Welsh and Northern Irish ones, its two
+# Australians (and two the corpus says nothing about) are left out. They are
+# left out here and out of a config copy kept in voices/, which is what the
+# apps list voices from; the model file is unchanged.
 VCTK_KEY = "en_GB-vctk-medium"
 VCTK_CONFIG = Path(__file__).resolve().parent.parent / "voices" / f"{VCTK_KEY}.onnx.json"
 VCTK_CONFIG_URL = f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{VCTK_KEY}.onnx.json"
@@ -273,7 +313,9 @@ def vctk_extras(voice: dict) -> dict:
         for key in every_id
         if key in info
     }
-    kept = {key: index for key, index in every_id.items() if languages.get(key, "en-GB") != "en-GB"}
+    # The Australian list has its own voices, so VCTK's two are left out too.
+    kept = {key: index for key, index in every_id.items()
+            if languages.get(key, "en-GB") not in ("en-GB", "en-AU")}
     # Names are handed out over the whole pack, so a speaker keeps the name
     # it had before the others were left out.
     names = vctk_speaker_names(every_id, info)
@@ -413,6 +455,7 @@ def main() -> None:
             or voice.get("name") in INCLUDED_NAMES
         )
         and key not in HIDDEN
+        and not key.startswith(US_ONLY)
     }
     kept.update(ADDITIONS)
     kept = dict(sorted(kept.items()))

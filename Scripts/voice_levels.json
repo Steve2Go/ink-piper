@@ -1564,6 +1564,15 @@
    }
   }
  },
+ "en_AU-sienna-medium": {
+  "speakers": {
+   "": {
+    "lufs": -18.4,
+    "peak": -3.34,
+    "raw_peak": -3.36
+   }
+  }
+ },
  "en_GB-alba-medium": {
   "speakers": {
    "": {
@@ -2368,6 +2377,50 @@
     "lufs": -23.13,
     "peak": -5.4,
     "raw_peak": -5.41
+   }
+  }
+ },
+ "en_US-manyvoice-medium": {
+  "speakers": {
+   "Kara_Shallenberg": {
+    "lufs": -25.19,
+    "peak": -7.71,
+    "raw_peak": -7.82
+   },
+   "Kristin_Hughes": {
+    "lufs": -23.89,
+    "peak": -8.34,
+    "raw_peak": -8.37
+   },
+   "Mike_Pelton": {
+    "lufs": -23.59,
+    "peak": -9.93,
+    "raw_peak": -9.94
+   },
+   "Michael_Scherer": {
+    "lufs": -24.91,
+    "peak": -7.32,
+    "raw_peak": -7.37
+   },
+   "progressingamerica": {
+    "lufs": -18.2,
+    "peak": -2.45,
+    "raw_peak": -2.49
+   },
+   "Steve_C": {
+    "lufs": -19.51,
+    "peak": -3.8,
+    "raw_peak": -3.8
+   },
+   "Owlivia": {
+    "lufs": -24.29,
+    "peak": -8.89,
+    "raw_peak": -8.94
+   },
+   "Emily_Cripps": {
+    "lufs": -26.24,
+    "peak": -8.77,
+    "raw_peak": -8.79
    }
   }
  },
