@@ -221,7 +221,7 @@ struct MainView: View {
                 if isSearching {
                     searchContent
                 } else {
-                    SystemVoicesSection(importDestination: {
+                    ExternalVoicesSection(importDestination: {
                         ImportVoiceHostModelView(hostModel: ImportVoiceHostModel(piper: hostModel.piper,
                                                                                  delegate: hostModel))
                     })
@@ -341,7 +341,7 @@ private struct AppTitleToolbar: ViewModifier {
 /// Voices from outside this app's list: a way into the system's own voice
 /// settings for the voices Apple supplies, and into the import screen for
 /// Piper voices from elsewhere (the same screen Settings opens).
-private struct SystemVoicesSection<ImportDestination: View>: View {
+private struct ExternalVoicesSection<ImportDestination: View>: View {
     @Environment(\.openURL) private var openURL
     @ViewBuilder let importDestination: () -> ImportDestination
 
@@ -364,12 +364,8 @@ private struct SystemVoicesSection<ImportDestination: View>: View {
                 + "&x-error=prefs%3Aroot%3DACCESSIBILITY%26path%3DSPEECH_TITLE%2F"
     }
 
-    private static var explanation: LocalizedStringKey {
-        isOnMac ? "system_voices_explanation_mac" : "system_voices_explanation"
-    }
-
     var body: some View {
-        Section("system_voices") {
+        Section("external_voices") {
             Button {
                 if let url = URL(string: Self.settingsLink) { openURL(url) }
             } label: {
@@ -382,13 +378,6 @@ private struct SystemVoicesSection<ImportDestination: View>: View {
                         .accessibilityHidden(true)
                 }
             }
-            Text(Self.explanation)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            // The list's own row separator is the divider between the two.
-            Text("third_party_voices_explanation")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
             NavigationLink {
                 importDestination()
             } label: {

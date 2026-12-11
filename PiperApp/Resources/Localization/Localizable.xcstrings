@@ -3715,6 +3715,125 @@
         }
       }
     },
+    "external_voices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أصوات خارجية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বাহ্যিক ভয়েস"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externe Stimmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External Voices"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voces externas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voix externes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाहरी आवाज़ें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Külső hangok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara Eksternal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voci esterne"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外部の声"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externe stemmen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Głosy zewnętrzne"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vozes externas"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externa röster"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harici Sesler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зовнішні голоси"
+          }
+        },
+        "ur-PK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بیرونی آوازیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外部语音"
+          }
+        }
+      }
+    },
     "import_voice_files" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9804,482 +9923,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "适用于新下载。流式语音开始说话更快，占用内存更少。"
-          }
-        }
-      }
-    },
-    "system_voices" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أصوات النظام"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সিস্টেম ভয়েস"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Systemstimmen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System Voices"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voces del sistema"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voix du système"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सिस्टम आवाज़ें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rendszerhangok"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suara Sistem"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voci di sistema"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "システムの声"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Systeemstemmen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Głosy systemowe"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vozes do sistema"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Systemröster"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sistem Sesleri"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Системні голоси"
-          }
-        },
-        "ur-PK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سسٹم کی آوازیں"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "系统语音"
-          }
-        }
-      }
-    },
-    "system_voices_explanation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يتضمن جهازك أيضًا أصواتًا من Apple بثلاثة أنواع: قياسي ومحسَّن ومتميز. لإضافة صوت، اضغط أعلاه، ثم اختر «الأصوات»، ثم لغتك، ثم الصوت المراد تنزيله."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনার ডিভাইসে Apple-এর ভয়েসও আছে, তিন ধরনের: স্ট্যান্ডার্ড, এনহ্যান্সড ও প্রিমিয়াম। একটি যোগ করতে উপরে ট্যাপ করুন, ভয়েস বেছে নিন, আপনার ভাষা, তারপর ডাউনলোড করার জন্য একটি ভয়েস।"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Gerät hat auch Stimmen von Apple, in drei Arten: Standard, Erweitert und Premium. Um eine hinzuzufügen, tippe oben, wähle „Stimmen“, deine Sprache und dann eine Stimme zum Laden."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your device also has voices from Apple, in three kinds: Standard, Enhanced and Premium. To add one, tap above, choose Voices, your language, then a voice to download."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu dispositivo también tiene voces de Apple, de tres tipos: estándar, mejorada y prémium. Para añadir una, toca arriba, elige Voces, tu idioma y luego la voz que quieras descargar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre appareil propose aussi des voix d’Apple, de trois types : standard, améliorée et premium. Pour en ajouter une, touchez ci-dessus, choisissez Voix, votre langue, puis la voix à télécharger."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके डिवाइस में Apple की आवाज़ें भी हैं, तीन प्रकार की: स्टैंडर्ड, एन्हांस्ड और प्रीमियम। कोई आवाज़ जोड़ने के लिए ऊपर टैप करें, आवाज़ें चुनें, अपनी भाषा चुनें, फिर डाउनलोड करने के लिए कोई आवाज़ चुनें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az eszközödön az Apple hangjai is elérhetők, háromféle: normál, továbbfejlesztett és prémium. Hang hozzáadásához koppints fent, válaszd a Hangok lehetőséget, a nyelvedet, majd a letöltendő hangot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perangkat Anda juga memiliki suara dari Apple, dalam tiga jenis: Standar, Ditingkatkan, dan Premium. Untuk menambahkannya, ketuk di atas, pilih Suara, bahasa Anda, lalu suara yang ingin diunduh."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il tuo dispositivo ha anche voci di Apple, di tre tipi: standard, migliorata e premium. Per aggiungerne una, tocca qui sopra, scegli Voci, la tua lingua e poi la voce da scaricare."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お使いのデバイスにはAppleの声もあり、標準、拡張、プレミアムの3種類があります。追加するには、上をタップし、「声」、言語、ダウンロードする声の順に選びます。"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je apparaat heeft ook stemmen van Apple, in drie soorten: standaard, verbeterd en premium. Om er een toe te voegen tik je hierboven, kies je Stemmen, je taal en daarna een stem om te downloaden."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twoje urządzenie ma też głosy Apple w trzech rodzajach: standardowe, ulepszone i premium. Aby dodać głos, stuknij powyżej, wybierz Głosy, swój język, a potem głos do pobrania."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu dispositivo também tem vozes da Apple, de três tipos: padrão, aprimorada e premium. Para adicionar uma, toque acima, escolha Vozes, seu idioma e depois a voz para baixar."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din enhet har också röster från Apple, i tre slag: standard, förbättrad och premium. För att lägga till en trycker du ovan, väljer Röster, ditt språk och sedan en röst att hämta."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aygıtınızda Apple’ın sesleri de var; üç türde: Standart, Geliştirilmiş ve Premium. Eklemek için yukarıya dokunun, Sesler’i, dilinizi ve ardından indirilecek sesi seçin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "На вашому пристрої також є голоси від Apple трьох видів: стандартні, покращені та преміум. Щоб додати голос, торкніть вище, виберіть «Голоси», свою мову, а потім голос для завантаження."
-          }
-        },
-        "ur-PK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آپ کے آلے میں Apple کی آوازیں بھی ہیں، تین اقسام میں: معیاری، بہتر اور پریمیم۔ کوئی آواز شامل کرنے کے لیے اوپر تھپتھپائیں، آوازیں منتخب کریں، اپنی زبان، پھر ڈاؤن لوڈ کے لیے کوئی آواز۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的设备还带有 Apple 的语音，分为三种：标准、增强和高级。要添加语音，请轻点上方，选取“语音”、你的语言，然后选取要下载的语音。"
-          }
-        }
-      }
-    },
-    "system_voices_explanation_mac" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يتضمن جهازك أيضًا أصواتًا من Apple بثلاثة أنواع: قياسي ومحسَّن ومتميز. لإضافة صوت، انقر أعلاه، ثم انقر على ⓘ بجوار «صوت النظام»، ثم اختر «الصوت»."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনার ডিভাইসে Apple-এর ভয়েসও আছে, তিন ধরনের: স্ট্যান্ডার্ড, এনহ্যান্সড ও প্রিমিয়াম। একটি যোগ করতে উপরে ক্লিক করুন, “সিস্টেম ভয়েস”-এর পাশের ⓘ-তে ক্লিক করুন, তারপর “ভয়েস” বেছে নিন।"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Gerät hat auch Stimmen von Apple, in drei Arten: Standard, Erweitert und Premium. Um eine hinzuzufügen, klicke oben, klicke auf das ⓘ neben „Systemstimme“ und wähle dann „Stimme“."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your device also has voices from Apple, in three kinds: Standard, Enhanced and Premium. To add one, click above, click the ⓘ beside “System voice”, then choose “Voice”."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu dispositivo también tiene voces de Apple, de tres tipos: estándar, mejorada y prémium. Para añadir una, haz clic arriba, haz clic en la ⓘ junto a «Voz del sistema» y luego elige «Voz»."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre appareil propose aussi des voix d’Apple, de trois types : standard, améliorée et premium. Pour en ajouter une, cliquez ci-dessus, cliquez sur le ⓘ à côté de « Voix du système », puis choisissez « Voix »."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके डिवाइस में Apple की आवाज़ें भी हैं, तीन प्रकार की: स्टैंडर्ड, एन्हांस्ड और प्रीमियम। कोई आवाज़ जोड़ने के लिए ऊपर क्लिक करें, “सिस्टम आवाज़” के पास ⓘ पर क्लिक करें, फिर “आवाज़” चुनें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az eszközödön az Apple hangjai is elérhetők, háromféle: normál, továbbfejlesztett és prémium. Hang hozzáadásához kattints fent, kattints a „Rendszerhang” melletti ⓘ jelre, majd válaszd a „Hang” lehetőséget."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perangkat Anda juga memiliki suara dari Apple, dalam tiga jenis: Standar, Ditingkatkan, dan Premium. Untuk menambahkannya, klik di atas, klik ⓘ di samping “Suara sistem”, lalu pilih “Suara”."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il tuo dispositivo ha anche voci di Apple, di tre tipi: standard, migliorata e premium. Per aggiungerne una, fai clic qui sopra, fai clic sulla ⓘ accanto a “Voce di sistema”, poi scegli “Voce”."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お使いのデバイスにはAppleの声もあり、標準、拡張、プレミアムの3種類があります。追加するには、上をクリックし、「システムの声」の横にあるⓘをクリックして、「声」を選びます。"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je apparaat heeft ook stemmen van Apple, in drie soorten: standaard, verbeterd en premium. Om er een toe te voegen klik je hierboven, klik je op de ⓘ naast ‘Systeemstem’ en kies je ‘Stem’."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twoje urządzenie ma też głosy Apple w trzech rodzajach: standardowe, ulepszone i premium. Aby dodać głos, kliknij powyżej, kliknij ⓘ obok „Głos systemowy”, a potem wybierz „Głos”."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu dispositivo também tem vozes da Apple, de três tipos: padrão, aprimorada e premium. Para adicionar uma, clique acima, clique no ⓘ ao lado de “Voz do sistema” e depois escolha “Voz”."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din enhet har också röster från Apple, i tre slag: standard, förbättrad och premium. För att lägga till en klickar du ovan, klickar på ⓘ bredvid ”Systemröst” och väljer sedan ”Röst”."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aygıtınızda Apple’ın sesleri de var; üç türde: Standart, Geliştirilmiş ve Premium. Eklemek için yukarıya tıklayın, “Sistem sesi”nin yanındaki ⓘ simgesine tıklayın, ardından “Ses”i seçin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "На вашому пристрої також є голоси від Apple трьох видів: стандартні, покращені та преміум. Щоб додати голос, клацніть вище, клацніть ⓘ поруч із «Системний голос», а потім виберіть «Голос»."
-          }
-        },
-        "ur-PK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آپ کے آلے میں Apple کی آوازیں بھی ہیں، تین اقسام میں: معیاری، بہتر اور پریمیم۔ کوئی آواز شامل کرنے کے لیے اوپر کلک کریں، ”سسٹم کی آواز“ کے ساتھ ⓘ پر کلک کریں، پھر ”آواز“ منتخب کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的设备还带有 Apple 的语音，分为三种：标准、增强和高级。要添加语音，请点按上方，点按“系统语音”旁边的 ⓘ，然后选取“语音”。"
-          }
-        }
-      }
-    },
-    "third_party_voices_explanation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يمكنك أيضًا استيراد أصوات Piper من جهات خارجية."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনি তৃতীয় পক্ষের Piper ভয়েসও ইমপোর্ট করতে পারেন।"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du kannst auch Piper-Stimmen von Drittanbietern importieren."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can also import third-party Piper voices."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "También puedes importar voces de Piper de terceros."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous pouvez aussi importer des voix Piper tierces."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आप तृतीय-पक्ष Piper आवाज़ें भी आयात कर सकते हैं।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Külső forrásból származó Piper-hangokat is importálhatsz."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anda juga dapat mengimpor suara Piper pihak ketiga."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puoi anche importare voci Piper di terze parti."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "他社製のPiper音声を読み込むこともできます。"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je kunt ook Piper-stemmen van derden importeren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Możesz też importować głosy Piper innych firm."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você também pode importar vozes Piper de terceiros."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du kan också importera Piper-röster från tredje part."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Üçüncü taraf Piper seslerini de içe aktarabilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ви також можете імпортувати сторонні голоси Piper."
-          }
-        },
-        "ur-PK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آپ تھرڈ پارٹی Piper آوازیں بھی درآمد کر سکتے ہیں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你也可以导入第三方 Piper 语音。"
           }
         }
       }
