@@ -80,6 +80,11 @@ they are named in the script.
   repository states no licence; it is listed on the assumption of CC BY 4.0, which openensemble's
   other releases use. "Sienna" is this app's name for it. The copy of its config in `voices/` adds
   the dataset name, language and quality this app needs; nothing else is changed.
+- **Archie** (`en_AU-archie-medium`): made for this app with the scripts in `Scripts/voice-blend`.
+  Sienna read about two hours of public-domain books, each clip was converted to the sound of
+  speaker p227 of the [VCTK corpus](https://datashare.ed.ac.uk/handle/10283/3443) (CC BY 4.0), and a
+  voice was trained on the result. Its terms follow Sienna's, so it is listed on the same assumption
+  of CC BY 4.0. The model is kept in `voices/`.
 - **ManyVoice American English Voice Pack** (`en_US-manyvoice-medium`): trained by
   [Bryce Beattie](https://brycebeattie.com/files/tts/) from public-domain LibriVox recordings and
   released into the public domain. Eight of its sixteen readers are offered: Kara Shallenberg,
@@ -101,7 +106,8 @@ Pull requests are welcome, for English and for other languages. Each rule needs 
 the examples are run as tests. A rule belongs in the list when the voices' pronunciation step gets the
 word wrong; a fault in a single voice goes under that voice's own heading.
 
-Status: InkReader for Windows applies the list today. The iOS, macOS and Android apps do not yet.
+Status: InkReader applies the list to these voices on every platform. The apps themselves do not
+yet, so other apps using the voices hear them without the fixes.
 
 ## Project structure
 

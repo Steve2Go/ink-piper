@@ -1544,6 +1544,45 @@
   "license": "MIT",
   "gain_db": -2.1
  },
+ "en_AU-archie-medium": {
+  "key": "en_AU-archie-medium",
+  "name": "archie",
+  "language": {
+   "code": "en_AU",
+   "family": "en",
+   "region": "AU",
+   "name_native": "English",
+   "name_english": "English",
+   "country_english": "Australia"
+  },
+  "quality": "medium",
+  "num_speakers": 1,
+  "speaker_id_map": {},
+  "files": {
+   "en_AU-archie-medium.onnx": {
+    "size_bytes": 63516050,
+    "md5_digest": "aae9445f33cb5a39aad8f2f5b1c75297"
+   },
+   "en_AU-archie-medium.onnx.json": {
+    "size_bytes": 5288,
+    "md5_digest": "8db87ecccf80eb2e38c6a800c00ae4b8"
+   }
+  },
+  "file_urls": {
+   "en_AU-archie-medium.onnx": "https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/en_AU-archie-medium.onnx",
+   "en_AU-archie-medium.onnx.json": "https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/en_AU-archie-medium.onnx.json"
+  },
+  "aliases": [],
+  "display_name": "Archie",
+  "recommended": true,
+  "license": "CC-BY-4.0 (presumed: made from Sienna, whose publisher states no licence, and VCTK speaker p227)",
+  "model_license": "CC-BY-4.0 (presumed)",
+  "training_data": {
+   "url": "https://datashare.ed.ac.uk/handle/10283/3443",
+   "license": "CC-BY-4.0"
+  },
+  "gain_db": 6.2
+ },
  "en_AU-sienna-medium": {
   "key": "en_AU-sienna-medium",
   "name": "sienna",

@@ -193,6 +193,12 @@ EXTRAS: dict[str, dict] = {
 _AU = "en_AU-sienna-medium"
 _AU_FILE = ("https://huggingface.co/openensemble/piper-voices/resolve"
             "/aa9aa2506e515ddaca3afc2b8b73e82e8ee63dcc/en/en_AU/OE_custom/medium/en_AU-OE_custom-medium.onnx")
+# en_AU-archie-medium: an Australian man's voice made for this app with
+# Scripts/voice-blend: Sienna (above) read about two hours of public-domain
+# books, each clip was converted to the sound of VCTK speaker p227 (CC BY 4.0),
+# and a voice was trained on the result. Its terms follow Sienna's, so they
+# are presumed the same way. The model is kept in voices/ for now.
+_AR = "en_AU-archie-medium"
 # en_US-manyvoice-medium: Bryce Beattie's "ManyVoice" (mv2), sixteen LibriVox
 # readers trained from scratch on public-domain recordings and released into
 # the public domain (https://brycebeattie.com/files/tts/). The model is
@@ -233,6 +239,31 @@ ADDITIONS = {
         "recommended": True,
         "license": "CC-BY-4.0 (presumed: openensemble states no licence for this voice)",
         "model_license": "CC-BY-4.0 (presumed)",
+    },
+    _AR: {
+        "key": _AR,
+        "name": "archie",
+        "language": {
+            "code": "en_AU", "family": "en", "region": "AU",
+            "name_native": "English", "name_english": "English", "country_english": "Australia",
+        },
+        "quality": "medium",
+        "num_speakers": 1,
+        "speaker_id_map": {},
+        "files": {
+            f"{_AR}.onnx": {"size_bytes": 63516050, "md5_digest": "aae9445f33cb5a39aad8f2f5b1c75297"},
+            f"{_AR}.onnx.json": {"size_bytes": 5288, "md5_digest": "8db87ecccf80eb2e38c6a800c00ae4b8"},
+        },
+        "file_urls": {
+            f"{_AR}.onnx": f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{_AR}.onnx",
+            f"{_AR}.onnx.json": f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{_AR}.onnx.json",
+        },
+        "aliases": [],
+        "display_name": "Archie",
+        "recommended": True,
+        "license": "CC-BY-4.0 (presumed: made from Sienna, whose publisher states no licence, and VCTK speaker p227)",
+        "model_license": "CC-BY-4.0 (presumed)",
+        "training_data": {"url": "https://datashare.ed.ac.uk/handle/10283/3443", "license": "CC-BY-4.0"},
     },
     _MV: {
         "key": _MV,

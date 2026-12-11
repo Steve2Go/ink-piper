@@ -1530,6 +1530,15 @@
    }
   }
  },
+ "en_AU-archie-medium": {
+  "speakers": {
+   "": {
+    "lufs": -27.18,
+    "peak": -8.8,
+    "raw_peak": -8.89
+   }
+  }
+ },
  "en_AU-librivox-medium": {
   "speakers": {
    "son_of_the_exiles": {
