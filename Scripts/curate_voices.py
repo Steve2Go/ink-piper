@@ -46,9 +46,6 @@ HIDDEN: set[str] = {
     "en_GB-southern_english_male-medium",
     "en_GB-northern_english_male-medium",
     "en_GB-cori-high",
-    # Dropped for now: the English lists are kept short (see US_ONLY below
-    # for the American one).
-    "en_GB-vctk-medium",
     # The British list is Alba, Miro and the Semaine pack only.
     "en_GB-aru-medium",
     "en_GB-cori-medium",
@@ -294,11 +291,12 @@ ACCENTS = {
 }
 
 
-# Only the pack's speakers from outside the United Kingdom and Australia are
-# offered: its 59 English, Scottish, Welsh and Northern Irish ones, its two
-# Australians (and two the corpus says nothing about) are left out. They are
-# left out here and out of a config copy kept in voices/, which is what the
-# apps list voices from; the model file is unchanged.
+# The pack fills in the accents the list has no other voices for. Its
+# English, American and Australian speakers are left out, since those lists
+# have their own voices, and so are the speakers the corpus says nothing
+# about. They are left out here and out of a config copy kept in voices/,
+# which is what the apps list voices from; the model file is unchanged.
+VCTK_LEFT_OUT = {"English", "American", "Australian"}
 VCTK_KEY = "en_GB-vctk-medium"
 VCTK_CONFIG = Path(__file__).resolve().parent.parent / "voices" / f"{VCTK_KEY}.onnx.json"
 VCTK_CONFIG_URL = f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{VCTK_KEY}.onnx.json"
@@ -313,9 +311,8 @@ def vctk_extras(voice: dict) -> dict:
         for key in every_id
         if key in info
     }
-    # The Australian list has its own voices, so VCTK's two are left out too.
     kept = {key: index for key, index in every_id.items()
-            if languages.get(key, "en-GB") not in ("en-GB", "en-AU")}
+            if key in info and info[key]["accent"] not in VCTK_LEFT_OUT}
     # Names are handed out over the whole pack, so a speaker keeps the name
     # it had before the others were left out.
     names = vctk_speaker_names(every_id, info)
