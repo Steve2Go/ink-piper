@@ -169,11 +169,6 @@ EXTRAS: dict[str, dict] = {
             "09": "Wirral", "10": "Cheshire", "11": "East Sussex", "12": "Leicestershire",
         },
     },
-    # The British Miro is the nearest of its accents for New Zealand
-    # readers, so it is offered in that list too.
-    "en_GB-miro-high": {
-        "also_languages": ["en-NZ"],
-    },
     "en_GB-semaine-medium": {
         "display_name": "Semaine British English Voice Pack",
         "recommended": True,
@@ -325,9 +320,11 @@ ACCENTS = {
 # The pack fills in the accents the list has no other voices for. Its
 # English, American and Australian speakers are left out, since those lists
 # have their own voices, and so are the speakers the corpus says nothing
-# about. They are left out here and out of a config copy kept in voices/,
-# which is what the apps list voices from; the model file is unchanged.
-VCTK_LEFT_OUT = {"English", "American", "Australian"}
+# about. The one New Zealand speaker is left out too: she does not sound
+# like a New Zealander. They are left out here and out of a config copy kept
+# in voices/, which is what the apps list voices from; the model file is
+# unchanged.
+VCTK_LEFT_OUT = {"English", "American", "Australian", "NewZealand"}
 VCTK_KEY = "en_GB-vctk-medium"
 VCTK_CONFIG = Path(__file__).resolve().parent.parent / "voices" / f"{VCTK_KEY}.onnx.json"
 VCTK_CONFIG_URL = f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{VCTK_KEY}.onnx.json"

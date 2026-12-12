@@ -1779,9 +1779,6 @@
   },
   "model_license": "CC-BY-NC-SA-4.0",
   "training_data": null,
-  "also_languages": [
-   "en-NZ"
-  ],
   "display_name": "Miro",
   "recommended": true,
   "speed": 1.1,
@@ -1869,7 +1866,7 @@
    "country_english": "Great Britain"
   },
   "quality": "medium",
-  "num_speakers": 51,
+  "num_speakers": 50,
   "speaker_id_map": {
    "p264": 2,
    "p247": 5,
@@ -1888,7 +1885,6 @@
    "p314": 35,
    "p317": 36,
    "p266": 41,
-   "p335": 42,
    "p351": 44,
    "p313": 46,
    "p316": 47,
@@ -1933,8 +1929,8 @@
     "md5_digest": "b88a963e3bee27bc4fff84563f1be388"
    },
    "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json": {
-    "size_bytes": 4491,
-    "md5_digest": "72e0c3ec6aa8017d94f3da90da401e01"
+    "size_bytes": 4477,
+    "md5_digest": "2b46ae0d60df2fb00d8ac98dcd3014a3"
    }
   },
   "aliases": [],
@@ -1990,7 +1986,6 @@
    "p314": "Anika",
    "p317": "Mackenzie",
    "p266": "Aoife",
-   "p335": "Aroha",
    "p351": "Maeve",
    "p313": "Roisin",
    "p316": "Liam",
@@ -2043,7 +2038,6 @@
    "p314": "South African, Cape Town",
    "p317": "Canadian, Hamilton",
    "p266": "Irish, Athlone",
-   "p335": "New Zealand",
    "p351": "Northern Irish, Derry",
    "p313": "Irish, County Down",
    "p316": "Canadian, Alberta",
@@ -2096,7 +2090,6 @@
    "p314": "en-ZA",
    "p317": "en-CA",
    "p266": "en-IE",
-   "p335": "en-NZ",
    "p351": "en-GB",
    "p313": "en-IE",
    "p316": "en-CA",
@@ -2150,7 +2143,6 @@
    "p314": 5.8,
    "p317": 8.1,
    "p266": 4.0,
-   "p335": 4.0,
    "p351": 5.8,
    "p313": 7.7,
    "p316": 9.7,
