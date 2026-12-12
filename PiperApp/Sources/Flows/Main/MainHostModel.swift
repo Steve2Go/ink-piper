@@ -157,6 +157,7 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
     /// Once the requested voice is installed, opens the calling app
     /// with `voice=<catalog key>&id=<system voice identifier>` added
     /// to its callback. Waits briefly for the system to list the voice.
+    /// On a Mac this app then closes.
     private func returnToCallerIfInstalled() {
         guard let callback = pendingCallback,
               let voice = catalogVoices.first(where: { $0.key == callback.voiceKey }),
@@ -180,9 +181,25 @@ class MainHostModel: @unchecked Sendable, ObservableObject {
                 try? await Task.sleep(nanoseconds: 250_000_000)
             }
 #if os(macOS)
-            NSWorkspace.shared.open(url)
+            // On a Mac this app was only opened to fetch the voice: once
+            // the caller is back in front, it closes.
+            let opened = await withCheckedContinuation { (done: CheckedContinuation<Bool, Never>) in
+                NSWorkspace.shared.open(url, configuration: NSWorkspace.OpenConfiguration()) { app, _ in
+                    done.resume(returning: app != nil)
+                }
+            }
+            guard opened else { return }
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            NSApp.terminate(nil)
 #else
-            _ = await UIApplication.shared.open(url)
+            let opened = await UIApplication.shared.open(url)
+            // The iPad app on a Mac cannot quit itself; closing its window
+            // is the nearest thing.
+            guard opened, ProcessInfo.processInfo.isiOSAppOnMac else { return }
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            for scene in UIApplication.shared.connectedScenes {
+                UIApplication.shared.requestSceneSessionDestruction(scene.session, options: nil, errorHandler: nil)
+            }
 #endif
         }
     }
