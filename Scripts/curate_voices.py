@@ -317,14 +317,16 @@ ACCENTS = {
 }
 
 
-# The pack fills in the accents the list has no other voices for. Its
-# English, American and Australian speakers are left out, since those lists
-# have their own voices, and so are the speakers the corpus says nothing
-# about. The one New Zealand speaker is left out too: she does not sound
-# like a New Zealander. They are left out here and out of a config copy kept
-# in voices/, which is what the apps list voices from; the model file is
-# unchanged.
-VCTK_LEFT_OUT = {"English", "American", "Australian", "NewZealand"}
+# The pack fills in the accents the list has no other voices for. Every
+# speaker listed under British English is left out (English, Scottish, Welsh
+# and Northern Irish), as are the American and Australian ones, since those
+# lists have their own voices, and so are the speakers the corpus says
+# nothing about. The one New Zealand speaker is left out too: she does not
+# sound like a New Zealander. They are left out here and out of a config
+# copy kept in voices/, which is what the apps list voices from; the model
+# file is unchanged.
+VCTK_LEFT_OUT = {"English", "Scottish", "Welsh", "NorthernIrish",
+                 "American", "Australian", "NewZealand"}
 VCTK_KEY = "en_GB-vctk-medium"
 VCTK_CONFIG = Path(__file__).resolve().parent.parent / "voices" / f"{VCTK_KEY}.onnx.json"
 VCTK_CONFIG_URL = f"https://raw.githubusercontent.com/Steve2Go/ink-piper/main/voices/{VCTK_KEY}.onnx.json"
