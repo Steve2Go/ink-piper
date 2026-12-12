@@ -1,7 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@" : {},
+    "%@" : {
+
+    },
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -12,7 +14,9 @@
         }
       }
     },
-    "+ %@ more" : {},
+    "+ %@ more" : {
+
+    },
     "all_languages" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8137,6 +8141,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "质量"
+          }
+        }
+      }
+    },
+    "reset_button" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove All Voices and Reset"
+          }
+        }
+      }
+    },
+    "reset_confirm_button" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove All and Reset"
+          }
+        }
+      }
+    },
+    "reset_confirm_message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every installed voice will be removed from this device, and apps that use them will lose them until they are downloaded again."
+          }
+        }
+      }
+    },
+    "reset_confirm_title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove all voices and reset?"
+          }
+        }
+      }
+    },
+    "reset_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes every installed voice and any leftover files, and puts the settings back to their defaults. Voices can be downloaded again afterwards."
           }
         }
       }

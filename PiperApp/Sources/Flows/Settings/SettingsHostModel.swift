@@ -22,6 +22,20 @@ class SettingsHostModel: @unchecked Sendable, ObservableObject {
         self.modelChangeDelegate = modelChangeDelegate
     }
 
+    /// Removes every voice and leftover file (see `PiperManager.reset`),
+    /// then lets the voice list behind Settings catch up.
+    func reset() {
+        Task { [weak self] in
+            guard let self else { return }
+            await self.piper.reset()
+            await MainActor.run { [weak self] in
+                guard let self else { return }
+                self.viewModel.connectionStatus = self.piper.audioUnit.status
+                self.modelChangeDelegate?.modelDidChange()
+            }
+        }
+    }
+
     func connect() {
         Task { [weak self] in
             guard let self else { return }

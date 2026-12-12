@@ -166,6 +166,27 @@ class PiperManager {
         }
     }
 
+    /// Back to a fresh install: every voice and every leftover file is
+    /// removed, the app's settings go back to their defaults, and the
+    /// system is told its voices are gone.
+    func reset() async {
+        await audioUnit.disconnect()
+        let removed = FileManager.Constants.removeAllSharedFiles()
+        // Downloads that were cut short, and anything else cached.
+        let fileManager = FileManager.default
+        for folder in [fileManager.temporaryDirectory] + fileManager.urls(for: .cachesDirectory, in: .userDomainMask) {
+            for item in (try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] {
+                try? fileManager.removeItem(at: item)
+            }
+        }
+        if let bundleIdentifier = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: bundleIdentifier)
+        }
+        Log.debug("Reset: removed \(removed) items from the shared folder")
+        AVSpeechSynthesisProviderVoice.updateSpeechVoices()
+        await audioUnit.connect()
+    }
+
     func unstall(paths: FileManager.ModelPaths) {
         if !paths.exist {
             Log.debug("Nothing to uninstall")

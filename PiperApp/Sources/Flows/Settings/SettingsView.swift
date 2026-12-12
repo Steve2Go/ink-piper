@@ -9,6 +9,7 @@ struct SettingsView: View {
     @StateObject var hostModel: SettingsHostModel
     @AppStorage(ModelFormat.userDefaultsKey) private var modelFormat: ModelFormat = .standard
     @AppStorage(StreamingVoices.userDefaultsKey) private var streamingVoices: Bool = false
+    @State private var confirmingReset = false
 
 #if os(iOS)
     private let platform = "iOS"
@@ -97,8 +98,28 @@ struct SettingsView: View {
                 }
 
                 InfoViewRow(title: "app_version".localized, value: hostModel.viewModel.appVersion)
+
+                Section {
+                    Button(role: .destructive) {
+                        confirmingReset = true
+                    } label: {
+                        CenteredContent {
+                            Text("reset_button")
+                        }
+                    }
+                } footer: {
+                    Text("reset_description")
+                }
             }
             .navigationTitle("settings")
+            .confirmationDialog("reset_confirm_title", isPresented: $confirmingReset, titleVisibility: .visible) {
+                Button("reset_confirm_button", role: .destructive) {
+                    hostModel.reset()
+                }
+                Button("cancel", role: .cancel) {}
+            } message: {
+                Text("reset_confirm_message")
+            }
         } // NavigationStack
     }
 }
