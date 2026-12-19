@@ -316,6 +316,33 @@ sinecure = sinnicure
 sinecures = sinnicures
 > Silas Marner kept a civet. => Sighlus Marner kept a sivvit.
 
+# ---- Sounds written without a vowel -------------------------------------------
+# The pronunciation step knows "hmm" and "hmmm" as a hum and spells every
+# other one out letter by letter: "Mmm" as "em em em", "Shh" as "ess aitch
+# aitch", "Grr" as "gee ar ar". "Tsk" is read as "tusk".
+
+/\b[Mm]+-?[Hh]m+\b/ = hmm-hmm
+/\b[Mm]m+\b/ = hmm
+/\b[Hh]m\b/ = hmm
+/\b[Hh]mmmm+\b/ = hmm
+/\b[Hh]m+ph\b/ = humph
+/\b[Ss]+h+\b/ = shush
+/\b[Gg]rr+\b/ = gur
+/\b[Bb]rr+\b/ = burr
+/\b[Zz]zz+\b/ = ziz
+/\b[Pp]f+t+\b/ = pift
+/\b[Tt]sk\b/ = tisk
+> Mmm, that smells good. => hmm, that smells good.
+> "Mm," she said. "Mmmmm." => "hmm," she said. "hmm."
+> Hm. Hmmmmm. => hmm. hmm.
+> Mm-hmm. Mhm. Mmhmm. => hmm-hmm. hmm-hmm. hmm-hmm.
+> Hmph! Shh! Ssh. Sh! => humph! shush! shush. shush!
+> Grr. Brrr, it is cold. => gur. burr, it is cold.
+> Zzz. Zzzzz. Pfft! Pffft. Tsk, tsk. => ziz. ziz. pift! pift. tisk, tisk.
+> Hmm. Hmmm.
+> Mum and Mmabatho hummed.
+> She hushed him.
+
 [en-US, en-CA]
 
 # American "PROH-dooss" for the noun.
