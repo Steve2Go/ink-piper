@@ -45,6 +45,9 @@ public class Piper: NSObject {
     }()
     public var memoryThresholdBytes: UInt64? = nil
     private var totalSSMLBytesGenerated = 0
+    /// Whether this voice's model reports how long each sound lasts. Not
+    /// known until it has spoken once.
+    private var voiceReportsTimings: Bool?
     private let ssmlParser = SSMLParser()
     private var _status: PiperStatus = .created
     private let statusLock = NSLock()
@@ -462,12 +465,21 @@ public class Piper: NSObject {
     }
 
     private func doSynthesize(text: String, options: piper_synthesize_options, ssmlFragment: SSMLNode? = nil, onChunkReady: (piper_audio_chunk) -> Void, onMarkers: (([PiperSpeechMarker]) -> Void)? = nil) {
-        let sentences = PiperSentencesExtractor.extract(from: text)
+        var sentences = Array(PiperSentencesExtractor.extract(from: text))
         var currentOptions = options
+        // A voice that reports no timings cannot have a pause put inside
+        // a sentence, so its sentences are spoken clause by clause.
+        var splitsClauses = voiceReportsTimings == false
+        if splitsClauses {
+            sentences = sentences.flatMap { PiperPauses.clauses(of: $0) }
+        }
         
         var searchStartIndex = text.startIndex
 
-        for sentence in sentences {
+        var sentenceIndex = 0
+        while sentenceIndex < sentences.count {
+            let sentence = sentences[sentenceIndex]
+            sentenceIndex += 1
             autoreleasepool {
                 if let memoryThresholdBytes,
                    let memory = getMemoryUsage(),
@@ -515,6 +527,14 @@ public class Piper: NSObject {
                 
                 var sentenceTotalBytes = 0
                 var sentenceAlignmentGroups: [PiperAlignmentParser.PhonemeGroup] = []
+                // Extra silence at punctuation (see PiperPauses). Offsets
+                // count samples of this sentence as the voice produced
+                // them; a voice that streams reports the whole sentence's
+                // timings with its first chunk.
+                var pauses: [PiperPauses.Insertion] = []
+                var producedSamples = 0
+                var sampleRate = 0
+                let pauseScale = PiperPauses.scale(forLengthScale: currentOptions.length_scale)
                 var chunk = piper_audio_chunk()
                 var piperStatus = PIPER_OK
                 repeat {
@@ -529,8 +549,7 @@ public class Piper: NSObject {
                         // Break but keep any previously collected groups
                         if chunk.num_alignments == 0 { break }
                     }
-                    
-                    onChunkReady(chunk)
+                    if chunk.sample_rate > 0 { sampleRate = Int(chunk.sample_rate) }
 
                     // ---- Alignment grouping (piper.h rule) ----
                     // Groups of repeated codepoints separated by 0 -> N ids & N alignments per phoneme
@@ -546,16 +565,76 @@ public class Piper: NSObject {
                             numAlignments: Int(chunk.num_alignments)
                         )
                         if !groups.isEmpty {
-                            sentenceAlignmentGroups.append(contentsOf: groups)
+                            let planned = PiperPauses.plan(groups: groups, sampleRate: sampleRate, scale: pauseScale)
+                            pauses.append(contentsOf: planned.insertions.map {
+                                PiperPauses.Insertion(offset: $0.offset + producedSamples, length: $0.length)
+                            })
+                            sentenceAlignmentGroups.append(contentsOf: planned.groups)
                             // Notify delegate incrementally (optional)
-                            self.delegate?.piperDidReceiveAlignment(groups: groups)
+                            self.delegate?.piperDidReceiveAlignment(groups: planned.groups)
                         }
                     }
-                    
-                    let chunkBytes = Int(chunk.num_samples) * MemoryLayout<Float>.size
-                    sentenceTotalBytes += chunkBytes
+
+                    let chunkSamples = Int(chunk.num_samples)
+                    var emittedSamples = chunkSamples
+                    let withPauses: [Float]? = chunkSamples > 0 && !pauses.isEmpty && chunk.samples != nil
+                        ? PiperPauses.apply(pauses,
+                                            to: UnsafeBufferPointer(start: chunk.samples, count: chunkSamples),
+                                            base: producedSamples,
+                                            sampleRate: sampleRate)
+                        : nil
+                    if let withPauses {
+                        emittedSamples = withPauses.count
+                        withPauses.withUnsafeBufferPointer { buffer in
+                            var padded = chunk
+                            padded.samples = buffer.baseAddress
+                            padded.num_samples = numericCast(buffer.count)
+                            onChunkReady(padded)
+                        }
+                    } else {
+                        onChunkReady(chunk)
+                    }
+                    producedSamples += chunkSamples
+
+                    sentenceTotalBytes += emittedSamples * MemoryLayout<Float>.size
                 } while piperStatus == PIPER_OK
-                
+
+                if voiceReportsTimings == nil, sentenceTotalBytes > 0 {
+                    // Learned from the first sentence a voice speaks; the
+                    // sentences still to come are split from here on.
+                    voiceReportsTimings = !sentenceAlignmentGroups.isEmpty
+                    if voiceReportsTimings == false, !splitsClauses {
+                        splitsClauses = true
+                        let rest = sentences[sentenceIndex...].flatMap { PiperPauses.clauses(of: $0) }
+                        sentences.replaceSubrange(sentenceIndex..., with: rest)
+                    }
+                }
+
+                // A voice that reports no timings gets its pause after each
+                // piece, from the punctuation the piece ends in.
+                var trailingBytes = 0
+                if sentenceAlignmentGroups.isEmpty, sentenceTotalBytes > 0, sampleRate > 0,
+                   status == .rendering,
+                   let kind = PiperPauses.kind(endingText: sentence) {
+                    let length = PiperPauses.sampleCount(for: kind, sampleRate: sampleRate, scale: pauseScale)
+                    if length > 0 {
+                        let silence = [Float](repeating: 0, count: length)
+                        silence.withUnsafeBufferPointer { buffer in
+                            var quiet = chunk
+                            quiet.samples = buffer.baseAddress
+                            quiet.num_samples = numericCast(buffer.count)
+                            quiet.phonemes = nil
+                            quiet.num_phonemes = 0
+                            quiet.phoneme_ids = nil
+                            quiet.num_phoneme_ids = 0
+                            quiet.alignments = nil
+                            quiet.num_alignments = 0
+                            onChunkReady(quiet)
+                        }
+                        trailingBytes = length * MemoryLayout<Float>.size
+                    }
+                }
+
                 self.totalSSMLBytesGenerated += sentenceTotalBytes
                 
                 if nsRange.location != NSNotFound, let onMarkers {
@@ -572,6 +651,9 @@ public class Piper: NSObject {
                         onMarkers(markers)
                     }
                 }
+                // After the markers: the fallback timing spreads the
+                // words over the speech, not over the added silence.
+                self.totalSSMLBytesGenerated += trailingBytes
             }
         }
     }
